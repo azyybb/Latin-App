@@ -97,8 +97,20 @@ def auswahl_lesen(t, d):
         paare = [(g, e) for g, e in paare if quiz.formen_zeilen(g, bis_lektion, bereich)]
     if not paare:
         return {"fehler": "Zu dieser Auswahl gibt es keine Vokabeln. Bitte anders wählen."}
+    nur_neue = bool(d.get("nur_neue"))
+    if nur_neue:
+        # Nur was laut Statistik noch nie drankam - so wird nichts doppelt gelernt
+        schon = t.statistik.vokabeln
+        paare = [(g, e) for g, e in paare if FD.schluessel(g, e) not in schon]
+        if not paare:
+            return {"fehler": "Alle Vokabeln dieser Auswahl wurden schon mindestens "
+                              "einmal abgefragt. Bitte andere Lektionen wählen oder "
+                              "den Haken „nur noch nie abgefragte“ entfernen."}
+    anzahl = anzahl_lesen(d.get("anzahl", "10"), len(paare))
+    if nur_neue:
+        anzahl = min(anzahl, len(paare))     # keine Wiederholungen
     return {"paare": paare, "modus": modus, "formen": (bis_lektion, bereich, art),
-            "anzahl": anzahl_lesen(d.get("anzahl", "10"), len(paare))}
+            "anzahl": anzahl}
 
 
 def aufgaben_ziehen(paare, anzahl):
@@ -197,6 +209,15 @@ class Quiz:
             return a
         self._beginnen(a["paare"], a["modus"], a["formen"], a["anzahl"])
         return self.zustand()
+
+    def zaehlen(self, d):
+        """Wie viele Vokabeln hat die Auswahl - und wie viele kamen noch nie dran?"""
+        a = auswahl_lesen(self.t, dict(d, nur_neue=False))
+        if "fehler" in a:
+            return {"gesamt": 0, "neu": 0}
+        schon = self.t.statistik.vokabeln
+        neu = sum(1 for g, e in a["paare"] if FD.schluessel(g, e) not in schon)
+        return {"gesamt": len(a["paare"]), "neu": neu}
 
     def fehlerliste_ueben(self, d):
         paare = self.t.fehler.paare(self.t.db)
@@ -305,7 +326,8 @@ class Trainer:
         self.quiz = Quiz(self)
         self.aktionen = {
             "start": self.start, "suche": self.suche, "formen": self.formen,
-            "quiz/start": self.quiz.starten, "quiz/fehlerliste": self.quiz.fehlerliste_ueben,
+            "quiz/start": self.quiz.starten, "quiz/zaehlen": self.quiz.zaehlen,
+            "quiz/fehlerliste": self.quiz.fehlerliste_ueben,
             "quiz/pruefen": self.quiz.pruefen, "quiz/weiter": self.quiz.weiter,
             "quiz/beenden": self.quiz.beenden, "quiz/zustand": self.quiz.zustand,
             "fehler": self.fehlerliste, "fehler/zuruecksetzen": self.fehler_zuruecksetzen,

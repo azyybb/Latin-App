@@ -765,6 +765,17 @@ function einstellungsFormular(behaelter, schluessel) {
   optionen(wortart, info.wortarten.map((w) => [w, w]), gemerkt.wortart);
   if (!wortart.value) wortart.value = "alle";
 
+  // Nur im Quiz: Vokabeln, die laut Statistik noch nie drankamen
+  let nurNeue = null, neuInfo = null;
+  if (schluessel === "quiz") {
+    const zeileNeu = behaelter.appendChild(el("label", "haken-zeile"));
+    zeileNeu.style.marginTop = "14px";
+    nurNeue = el("input"); nurNeue.type = "checkbox"; nurNeue.checked = !!gemerkt.nur_neue;
+    zeileNeu.append(nurNeue, el("span", null, "Nur Vokabeln, die noch nie abgefragt wurden"));
+    neuInfo = behaelter.appendChild(el("div", "leise klein"));
+    neuInfo.style.marginTop = "4px";
+  }
+
   titel("Modus");
   const modus = behaelter.appendChild(el("div", "segmente zwei"));
   const formen = behaelter.appendChild(el("div"));
@@ -822,16 +833,39 @@ function einstellungsFormular(behaelter, schluessel) {
   const unter = behaelter.appendChild(el("div", "leise klein", "„alle“ fragt jede Vokabel der Auswahl genau einmal ab"));
   unter.style.marginTop = "4px";
 
-  return {
+  const formular = {
     werte() {
       return {
         lektionen: lektionen.value, wortart: wortart.value, modus: modus.dataset.wert,
         bis: bis.value, art: art.dataset.wert, anzahl: anzahl.dataset.wert,
         bereiche: [...haken.querySelectorAll("input:checked")].map((k) => k.value),
+        nur_neue: nurNeue ? nurNeue.checked : false,
       };
     },
     merken() { speicher.setzen(schluessel, this.werte()); },
+    zaehlen,
   };
+
+  // Anzeige: "312 von 455 Vokabeln dieser Auswahl kamen noch nie dran"
+  async function zaehlen() {
+    if (!neuInfo) return;
+    const w = formular.werte();
+    let z;
+    try { z = await api("quiz/zaehlen", w, true); } catch (_e) { return; }
+    if (!z || z.gesamt === undefined) return;
+    neuInfo.textContent = z.gesamt
+      ? `${z.neu} von ${z.gesamt} Vokabeln dieser Auswahl wurden noch nie abgefragt`
+      : "";
+  }
+  if (neuInfo) {
+    let warten = null;
+    const spaeter = () => { clearTimeout(warten); warten = setTimeout(zaehlen, 300); };
+    behaelter.addEventListener("input", spaeter);
+    behaelter.addEventListener("change", spaeter);
+    behaelter.addEventListener("click", (e) => { if (e.target.closest(".seg, .link")) spaeter(); });
+    zaehlen();
+  }
+  return formular;
 }
 
 let letzterStart = null, quizFormular = null;
@@ -863,6 +897,7 @@ function quizZeigen(z) {
   quizPhase = z.phase;
   $("q-lernstand").textContent = z.lernstand;
   $("q-einst").hidden = z.phase !== null;
+  if (z.phase === null && quizFormular) quizFormular.zaehlen();   // Statistik hat sich evtl. geändert
   $("q-frage").hidden = !(z.phase === "frage" || z.phase === "antwort");
   $("q-ende").hidden = z.phase !== "ende";
   $("v-quiz").scrollTop = 0;
