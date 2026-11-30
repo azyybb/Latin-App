@@ -29,7 +29,7 @@ from bettervokable_search import CONJ_NAMES, FORMEN_LABEL, WORTART_ORDER, Vokabe
 
 OBERFLAECHE = Path(__file__).with_name("handy_oberflaeche.html")
 SPALTEN_NAMEN = {"lektion": "Lektion", "latein": "Vokabel", "wortart": "Wortart",
-                 "deutsch": "Bedeutung", "formen": "Formen"}
+                 "deutsch": "Bedeutung", "formen": "Formen", "falsch": "Fehlern"}
 
 
 # Grammatik im Formen-Quiz: standardmaessig angehakt.  Partizipien,
@@ -520,11 +520,20 @@ class Trainer:
                     heu = f"{latein} {e['latein']} {e['deutsch']}".lower()
                     if text not in heu and norm(text) not in norm(heu):
                         continue
+                bilanz = self.statistik.vokabeln.get(FD.schluessel(g, e)) or {}
+                falsch = bilanz.get("falsch", 0)
+                if sortierung == "falsch" and not falsch:
+                    continue          # hier nur, was schon mal falsch war
                 zeilen.append({"lektion": e["lektion"], "latein": latein,
                                "wortart": g["wortart"], "deutsch": e["deutsch"],
-                               "formen": quiz.stammformen(g, e), "roh": e["latein"]})
+                               "formen": quiz.stammformen(g, e), "roh": e["latein"],
+                               "falsch": falsch,
+                               "richtig": bilanz.get("richtig", 0) + bilanz.get("perfekt", 0)})
 
         def schluessel(z):
+            if sortierung == "falsch":
+                # die haeufigsten Fehler oben - darum negativ
+                return (-z["falsch"], z["richtig"], z["lektion"], norm(z["latein"]))
             if sortierung == "lektion":
                 return (z["lektion"], norm(z["latein"]))
             if sortierung == "latein":
