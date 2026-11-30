@@ -24,7 +24,12 @@ BAU = Path(os.environ.get("LATEIN_APK_BAU", r"D:\LateinApp"))
 PROJEKT = BAU / "projekt"
 PAKET = PROJEKT / "src" / "latein_vokabeln"
 VENV = BAU / "venv"
-BRIEFCASE = VENV / "Scripts" / "briefcase.exe"
+WINDOWS = os.name == "nt"
+BRIEFCASE = VENV / ("Scripts/briefcase.exe" if WINDOWS else "bin/briefcase")
+VENV_PYTHON = VENV / ("Scripts/python.exe" if WINDOWS else "bin/python")
+# Auf GitHub (Linux) gibt es niemanden, der Rueckfragen beantwortet; die
+# Android-SDK-Lizenzen sind dort schon bestaetigt.
+OHNE_FRAGEN = bool(os.environ.get("CI") or os.environ.get("LATEIN_APK_OHNE_FRAGEN"))
 NAME = "Latein_Vokabeltrainer.apk"
 MINDESTENS_GB = 6
 
@@ -52,7 +57,7 @@ def briefcase_bereitstellen(env):
     print("Richte Briefcase ein (einmalig) …")
     if subprocess.run([sys.executable, "-m", "venv", str(VENV)]).returncode:
         return False
-    pip = [str(VENV / "Scripts" / "python.exe"), "-m", "pip", "install", "--quiet"]
+    pip = [str(VENV_PYTHON), "-m", "pip", "install", "--quiet"]
     return subprocess.run(pip + ["briefcase"], env=env).returncode == 0
 
 
@@ -148,7 +153,7 @@ def briefcase(env, befehl_name, *optionen, fragen=False):
     """fragen=True laesst Rueckfragen durch - beim ersten Mal will Google, dass
     die Lizenzen des Android-SDK bestaetigt werden."""
     befehl = ([str(BRIEFCASE), befehl_name, "android", *optionen]
-              + ([] if fragen else ["--no-input"]))
+              + ([] if fragen and not OHNE_FRAGEN else ["--no-input"]))
     print("\n>", " ".join(befehl[1:]))
     return subprocess.run(befehl, cwd=str(PROJEKT), env=env).returncode == 0
 
