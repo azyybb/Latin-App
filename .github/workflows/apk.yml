@@ -23,6 +23,19 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - name: Eigenen Schluessel einsetzen (Secret ANDROID_DEBUG_KEYSTORE)
+        # Mit demselben Schluessel wie am PC installiert sich die APK als Update
+        # ueber die alte App - der Lernstand auf dem Handy bleibt.
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
+        run: |
+          if [ -n "$KEYSTORE" ]; then
+            mkdir -p "$RUNNER_TEMP/LateinApp/android-user"
+            echo "$KEYSTORE" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/LateinApp/android-user/debug.keystore"
+            echo "Eigener Schluessel eingesetzt."
+          else
+            echo "::warning::Kein Secret ANDROID_DEBUG_KEYSTORE - die APK laesst sich nicht ueber die alte App installieren."
+          fi
       - name: APK bauen
         env:
           LATEIN_APK_BAU: ${{ runner.temp }}/LateinApp
