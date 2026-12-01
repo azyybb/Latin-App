@@ -267,7 +267,7 @@ h1 { font-size: 1.375rem; margin: 2px 0 4px; }
 @keyframes huepfen { 0% { transform: scale(.6); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
 
 /* ---------- Minispiele ---------- */
-.spielwahl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.spielwahl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .spielwahl .seg { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; }
 .spielwahl .seg .emoji { font-size: 1.625rem; line-height: 1.1; }
 .spielwahl .seg .nm { font-size: 0.875rem; }
@@ -1686,6 +1686,7 @@ const SPIEL_INFO = {
   zeit: ["⏱️", "Zeitrennen", "So viele Vokabeln wie möglich, bevor die Zeit abläuft."],
   leben: ["❤️", "10 Leben", "Jede falsche Antwort kostet ein Leben. Wie weit kommst du?"],
   paare: ["🔗", "Paare finden", "Links Deutsch, rechts Latein: tipp die zwei, die zusammengehören. Schnell!"],
+  schwer: ["🔥", "Schwerste zuerst", "Deine Vokabeln, die du am öftesten falsch hattest – die schwerste zuerst, dann die zweitschwerste und so weiter."],
 };
 let spielWahl = speicher.holen("spiel-wahl", { spiel: "zeit", lektionen: "alle", modus: "ld", dauer: "60" });
 let sp = null;                 // das laufende Spiel
@@ -1712,7 +1713,7 @@ function spielMenueAufbauen() {
   segmente($("s-richtung"), [["ld", "La → De"], ["dl", "De → La"], ["mix", "gemischt"]], spielWahl.modus, rekordLaden);
   segmente($("s-dauer"), [["30", "30 s"], ["60", "60 s"], ["120", "2 min"]], spielWahl.dauer, rekordLaden);
   $("s-richtung-block").hidden = spielWahl.spiel === "paare";
-  $("s-dauer-block").hidden = spielWahl.spiel === "leben";
+  $("s-dauer-block").hidden = !["zeit", "paare"].includes(spielWahl.spiel);
   rekordLaden();
 }
 async function rekordLaden() {
@@ -1744,6 +1745,7 @@ async function spielStarten(auswahl) {
   $("s-fehler").textContent = "";
   letzteSpielAuswahl = auswahl;
   sp = { spiel: r.spiel, dauer: r.dauer, punkte: 0, leben: r.leben, falsche: [], fertig: false,
+         gesamt: r.gesamt, nummer: 1,
          rekord: r.rekord ? r.rekord.punkte : 0, ende: Date.now() + r.dauer * 1000, uhr: null, warten: false };
   if (r.spiel === "paare") paareStarten(r.paare);
   else {
@@ -1753,7 +1755,7 @@ async function spielStarten(auswahl) {
     spielKopf();
     $("s-antwort").focus();
   }
-  if (r.spiel !== "leben") sp.uhr = setInterval(spielUhr, 200);
+  if (r.spiel === "zeit" || r.spiel === "paare") sp.uhr = setInterval(spielUhr, 200);
 }
 $("s-start").onclick = () => {
   const a = spielAuswahl();
@@ -1776,11 +1778,15 @@ function spielKopf() {
     $("s-status").textContent = "❤️ " + sp.leben;
     $("s-status").classList.toggle("knapp", sp.leben <= 3);
     $("s-balken").style.width = (100 * sp.leben / 10) + "%";
+  } else if (sp.spiel === "schwer") {
+    $("s-status").textContent = `🔥 ${sp.nummer} / ${sp.gesamt}`;
+    $("s-status").classList.remove("knapp");
+    $("s-balken").style.width = (100 * (sp.nummer - 1) / sp.gesamt) + "%";
   } else spielUhr();
   $("s-punkte").textContent = `${sp.punkte} richtig`;
 }
 function spielFrage(f) {
-  if (sp) sp.frageText = f ? f.frage : "";
+  if (sp) { sp.frageText = f ? f.frage : ""; if (f && f.nummer) sp.nummer = f.nummer; }
   $("s-untertitel").textContent = f ? f.untertitel : "";
   $("s-frage-text").textContent = f ? f.frage : "";
   $("s-zusatz").textContent = (f && f.zusatz) || "";
@@ -1811,6 +1817,7 @@ async function spielAntworten() {
   }
   if (r.ende) { spielEnde(r.ende); return; }
   spielFrage(r.frage);
+  spielKopf();
 }
 $("s-knopf").onclick = spielAntworten;
 $("s-knopf").addEventListener("pointerdown", (e) => {
@@ -1912,11 +1919,13 @@ function spielEnde(r, vonUhr) {
   if (!sp) return;
   sp.fertig = true;
   clearInterval(sp.uhr);
-  const zeitUm = sp.spiel !== "leben" && Date.now() >= sp.ende - 300;
-  $("s-ende-titel").textContent = sp.spiel === "leben" && sp.leben <= 0 ? "Keine Leben mehr!"
+  const zeitUm = (sp.spiel === "zeit" || sp.spiel === "paare") && Date.now() >= sp.ende - 300;
+  $("s-ende-titel").textContent = r.alle_durch ? "Alle durch! 🔥"
+    : sp.spiel === "leben" && sp.leben <= 0 ? "Keine Leben mehr!"
     : zeitUm ? "Zeit um!" : "Spiel beendet";
   $("s-ende-beschreibung").textContent = r.beschreibung;
-  $("s-ende-zahl").textContent = sp.spiel === "paare" ? `${r.punkte} Paare` : `${r.punkte} richtig`;
+  $("s-ende-zahl").textContent = sp.spiel === "paare" ? `${r.punkte} Paare`
+    : sp.spiel === "schwer" ? `${r.punkte} von ${r.punkte + r.falsch} richtig` : `${r.punkte} richtig`;
   const rek = $("s-ende-rekord");
   if (r.neuer_rekord) {
     rek.textContent = "🏆 Neuer Rekord!" + (r.vorher != null ? `  (vorher ${r.vorher})` : "");

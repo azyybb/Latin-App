@@ -300,7 +300,9 @@ class Quiz:
         return daten
 
 
-SPIELE = {"zeit": "Zeitrennen", "leben": "10 Leben", "paare": "Paare finden"}
+SPIELE = {"zeit": "Zeitrennen", "leben": "10 Leben", "paare": "Paare finden",
+          "schwer": "Schwerste zuerst"}
+MIT_UHR = ("zeit", "paare")
 DAUERN = (30, 60, 120)
 LEBEN = 10
 
@@ -349,11 +351,11 @@ class Minispiel:
         teile = [SPIELE[spiel], "Lektion " + lek if lek != "alle" else "alle Lektionen"]
         if spiel != "paare":
             teile.append({"ld": "La → De", "dl": "De → La", "mix": "gemischt"}[modus])
-        if spiel != "leben":
+        if spiel in MIT_UHR:
             teile.append(f"{dauer} s")
         # Richtung zaehlt fuer den Rekord mit: De → La ist schwerer
         schluessel = "|".join([spiel, lek, "" if spiel == "paare" else modus,
-                               "" if spiel == "leben" else str(dauer)])
+                               str(dauer) if spiel in MIT_UHR else ""])
         return {"spiel": spiel, "lektionen": lektionen, "modus": modus, "dauer": dauer,
                 "schluessel": schluessel, "beschreibung": " · ".join(teile)}
 
@@ -375,11 +377,18 @@ class Minispiel:
         paare = quiz.gruppen_waehlen(self.t.db, a["lektionen"], None)
         if not paare:
             return {"fehler": "Zu dieser Auswahl gibt es keine Vokabeln."}
-        random.shuffle(paare)
+        if a["spiel"] == "schwer":
+            paare = self._schwerste(paare)
+            if not paare:
+                return {"fehler": "In dieser Auswahl hast du noch keine Vokabel falsch "
+                                  "beantwortet – hier gibt es nichts Schweres."}
+        else:
+            random.shuffle(paare)
         a.update(paare=paare, punkte=0, falsch=0, leben=LEBEN, nummer=0, frage=None,
                  beginn=time.monotonic())
         self.laeuft = a
         antwort = {"spiel": a["spiel"], "beschreibung": a["beschreibung"], "dauer": a["dauer"],
+                   "gesamt": len(paare),
                    "leben": LEBEN, "punkte": 0, "rekord": self.t.rekorde.bester(a["schluessel"])}
         if a["spiel"] == "paare":
             antwort["paare"] = self._paare(paare)
@@ -400,9 +409,26 @@ class Minispiel:
                 break
         return ergebnis
 
+    def _schwerste(self, paare):
+        """Nur, was schon mal falsch war - die haeufigsten Fehler zuerst.
+        Eine Vokabel (gleicher Schluessel) kommt nur einmal dran."""
+        bilanz, gesehen, liste = self.t.statistik.vokabeln, set(), []
+        for g, e in paare:
+            k = FD.schluessel(g, e)
+            b = bilanz.get(k) or {}
+            if not b.get("falsch") or k in gesehen:
+                continue
+            gesehen.add(k)
+            liste.append((-b["falsch"], b.get("richtig", 0) + b.get("perfekt", 0), (g, e)))
+        liste.sort(key=lambda x: (x[0], x[1]))
+        return [p for _f, _r, p in liste]
+
     def _naechste(self):
         a = self.laeuft
         for _ in range(len(a["paare"]) * 2):
+            if a["nummer"] >= len(a["paare"]) and a["spiel"] == "schwer":
+                a["frage"] = None                            # alle durch
+                return None
             if a["nummer"] >= len(a["paare"]):            # alle durch: neu mischen
                 random.shuffle(a["paare"])
                 a["nummer"] = 0
@@ -411,7 +437,12 @@ class Minispiel:
             frage = aufgabe_bauen(self.t.db, gruppe, eintrag, a["modus"], (None, None, "gemischt"))
             if frage is not None:
                 a["frage"] = (gruppe, eintrag, frage)
-                return {k: frage[k] for k in ("frage", "untertitel", "zusatz")}
+                f = {k: frage[k] for k in ("frage", "untertitel", "zusatz")}
+                f["nummer"] = a["nummer"]
+                if a["spiel"] == "schwer":
+                    b = self.t.statistik.vokabeln.get(FD.schluessel(gruppe, eintrag)) or {}
+                    f["untertitel"] = f"{b.get('falsch', 0)}× falsch  ·  " + f["untertitel"]
+                return f
         return None
 
     def _zeit_um(self):
@@ -439,6 +470,8 @@ class Minispiel:
             antwort["ende"] = self.beenden({})
         else:
             antwort["frage"] = self._naechste()
+            if antwort["frage"] is None:
+                antwort["ende"] = dict(self.beenden({}), alle_durch=True)
         return antwort
 
     def beenden(self, d):
