@@ -16,6 +16,7 @@ import random
 import re
 import sys
 import threading
+import time
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -174,6 +175,7 @@ def antwort_bewerten(t, gruppe, eintrag, frage, antwort):
     bewertung, hinweis = frage["pruefer"](antwort)
     t.statistik.buchen(gruppe, eintrag, bewertung)
     merker = ""
+    geschafft = False
     if bewertung == quiz.FALSCH:
         v = t.fehler.falsch(gruppe, eintrag)
         merker = (f"Kommt in die Fehlerliste: {t.fehler.fortschritt(v)}  "
@@ -184,10 +186,10 @@ def antwort_bewerten(t, gruppe, eintrag, frage, antwort):
             merker = "Geschafft – diese Vokabel ist jetzt aus der Fehlerliste raus."
         elif v:
             merker = (f"Fehlerliste: {t.fehler.fortschritt(v)}  "
-                      f"noch {FD.ZIEL_PUNKTE - v['punkte']}× richtig")
+                      f"noch {t.fehler.ziel - v['punkte']}× richtig")
     return {"bewertung": bewertung, "antwort": antwort, "loesung": frage["loesung"],
             "formen": quiz.stammformen(gruppe, eintrag), "hinweis": hinweis or "",
-            "merker": merker, "nachschlagen": eintrag["latein"]}
+            "merker": merker, "nachschlagen": eintrag["latein"], "geschafft": geschafft}
 
 
 class Quiz:
@@ -298,6 +300,169 @@ class Quiz:
         return daten
 
 
+SPIELE = {"zeit": "Zeitrennen", "leben": "10 Leben", "paare": "Paare finden"}
+DAUERN = (30, 60, 120)
+LEBEN = 10
+
+
+def lektionen_text(lektionen, alle):
+    """{1,2,3,5} -> "1–3, 5";  alle Lektionen -> "alle"."""
+    zahlen = sorted(lektionen)
+    if zahlen == sorted(alle):
+        return "alle"
+    teile, i = [], 0
+    while i < len(zahlen):
+        j = i
+        while j + 1 < len(zahlen) and zahlen[j + 1] == zahlen[j] + 1:
+            j += 1
+        teile.append(str(zahlen[i]) if i == j else f"{zahlen[i]}–{zahlen[j]}")
+        i = j + 1
+    return ", ".join(teile)
+
+
+class Minispiel:
+    """Zeitrennen, 10 Leben und Paare finden - mit Highscore je Auswahl.
+
+    Zeitrennen und 10 Leben werden hier geprueft und zaehlen wie das Quiz fuer
+    Statistik und Fehlerliste.  Paare finden laeuft ganz im Browser (es muss
+    schnell gehen); hier gibt es dafuer nur die Paare und den Highscore."""
+
+    def __init__(self, trainer):
+        self.t = trainer
+        self.laeuft = None
+
+    # -------------------------------------------------- Auswahl
+    def _auswahl(self, d):
+        spiel = d.get("spiel") if d.get("spiel") in SPIELE else "zeit"
+        lektionen = quiz.lektionen_parsen(str(d.get("lektionen", "alle")), self.t.lektionen)
+        if not lektionen:
+            return {"fehler": f"Keine gültige Lektionsangabe. Es gibt die Lektionen "
+                              f"{self.t.lektionen[0]}–{self.t.lektionen[-1]}. "
+                              f"Beispiele: 1-8 · 3,5 · alle"}
+        modus = d.get("modus") if d.get("modus") in ("ld", "dl", "mix") else "ld"
+        try:
+            dauer = int(d.get("dauer", 60))
+        except (TypeError, ValueError):
+            dauer = 60
+        dauer = dauer if dauer in DAUERN else 60
+        lek = lektionen_text(lektionen, self.t.lektionen)
+        teile = [SPIELE[spiel], "Lektion " + lek if lek != "alle" else "alle Lektionen"]
+        if spiel != "paare":
+            teile.append({"ld": "La → De", "dl": "De → La", "mix": "gemischt"}[modus])
+        if spiel != "leben":
+            teile.append(f"{dauer} s")
+        # Richtung zaehlt fuer den Rekord mit: De → La ist schwerer
+        schluessel = "|".join([spiel, lek, "" if spiel == "paare" else modus,
+                               "" if spiel == "leben" else str(dauer)])
+        return {"spiel": spiel, "lektionen": lektionen, "modus": modus, "dauer": dauer,
+                "schluessel": schluessel, "beschreibung": " · ".join(teile)}
+
+    def rekorde_liste(self, d):
+        """Alle Rekorde - und mit Auswahl-Feldern zusaetzlich der passende."""
+        antwort = {"alle": self.t.rekorde.alle()}
+        if d.get("spiel"):
+            a = self._auswahl(d)
+            if "fehler" not in a:
+                antwort["bester"] = self.t.rekorde.bester(a["schluessel"])
+                antwort["beschreibung"] = a["beschreibung"]
+        return antwort
+
+    # -------------------------------------------------- Ablauf
+    def starten(self, d):
+        a = self._auswahl(d)
+        if "fehler" in a:
+            return a
+        paare = quiz.gruppen_waehlen(self.t.db, a["lektionen"], None)
+        if not paare:
+            return {"fehler": "Zu dieser Auswahl gibt es keine Vokabeln."}
+        random.shuffle(paare)
+        a.update(paare=paare, punkte=0, falsch=0, leben=LEBEN, nummer=0, frage=None,
+                 beginn=time.monotonic())
+        self.laeuft = a
+        antwort = {"spiel": a["spiel"], "beschreibung": a["beschreibung"], "dauer": a["dauer"],
+                   "leben": LEBEN, "punkte": 0, "rekord": self.t.rekorde.bester(a["schluessel"])}
+        if a["spiel"] == "paare":
+            antwort["paare"] = self._paare(paare)
+        else:
+            antwort["frage"] = self._naechste()
+        return antwort
+
+    def _paare(self, paare):
+        """Bis zu 400 Paare (Latein, Deutsch) ohne doppelte Texte."""
+        ergebnis, gesehen = [], set()
+        for g, e in paare:
+            la, de = quiz.grundform(g, e), e["deutsch"]
+            if not la or not de or la in gesehen or de in gesehen:
+                continue
+            gesehen.update((la, de))
+            ergebnis.append({"la": la, "de": de})
+            if len(ergebnis) >= 400:
+                break
+        return ergebnis
+
+    def _naechste(self):
+        a = self.laeuft
+        for _ in range(len(a["paare"]) * 2):
+            if a["nummer"] >= len(a["paare"]):            # alle durch: neu mischen
+                random.shuffle(a["paare"])
+                a["nummer"] = 0
+            gruppe, eintrag = a["paare"][a["nummer"]]
+            a["nummer"] += 1
+            frage = aufgabe_bauen(self.t.db, gruppe, eintrag, a["modus"], (None, None, "gemischt"))
+            if frage is not None:
+                a["frage"] = (gruppe, eintrag, frage)
+                return {k: frage[k] for k in ("frage", "untertitel", "zusatz")}
+        return None
+
+    def _zeit_um(self):
+        a = self.laeuft
+        # 2 s Luft fuer die Uebertragung
+        return a["spiel"] == "zeit" and time.monotonic() - a["beginn"] > a["dauer"] + 2
+
+    def antworten(self, d):
+        a = self.laeuft
+        if not a or a["spiel"] == "paare" or not a["frage"]:
+            return {"fehler": "Es läuft gerade kein Spiel."}
+        if self._zeit_um():
+            return {"ende": self.beenden({})}
+        gruppe, eintrag, frage = a["frage"]
+        r = antwort_bewerten(self.t, gruppe, eintrag, frage, str(d.get("antwort", "")).strip())
+        if r["bewertung"] == quiz.FALSCH:
+            a["falsch"] += 1
+            a["leben"] -= 1
+        else:
+            a["punkte"] += 1
+        antwort = {"bewertung": r["bewertung"], "loesung": r["loesung"],
+                   "latein": eintrag["latein"], "deutsch": eintrag["deutsch"],
+                   "geschafft": r["geschafft"], "punkte": a["punkte"], "leben": a["leben"]}
+        if a["spiel"] == "leben" and a["leben"] <= 0:
+            antwort["ende"] = self.beenden({})
+        else:
+            antwort["frage"] = self._naechste()
+        return antwort
+
+    def beenden(self, d):
+        a = self.laeuft
+        if not a:
+            return {"fehler": "Es läuft gerade kein Spiel."}
+        self.laeuft = None
+        if a["spiel"] == "paare":
+            # Paare finden zaehlt der Browser; mehr als 1 Paar pro 0,3 s geht nicht
+            try:
+                punkte = int(d.get("punkte", 0))
+            except (TypeError, ValueError):
+                punkte = 0
+            vergangen = time.monotonic() - a["beginn"]
+            a["punkte"] = max(0, min(punkte, int(vergangen / 0.3) + 1, 2000))
+        neu, alt = self.t.rekorde.eintragen(a["schluessel"], a["punkte"], a["spiel"],
+                                            a["beschreibung"])
+        return {"punkte": a["punkte"], "falsch": a["falsch"], "neuer_rekord": neu,
+                "vorher": alt["punkte"] if alt else None,
+                "rekord": self.t.rekorde.bester(a["schluessel"]),
+                "beschreibung": a["beschreibung"], "spiel": a["spiel"],
+                "lernstand": self.t.lernstand_text()}
+
+
 class Grundlage:
     """Was fuer alle gleich ist: Vokabeln und Grammatikthemen.  Das Laden
     dauert - die Website (web_server.py) teilt eine Grundlage unter allen
@@ -317,13 +482,14 @@ class Trainer:
     def __init__(self, grundlage=None, lernstand=None):
         g = grundlage or Grundlage()
         self.db, self.lektionen, self.neu, self.themen = g.db, g.lektionen, g.neu, g.themen
-        if lernstand is None:
-            self.fehler = FD.FehlerListe()
-            self.statistik = FD.Statistik()
-        else:
-            self.fehler = FD.FehlerListe(Path(lernstand) / pfade.FEHLERLISTE.name)
-            self.statistik = FD.Statistik(Path(lernstand) / pfade.STATISTIK.name)
+        ordner = pfade.LERNSTAND if lernstand is None else Path(lernstand)
+        self.einstellungen = FD.Einstellungen(ordner / pfade.EINSTELLUNGEN.name)
+        self.fehler = FD.FehlerListe(ordner / pfade.FEHLERLISTE.name,
+                                     ziel=self.einstellungen.werte["ziel"])
+        self.statistik = FD.Statistik(ordner / pfade.STATISTIK.name)
+        self.rekorde = FD.Rekorde(ordner / pfade.MINISPIELE.name)
         self.quiz = Quiz(self)
+        self.spiel = Minispiel(self)
         self.aktionen = {
             "start": self.start, "suche": self.suche, "formen": self.formen,
             "quiz/start": self.quiz.starten, "quiz/zaehlen": self.quiz.zaehlen,
@@ -333,6 +499,9 @@ class Trainer:
             "fehler": self.fehlerliste, "fehler/zuruecksetzen": self.fehler_zuruecksetzen,
             "fehler/entfernen": self.fehler_entfernen,
             "grammatik": self.grammatik, "vokabeln": self.vokabeln,
+            "einstellungen": self.einstellungen_setzen,
+            "spiel/start": self.spiel.starten, "spiel/antwort": self.spiel.antworten,
+            "spiel/ende": self.spiel.beenden, "spiel/rekorde": self.spiel.rekorde_liste,
         }
 
     # -------------------------------------------------- Allgemein
@@ -356,8 +525,9 @@ class Trainer:
                 "grammatik": GRAMMATIK_WAHL, "grammatik_standard": list(GRAMMATIK_STANDARD),
                 "arten": [list(a) for a in quiz.ARTEN],
                 "themen": [n for n, _s in self.themen],
-                "ziel": FD.ZIEL_PUNKTE, "fuss": self.fuss(),
+                "ziel": self.fehler.ziel, "fuss": self.fuss(),
                 "lernstand": self.lernstand_text(),
+                "einstellungen": dict(self.einstellungen.werte),
                 "warnungen": [w for w in (self.fehler.warnung, self.statistik.warnung) if w],
                 "quiz": self.quiz.zustand()}
 
@@ -467,11 +637,19 @@ class Trainer:
         zahlen = self.fehler.zahlen()
         zeilen = self.fehler.archiv() if archiv else self.fehler.aktive()
         return {"archiv": archiv, "offen": zahlen["offen"], "geschafft": zahlen["geschafft"],
-                "ziel": FD.ZIEL_PUNKTE, "fuss": self.fuss(),
+                "ziel": self.fehler.ziel, "fuss": self.fuss(),
                 "zeilen": [{"k": k, "fortschritt": self.fehler.fortschritt(v),
                             "latein": v["latein"], "deutsch": v["deutsch"],
                             "lektion": v["lektion"], "falsch": v["falsch"],
                             "richtig": v["richtig"]} for k, v in zeilen]}
+
+    # -------------------------------------------------- Einstellungen
+    def einstellungen_setzen(self, d):
+        """Ohne Felder: nur lesen.  Mit Feldern: aendern und speichern."""
+        felder = {k: d[k] for k in FD.Einstellungen.STANDARD if k in d}
+        werte = self.einstellungen.setzen(felder) if felder else dict(self.einstellungen.werte)
+        self.fehler.ziel = werte["ziel"]
+        return {"einstellungen": werte, "warnung": self.einstellungen.warnung}
 
     def fehler_zuruecksetzen(self, d):
         self.fehler.zuruecksetzen(d["k"])

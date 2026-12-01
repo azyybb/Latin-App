@@ -39,6 +39,8 @@ VOKABELDATEI = DATEN / "vokabel_base.json"
 GRAMMATIK_BILDER = DATEN / "grammatik_bilder"
 FEHLERLISTE = LERNSTAND / "fehler_liste.json"
 STATISTIK = LERNSTAND / "statistik.json"
+EINSTELLUNGEN = LERNSTAND / "einstellungen.json"
+MINISPIELE = LERNSTAND / "minispiele.json"
 
 
 def lernstand_bereitstellen():

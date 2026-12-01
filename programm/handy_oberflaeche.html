@@ -7,7 +7,13 @@
 <meta name="theme-color" content="#2563eb">
 <script>
 // Vor dem ersten Zeichnen, sonst blitzt die falsche Farbe auf
-try { const t = localStorage.getItem("design"); if (t === '"hell"' || t === '"dunkel"') document.documentElement.dataset.theme = JSON.parse(t); } catch (e) {}
+try {
+  const r = document.documentElement;
+  const t = localStorage.getItem("design"); if (t === '"hell"' || t === '"dunkel"') r.dataset.theme = JSON.parse(t);
+  const f = localStorage.getItem("farbe"); if (f) r.dataset.farbe = JSON.parse(f);
+  const d = r.dataset.theme ? r.dataset.theme === "dunkel" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.classList.toggle("dunkel-an", d);
+} catch (e) {}
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='45' font-size='36' font-family='Georgia,serif' font-weight='700' text-anchor='middle' fill='white'%3ELV%3C/text%3E%3C/svg%3E">
 <style>
@@ -34,6 +40,17 @@ try { const t = localStorage.getItem("design"); if (t === '"hell"' || t === '"du
   --gruen: #5cc47a; --gruen-hell: #16301f; --rot: #ff7b72; --rot-hell: #3a1d1b;
 }
 :root[data-theme="hell"] { color-scheme: light; }
+/* Farbthemen (Einstellungen): ersetzen die Akzentfarbe, hell und dunkel */
+:root[data-farbe="gruen"]   { --blau: #15803d; --blau-hell: #e8f5ec; }
+:root[data-farbe="lila"]    { --blau: #7c3aed; --blau-hell: #f3eefe; }
+:root[data-farbe="orange"]  { --blau: #c2410c; --blau-hell: #fff1e8; }
+:root[data-farbe="pink"]    { --blau: #db2777; --blau-hell: #fdeef5; }
+:root[data-farbe="tuerkis"] { --blau: #0e7490; --blau-hell: #e6f6f9; }
+:root.dunkel-an[data-farbe="gruen"]   { --blau: #4ade80; --blau-hell: #14301f; }
+:root.dunkel-an[data-farbe="lila"]    { --blau: #b794f6; --blau-hell: #2a1f45; }
+:root.dunkel-an[data-farbe="orange"]  { --blau: #fb923c; --blau-hell: #3a2414; }
+:root.dunkel-an[data-farbe="pink"]    { --blau: #f472b6; --blau-hell: #3d1a2c; }
+:root.dunkel-an[data-farbe="tuerkis"] { --blau: #22d3ee; --blau-hell: #123239; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; }
 body {
@@ -219,12 +236,71 @@ h1 { font-size: 1.375rem; margin: 2px 0 4px; }
 #absturz pre { white-space: pre-wrap; font: 0.75rem/1.4 var(--mono); }
 .warnband { background: var(--rot-hell); color: var(--rot); border-radius: 10px; padding: 10px 12px;
   margin-bottom: 12px; font-size: 0.875rem; }
-/* Hell/Dunkel-Knopf: am Handy nur das Symbol, am PC unten in der Seitenleiste */
-#leiste #thema-knopf { flex: 0 0 44px; }
-#thema-knopf .beschr { display: none; }
-#thema-knopf .sonne { display: none; }
-:root.dunkel-an #thema-knopf .sonne { display: inline; }
-:root.dunkel-an #thema-knopf .mond { display: none; }
+/* Zahnrad (Einstellungen): am Handy nur das Symbol, am PC unten in der Seitenleiste */
+#leiste #einst-knopf { flex: 0 0 44px; }
+#einst-knopf .beschr { display: none; }
+
+/* ---------- Einstellungen ---------- */
+.farben { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.farbe {
+  width: 100%; height: 44px; padding: 0; border-radius: 12px; border: 3px solid transparent;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff;
+  font-size: 1.25rem; font-weight: 800;
+}
+.farbe.an { border-color: var(--text); }
+.farbe-name { font-size: 0.75rem; text-align: center; color: var(--grau); margin-top: 2px; }
+
+/* ---------- Jubel (Vokabel geschafft / Rekord) ---------- */
+#jubel {
+  position: fixed; inset: 0; z-index: 40; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  background: rgba(34, 197, 94, .45); color: #fff; text-align: center; padding: 20px;
+  text-shadow: 0 2px 10px rgba(0,0,0,.35); animation: jubel 1.4s ease-out forwards;
+}
+#jubel.gold { background: rgba(234, 179, 8, .5); }
+#jubel .gross { font-size: 2.5rem; font-weight: 800; }
+#jubel .unter { font-size: 1.125rem; font-weight: 600; }
+@keyframes jubel {
+  0% { opacity: 0; } 12% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; }
+}
+#jubel .gross { animation: huepfen .5s ease-out; }
+@keyframes huepfen { 0% { transform: scale(.6); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+/* ---------- Minispiele ---------- */
+.spielwahl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.spielwahl .seg { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; }
+.spielwahl .seg .emoji { font-size: 1.625rem; line-height: 1.1; }
+.spielwahl .seg .nm { font-size: 0.875rem; }
+.rekordbox { margin-top: 16px; display: flex; align-items: center; gap: 10px; }
+.rekordbox .pokal { font-size: 1.75rem; }
+.rekordbox b { font-size: 1.25rem; }
+.spielkopf { display: flex; align-items: center; gap: 12px; }
+.spielkopf .status { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.spielkopf .status.knapp { color: var(--rot); }
+.spielkopf .pkt { margin-left: auto; font-weight: 700; font-size: 1.125rem; }
+#s-frage-text { font-size: 1.875rem; font-weight: 700; color: var(--blau); margin: 4px 0 2px;
+  overflow-wrap: anywhere; line-height: 1.2; }
+#s-antwort { font-size: 1.1875rem; margin-top: 12px; transition: background .15s, border-color .15s; }
+#s-antwort.gut { background: var(--gruen-hell); border-color: var(--gruen); }
+#s-antwort.schlecht { background: var(--rot-hell); border-color: var(--rot); }
+#s-letzte { margin-top: 12px; min-height: 1.4em; font-size: 0.9375rem; }
+#s-letzte .gut { color: var(--gruen); font-weight: 700; }
+#s-letzte .schlecht { color: var(--rot); font-weight: 700; }
+.paarfeld { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+.paarfeld .spalte { display: flex; flex-direction: column; gap: 10px; }
+.karte-p {
+  min-height: 68px; padding: 8px 10px; border-radius: 12px; border: 2px solid var(--rand-stark);
+  background: var(--karte); font-size: 0.9375rem; line-height: 1.25; cursor: pointer;
+  overflow-wrap: anywhere; transition: background .12s, border-color .12s, opacity .12s;
+}
+.karte-p.la { font-weight: 700; }
+.karte-p.an { border-color: var(--blau); background: var(--blau-hell); color: var(--blau); }
+.karte-p.gut { border-color: var(--gruen); background: var(--gruen-hell); color: var(--gruen); }
+.karte-p.schlecht { border-color: var(--rot); background: var(--rot-hell); color: var(--rot);
+  animation: wackeln .3s; }
+.karte-p.neu { animation: rein .2s ease-out; }
+@keyframes wackeln { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@keyframes rein { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
 /* ---------- Grammatik-Haken ---------- */
 .haken { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 .haken-zeile {
@@ -284,8 +360,8 @@ h1 { font-size: 1.375rem; margin: 2px 0 4px; }
     font-size: 1rem; padding: 10px 12px; border-radius: 10px; cursor: pointer;
   }
   #leiste button:hover { background: var(--flaeche); }
-  #leiste #thema-knopf { flex: none; margin-top: auto; }
-  #thema-knopf .beschr { display: inline; }
+  #leiste #einst-knopf { flex: none; margin-top: auto; }
+  #einst-knopf .beschr { display: inline; }
   #leiste button.an { background: var(--blau-hell); }
   .seg, .liste .karte, .treffer .titel.tippbar, .link { cursor: pointer; }
   .seg:hover, .knopf:hover:not(:disabled), .liste .karte:hover { border-color: var(--blau); }
@@ -508,12 +584,109 @@ h1 { font-size: 1.375rem; margin: 2px 0 4px; }
   </div>
 </section>
 
+<!-- ======================= Minispiele ======================= -->
+<section class="view" id="v-spiele" hidden>
+  <div class="innen">
+    <div id="s-menue">
+      <h1>Minispiele</h1>
+      <div class="spielwahl segmente" id="s-wahl"></div>
+      <div class="leise" id="s-erklaerung" style="margin-top:10px"></div>
+      <div class="beschriftung">Lektionen</div>
+      <input id="s-lektionen" class="feld" autocomplete="off" spellcheck="false" autocapitalize="off">
+      <div class="leise klein" id="s-lektionen-hinweis" style="margin-top:4px"></div>
+      <div id="s-richtung-block">
+        <div class="beschriftung">Richtung</div>
+        <div class="segmente" id="s-richtung"></div>
+      </div>
+      <div id="s-dauer-block">
+        <div class="beschriftung">Zeit</div>
+        <div class="segmente" id="s-dauer"></div>
+      </div>
+      <div class="karte rekordbox"><span class="pokal">🏆</span>
+        <div><div class="leise klein">Rekord für diese Auswahl</div><b id="s-rekord">–</b></div></div>
+      <div class="fehlertext" id="s-fehler"></div>
+      <button class="knopf haupt breit" id="s-start" type="button" style="margin-top:6px">Los geht's</button>
+      <div class="beschriftung" id="s-rekorde-titel">Deine Rekorde</div>
+      <div class="liste" id="s-rekorde"></div>
+    </div>
+
+    <!-- Zeitrennen / 10 Leben -->
+    <div id="s-tipp" hidden>
+      <div class="spielkopf">
+        <span class="status" id="s-status"></span>
+        <span class="pkt" id="s-punkte"></span>
+        <button class="knopf" id="s-beenden" type="button" style="min-height:38px;padding:6px 12px">Beenden</button>
+      </div>
+      <div class="balken"><div id="s-balken"></div></div>
+      <div class="leise" id="s-untertitel"></div>
+      <div id="s-frage-text"></div>
+      <div class="leise" id="s-zusatz"></div>
+      <input id="s-antwort" class="feld" autocomplete="off" autocapitalize="off" autocorrect="off"
+             spellcheck="false" enterkeyhint="done" placeholder="Deine Antwort">
+      <button class="knopf haupt breit" id="s-knopf" type="button" style="margin-top:10px">Prüfen</button>
+      <div id="s-letzte"></div>
+    </div>
+
+    <!-- Paare finden -->
+    <div id="s-paare" hidden>
+      <div class="spielkopf">
+        <span class="status" id="s-paare-status"></span>
+        <span class="pkt" id="s-paare-punkte"></span>
+        <button class="knopf" id="s-paare-beenden" type="button" style="min-height:38px;padding:6px 12px">Beenden</button>
+      </div>
+      <div class="balken"><div id="s-paare-balken"></div></div>
+      <div class="paarfeld">
+        <div class="spalte" id="s-links"></div>
+        <div class="spalte" id="s-rechts"></div>
+      </div>
+    </div>
+
+    <!-- Ende -->
+    <div id="s-ende" hidden>
+      <h1 id="s-ende-titel"></h1>
+      <div class="leise" id="s-ende-beschreibung"></div>
+      <div class="ergebnis-zahl" id="s-ende-zahl"></div>
+      <div id="s-ende-rekord" style="font-weight:700"></div>
+      <div class="leise" id="s-ende-unter" style="margin-top:6px"></div>
+      <div class="beschriftung" id="s-ende-fehler-titel">Falsch beantwortet – antippen zum Nachschlagen</div>
+      <div class="liste" id="s-ende-fehler"></div>
+      <div class="zeile" style="margin-top:18px">
+        <button class="knopf haupt wachsen" id="s-nochmal" type="button">Nochmal</button>
+        <button class="knopf wachsen" id="s-zurueck" type="button">Zurück</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Einstellungen ======================= -->
+<section class="view" id="v-einst" hidden>
+  <div class="innen">
+    <h1>Einstellungen</h1>
+    <div class="beschriftung">Töne und Effekte</div>
+    <label class="haken-zeile"><input type="checkbox" id="e-sounds"><span>Sounds</span></label>
+    <label class="haken-zeile" style="margin-top:6px"><input type="checkbox" id="e-erfolg">
+      <span>Grün aufleuchten + Erfolgssound, wenn eine Vokabel aus der Fehlerliste raus ist</span></label>
+    <button class="link" id="e-probe" type="button">Ausprobieren ›</button>
+    <div class="beschriftung">Hell / Dunkel</div>
+    <div class="segmente" id="e-design"></div>
+    <div class="beschriftung">Farbe</div>
+    <div class="farben" id="e-farben"></div>
+    <div class="beschriftung">Fehlerliste</div>
+    <div class="leise" style="margin-bottom:6px">So oft richtig, bis eine Vokabel aus der Fehlerliste raus ist:</div>
+    <div class="segmente anzahl" id="e-ziel"></div>
+    <div class="leise klein" style="margin-top:6px">Jedes Falsch zieht weiterhin einen Punkt ab.</div>
+    <div class="fehlertext" id="e-fehler"></div>
+  </div>
+</section>
+
 <!-- ======================= Reiterleiste ======================= -->
 <nav id="leiste">
   <button type="button" data-v="suche" class="an">
     <span class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>Suche</button>
   <button type="button" data-v="quiz">
     <span class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg></span>Quiz</button>
+  <button type="button" data-v="spiele">
+    <span class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="15.5" cy="11.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="13.5" r=".6" fill="currentColor"/></svg></span>Spiele</button>
   <button type="button" data-v="arena" id="arena-knopf" hidden>
     <span class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>Arena</button>
   <button type="button" data-v="fehler">
@@ -522,11 +695,8 @@ h1 { font-size: 1.375rem; margin: 2px 0 4px; }
     <span class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span>Grammatik</button>
   <button type="button" data-v="vokabeln">
     <span class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></span>Vokabeln</button>
-  <button type="button" id="thema-knopf" aria-label="Hell/Dunkel umschalten" title="Hell/Dunkel umschalten">
-    <span class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path class="mond" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>
-      <g class="sonne"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
-    </svg></span><span class="beschr">Dunkel</span></button>
+  <button type="button" data-v="einst" id="einst-knopf" aria-label="Einstellungen" title="Einstellungen">
+    <span class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="beschr">Einstellungen</span></button>
 </nav>
 
 <div id="blatt" hidden><div class="panel" id="blatt-panel"></div></div>
@@ -635,31 +805,108 @@ function reiter(name) {
   if (name === "grammatik" && !geladen.grammatik) grammatikLaden(speicher.holen("thema", 0));
   // Fehlerzahlen ändern sich nach jedem Quiz - dann frisch laden
   if (name === "vokabeln" && (!geladen.vokabeln || $("v-sort").value === "falsch")) vokabelnLaden();
+  if (name === "spiele" && !$("s-menue").hidden && info) rekordLaden();
   if (name === "arena" && arena && arena.raum) arenaAufruf("zustand", {}, true).catch(() => {});
 }
 for (const b of document.querySelectorAll("#leiste button")) b.onclick = () => reiter(b.dataset.v);
 
-// ------------------------------------------------------------------ Hell/Dunkel
+// ------------------------------------------------------------------ Einstellungen
+// Gespeichert wird beim Lernstand (Server).  Design und Farbe liegen zusätzlich
+// im Browser, damit die Seite schon vor der ersten Antwort richtig aussieht.
+let einst = { sounds: true, erfolg: true, design: "auto", farbe: "blau", ziel: 3 };
+const FARBEN = [["blau", "#2563eb", "Blau"], ["gruen", "#15803d", "Grün"], ["lila", "#7c3aed", "Lila"],
+                ["orange", "#c2410c", "Orange"], ["pink", "#db2777", "Pink"], ["tuerkis", "#0e7490", "Türkis"]];
 const dunkelSystem = window.matchMedia("(prefers-color-scheme: dark)");
 function dunkelAn() {
   const t = document.documentElement.dataset.theme;
   return t ? t === "dunkel" : dunkelSystem.matches;
 }
-function themaAnzeigen() {
+function designAnwenden() {
+  const r = document.documentElement;
+  if (einst.design === "auto") delete r.dataset.theme; else r.dataset.theme = einst.design;
+  if (einst.farbe === "blau") delete r.dataset.farbe; else r.dataset.farbe = einst.farbe;
   const dunkel = dunkelAn();
-  document.documentElement.classList.toggle("dunkel-an", dunkel);
-  $("thema-knopf").querySelector(".beschr").textContent = dunkel ? "Hell" : "Dunkel";
-  $("thema-knopf").setAttribute("aria-label", dunkel ? "Zum hellen Design wechseln" : "Zum dunklen Design wechseln");
-  document.querySelector('meta[name="theme-color"]').content = dunkel ? "#111418" : "#2563eb";
+  r.classList.toggle("dunkel-an", dunkel);
+  const farbe = (FARBEN.find((f) => f[0] === einst.farbe) || FARBEN[0])[1];
+  document.querySelector('meta[name="theme-color"]').content = dunkel ? "#111418" : farbe;
+  speicher.setzen("design", einst.design);
+  speicher.setzen("farbe", einst.farbe);
 }
-$("thema-knopf").onclick = () => {
-  const neu = dunkelAn() ? "hell" : "dunkel";
-  document.documentElement.dataset.theme = neu;
-  speicher.setzen("design", neu);
-  themaAnzeigen();
+dunkelSystem.addEventListener("change", designAnwenden);
+
+function einstellungenZeigen() {
+  $("e-sounds").checked = einst.sounds;
+  $("e-erfolg").checked = einst.erfolg;
+  segmente($("e-design"), [["auto", "Automatisch"], ["hell", "Hell"], ["dunkel", "Dunkel"]], einst.design,
+           (w) => einstellungAendern({ design: w }));
+  const farben = $("e-farben");
+  farben.textContent = "";
+  for (const [wert, farbe, name] of FARBEN) {
+    const zelle = el("div");
+    const b = el("button", "farbe" + (wert === einst.farbe ? " an" : ""), wert === einst.farbe ? "✓" : "");
+    b.type = "button"; b.style.background = farbe; b.setAttribute("aria-label", name);
+    b.onclick = () => einstellungAendern({ farbe: wert });
+    zelle.append(b, el("div", "farbe-name", name));
+    farben.appendChild(zelle);
+  }
+  segmente($("e-ziel"), ["1", "2", "3", "4", "5", "7", "10"].map((z) => [z, z]), String(einst.ziel),
+           (w) => einstellungAendern({ ziel: Number(w) }));
+}
+async function einstellungAendern(aenderung) {
+  Object.assign(einst, aenderung);           // sofort sichtbar, gespeichert wird danach
+  designAnwenden();
+  einstellungenZeigen();
+  const r = await api("einstellungen", aenderung);
+  einst = r.einstellungen;
+  $("e-fehler").textContent = r.warnung || "";
+}
+$("e-sounds").onchange = () => einstellungAendern({ sounds: $("e-sounds").checked });
+$("e-erfolg").onchange = () => einstellungAendern({ erfolg: $("e-erfolg").checked });
+$("e-probe").onclick = () => jubeln("Geschafft!", "So fühlt es sich an, wenn eine Vokabel raus ist", true);
+
+// ------------------------------------------------------------------ Töne
+// Mit Web Audio erzeugt - keine Tondateien nötig.
+const ton = {
+  ctx: null,
+  spielen(noten, art = "sine", laut = 0.18) {
+    if (!einst.sounds) return;
+    try {
+      this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (this.ctx.state === "suspended") this.ctx.resume();
+      let t = this.ctx.currentTime + 0.01;
+      for (const [frequenz, dauer] of noten) {
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = art; o.frequency.value = frequenz;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(laut, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dauer);
+        o.connect(g).connect(this.ctx.destination);
+        o.start(t); o.stop(t + dauer + 0.02);
+        t += dauer * 0.85;
+      }
+    } catch (e) { /* ohne Ton weiter */ }
+  },
+  richtig() { this.spielen([[660, 0.09], [990, 0.14]]); },
+  falsch() { this.spielen([[220, 0.16], [165, 0.22]], "triangle", 0.25); },
+  klick() { this.spielen([[880, 0.07]], "sine", 0.12); },
+  erfolg() { this.spielen([[523, 0.1], [659, 0.1], [784, 0.1], [1047, 0.35]], "triangle", 0.22); },
+  rekord() { this.spielen([[523, 0.12], [523, 0.12], [784, 0.14], [1047, 0.14], [784, 0.12], [1047, 0.45]], "square", 0.08); },
 };
-dunkelSystem.addEventListener("change", themaAnzeigen);
-themaAnzeigen();
+
+// Bildschirm leuchtet grün (gold beim Rekord) - pointer-events: none, man kann weitertippen
+function jubeln(titel, unter, probe, gold) {
+  if (!probe && !gold && !einst.erfolg) return;
+  const alt = $("jubel"); if (alt) alt.remove();
+  const j = el("div"); j.id = "jubel";
+  if (gold) j.classList.add("gold");
+  j.append(el("div", "gross", titel), el("div", "unter", unter || ""));
+  document.body.appendChild(j);
+  setTimeout(() => j.remove(), 1500);
+  if (gold) ton.rekord(); else ton.erfolg();
+}
+function geschafftJubeln(latein) {
+  jubeln("✓ Geschafft!", `„${latein}“ ist raus aus der Fehlerliste`);
+}
 
 function fehlerZahl(n) {
   const z = $("fehler-zahl");
@@ -1002,7 +1249,14 @@ document.addEventListener("focusin", tastaturPruefen);
 document.addEventListener("focusout", () => setTimeout(tastaturPruefen, 50));
 
 async function quizWeiter() {
-  if (quizPhase === "frage") quizZeigen(await api("quiz/pruefen", { antwort: $("q-antwort").value }));
+  if (quizPhase === "frage") {
+    const z = await api("quiz/pruefen", { antwort: $("q-antwort").value });
+    quizZeigen(z);
+    if (z.phase === "antwort") {
+      if (z.geschafft && einst.erfolg) geschafftJubeln(z.nachschlagen);
+      else if (z.bewertung === "falsch") ton.falsch(); else ton.richtig();
+    }
+  }
   else if (quizPhase === "antwort") quizZeigen(await api("quiz/weiter"));
 }
 $("q-knopf").onclick = quizWeiter;
@@ -1427,8 +1681,279 @@ $("v-richtung").onclick = () => {
 };
 
 // ------------------------------------------------------------------ Start
+// ------------------------------------------------------------------ Minispiele
+const SPIEL_INFO = {
+  zeit: ["⏱️", "Zeitrennen", "So viele Vokabeln wie möglich, bevor die Zeit abläuft."],
+  leben: ["❤️", "10 Leben", "Jede falsche Antwort kostet ein Leben. Wie weit kommst du?"],
+  paare: ["🔗", "Paare finden", "Links Deutsch, rechts Latein: tipp die zwei, die zusammengehören. Schnell!"],
+};
+let spielWahl = speicher.holen("spiel-wahl", { spiel: "zeit", lektionen: "alle", modus: "ld", dauer: "60" });
+let sp = null;                 // das laufende Spiel
+let letzteSpielAuswahl = null;
+
+function spielAuswahl() {
+  return { spiel: spielWahl.spiel, lektionen: $("s-lektionen").value || "alle",
+           modus: $("s-richtung").dataset.wert, dauer: $("s-dauer").dataset.wert };
+}
+function spielMenueAufbauen() {
+  const wahl = $("s-wahl");
+  wahl.textContent = "";
+  for (const [k, [emoji, name]] of Object.entries(SPIEL_INFO)) {
+    const b = el("button", "seg" + (k === spielWahl.spiel ? " an" : ""));
+    b.type = "button";
+    b.append(el("span", "emoji", emoji), el("span", "nm", name));
+    b.onclick = () => { spielWahl.spiel = k; spielMenueAufbauen(); };
+    wahl.appendChild(b);
+  }
+  $("s-erklaerung").textContent = SPIEL_INFO[spielWahl.spiel][2];
+  $("s-lektionen").value = spielWahl.lektionen;
+  const ls = info.lektionen;
+  $("s-lektionen-hinweis").textContent = `z. B. 1-8 · 3,5 · alle   (vorhanden: ${ls[0]}–${ls[ls.length - 1]})`;
+  segmente($("s-richtung"), [["ld", "La → De"], ["dl", "De → La"], ["mix", "gemischt"]], spielWahl.modus, rekordLaden);
+  segmente($("s-dauer"), [["30", "30 s"], ["60", "60 s"], ["120", "2 min"]], spielWahl.dauer, rekordLaden);
+  $("s-richtung-block").hidden = spielWahl.spiel === "paare";
+  $("s-dauer-block").hidden = spielWahl.spiel === "leben";
+  rekordLaden();
+}
+async function rekordLaden() {
+  const r = await api("spiel/rekorde", spielAuswahl(), true).catch(() => null);
+  if (!r) return;
+  $("s-rekord").textContent = r.bester ? `${r.bester.punkte}  ·  ${datum(r.bester.am)}` : "noch keiner";
+  const liste = $("s-rekorde");
+  liste.textContent = "";
+  $("s-rekorde-titel").hidden = !r.alle.length;
+  for (const x of r.alle) {
+    const k = el("div", "karte paar");
+    k.append(el("span", null, (SPIEL_INFO[x.spiel] || ["🏆"])[0] + "  " + x.beschreibung), el("span", "lat", String(x.punkte)));
+    k.style.cursor = "default";
+    liste.appendChild(k);
+  }
+}
+function datum(iso) {
+  try { return new Date(iso).toLocaleDateString("de-DE"); } catch (e) { return ""; }
+}
+$("s-lektionen").addEventListener("input", spaeter(rekordLaden, 300));
+
+function spielAnsicht(welche) {
+  for (const id of ["s-menue", "s-tipp", "s-paare", "s-ende"]) $(id).hidden = id !== welche;
+  $("v-spiele").scrollTop = 0;
+}
+async function spielStarten(auswahl) {
+  const r = await api("spiel/start", auswahl);
+  if (r.fehler) { $("s-fehler").textContent = r.fehler; spielAnsicht("s-menue"); return; }
+  $("s-fehler").textContent = "";
+  letzteSpielAuswahl = auswahl;
+  sp = { spiel: r.spiel, dauer: r.dauer, punkte: 0, leben: r.leben, falsche: [], fertig: false,
+         rekord: r.rekord ? r.rekord.punkte : 0, ende: Date.now() + r.dauer * 1000, uhr: null, warten: false };
+  if (r.spiel === "paare") paareStarten(r.paare);
+  else {
+    spielAnsicht("s-tipp");
+    $("s-letzte").textContent = "";
+    spielFrage(r.frage);
+    spielKopf();
+    $("s-antwort").focus();
+  }
+  if (r.spiel !== "leben") sp.uhr = setInterval(spielUhr, 200);
+}
+$("s-start").onclick = () => {
+  const a = spielAuswahl();
+  spielWahl = { ...spielWahl, lektionen: a.lektionen, modus: a.modus, dauer: a.dauer };
+  speicher.setzen("spiel-wahl", spielWahl);
+  spielStarten(a);
+};
+function spielUhr() {
+  if (!sp || sp.fertig) return;
+  const rest = Math.max(0, sp.ende - Date.now());
+  const p = sp.spiel === "paare" ? "s-paare-" : "s-";
+  const st = $(p + "status");
+  st.textContent = "⏱ " + Math.ceil(rest / 1000) + " s";
+  st.classList.toggle("knapp", rest < 10000);
+  $(p + "balken").style.width = (100 * rest / (sp.dauer * 1000)) + "%";
+  if (rest <= 0) spielBeenden();
+}
+function spielKopf() {
+  if (sp.spiel === "leben") {
+    $("s-status").textContent = "❤️ " + sp.leben;
+    $("s-status").classList.toggle("knapp", sp.leben <= 3);
+    $("s-balken").style.width = (100 * sp.leben / 10) + "%";
+  } else spielUhr();
+  $("s-punkte").textContent = `${sp.punkte} richtig`;
+}
+function spielFrage(f) {
+  if (sp) sp.frageText = f ? f.frage : "";
+  $("s-untertitel").textContent = f ? f.untertitel : "";
+  $("s-frage-text").textContent = f ? f.frage : "";
+  $("s-zusatz").textContent = (f && f.zusatz) || "";
+  $("s-antwort").value = "";
+}
+async function spielAntworten() {
+  if (!sp || sp.fertig || sp.warten || sp.spiel === "paare") return;
+  sp.warten = true;
+  let r;
+  try { r = await api("spiel/antwort", { antwort: $("s-antwort").value }); }
+  finally { if (sp) sp.warten = false; }
+  if (r.fehler) { spielAnsicht("s-menue"); return; }
+  if (r.bewertung) {
+    const gut = r.bewertung !== "falsch";
+    sp.punkte = r.punkte; sp.leben = r.leben;
+    const feld = $("s-antwort");
+    feld.classList.remove("gut", "schlecht"); void feld.offsetWidth;
+    feld.classList.add(gut ? "gut" : "schlecht");
+    setTimeout(() => feld.classList.remove("gut", "schlecht"), 350);
+    const letzte = $("s-letzte");
+    letzte.textContent = "";
+    letzte.append(el("span", gut ? "gut" : "schlecht", gut ? "✓ " : "✗ "),
+                  el("span", null, `${sp.frageText} → ${r.loesung}`));
+    if (!gut) sp.falsche.push({ latein: r.latein, deutsch: r.deutsch });
+    if (r.geschafft && einst.erfolg) geschafftJubeln(r.latein);
+    else if (gut) ton.richtig(); else ton.falsch();
+    spielKopf();
+  }
+  if (r.ende) { spielEnde(r.ende); return; }
+  spielFrage(r.frage);
+}
+$("s-knopf").onclick = spielAntworten;
+$("s-knopf").addEventListener("pointerdown", (e) => {
+  if (document.activeElement === $("s-antwort")) e.preventDefault();
+});
+$("s-antwort").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); spielAntworten(); }
+});
+
+// --- Paare finden: läuft ganz im Browser, damit es schnell geht
+function paareStarten(paare) {
+  spielAnsicht("s-paare");
+  sp.pool = paare; sp.naechstes = 0; sp.links = []; sp.rechts = []; sp.wahl = null; sp.sperre = false;
+  for (let i = 0; i < 4; i++) {
+    const p = paarZiehen();
+    if (!p) break;
+    sp.links.push(p); sp.rechts.push(p);
+  }
+  // Rechts gemischt, damit die Paare nicht nebeneinander stehen
+  for (let i = sp.rechts.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [sp.rechts[i], sp.rechts[j]] = [sp.rechts[j], sp.rechts[i]];
+  }
+  if (sp.rechts.length > 1 && sp.rechts.every((p, i) => p === sp.links[i])) sp.rechts.push(sp.rechts.shift());
+  paareZeichnen();
+  $("s-paare-punkte").textContent = "0 Paare";
+  spielUhr();
+}
+function paarZiehen() {
+  const sichtbar = new Set([...sp.links, ...sp.rechts].filter(Boolean));
+  for (let n = 0; n < sp.pool.length; n++) {
+    const p = sp.pool[sp.naechstes % sp.pool.length];
+    sp.naechstes++;
+    if (sichtbar.has(p)) continue;
+    if ([...sichtbar].some((q) => q.de === p.de || q.la === p.la)) continue;
+    return p;
+  }
+  return null;
+}
+function paareZeichnen(neuL, neuR) {
+  const zeichnen = (behaelter, liste, seite, neu) => {
+    behaelter.textContent = "";
+    liste.forEach((p, i) => {
+      const b = el("button", "karte-p " + seite + (i === neu ? " neu" : ""), p ? (seite === "de" ? p.de : p.la) : "");
+      b.type = "button";
+      if (!p) b.style.visibility = "hidden";
+      if (sp.wahl && sp.wahl.seite === seite && sp.wahl.i === i) b.classList.add("an");
+      b.onclick = () => paarTippen(seite, i, b);
+      behaelter.appendChild(b);
+    });
+  };
+  zeichnen($("s-links"), sp.links, "de", neuL);
+  zeichnen($("s-rechts"), sp.rechts, "la", neuR);
+}
+function paarTippen(seite, i, knopf) {
+  if (!sp || sp.fertig || sp.sperre) return;
+  if (!sp.wahl || sp.wahl.seite === seite) {
+    sp.wahl = { seite, i };
+    for (const b of document.querySelectorAll(".karte-p.an")) b.classList.remove("an");
+    knopf.classList.add("an");
+    return;
+  }
+  const iL = seite === "de" ? i : sp.wahl.i, iR = seite === "la" ? i : sp.wahl.i;
+  const kL = $("s-links").children[iL], kR = $("s-rechts").children[iR];
+  const pL = sp.links[iL], pR = sp.rechts[iR];
+  sp.wahl = null;
+  for (const b of [kL, kR]) b.classList.remove("an");
+  if (pL && pR && (pL === pR || pL.de === pR.de)) {
+    sp.punkte++;
+    $("s-paare-punkte").textContent = `${sp.punkte} Paare`;
+    kL.classList.add("gut"); kR.classList.add("gut");
+    ton.klick();
+    sp.sperre = true;
+    setTimeout(() => {
+      if (!sp || sp.fertig) return;
+      sp.links[iL] = null; sp.rechts[iR] = null;
+      const neu = paarZiehen();
+      sp.links[iL] = neu; sp.rechts[iR] = neu;
+      sp.sperre = false;
+      paareZeichnen(iL, iR);
+    }, 160);
+  } else {
+    sp.falsche.push({ latein: pR ? pR.la : "", deutsch: pL ? pL.de : "", paar: true });
+    kL.classList.add("schlecht"); kR.classList.add("schlecht");
+    ton.falsch();
+    setTimeout(() => { kL.classList.remove("schlecht"); kR.classList.remove("schlecht"); }, 320);
+  }
+}
+
+async function spielBeenden() {
+  if (!sp || sp.fertig) return;
+  sp.fertig = true;
+  clearInterval(sp.uhr);
+  const r = await api("spiel/ende", { punkte: sp.punkte });
+  if (r.fehler) { spielAnsicht("s-menue"); return; }
+  spielEnde(r, true);
+}
+function spielEnde(r, vonUhr) {
+  if (!sp) return;
+  sp.fertig = true;
+  clearInterval(sp.uhr);
+  const zeitUm = sp.spiel !== "leben" && Date.now() >= sp.ende - 300;
+  $("s-ende-titel").textContent = sp.spiel === "leben" && sp.leben <= 0 ? "Keine Leben mehr!"
+    : zeitUm ? "Zeit um!" : "Spiel beendet";
+  $("s-ende-beschreibung").textContent = r.beschreibung;
+  $("s-ende-zahl").textContent = sp.spiel === "paare" ? `${r.punkte} Paare` : `${r.punkte} richtig`;
+  const rek = $("s-ende-rekord");
+  if (r.neuer_rekord) {
+    rek.textContent = "🏆 Neuer Rekord!" + (r.vorher != null ? `  (vorher ${r.vorher})` : "");
+    rek.style.color = "var(--gruen)";
+    jubeln("🏆 Neuer Rekord!", `${r.punkte} – ${r.beschreibung}`, false, true);
+  } else {
+    rek.textContent = r.rekord ? `Rekord: ${r.rekord.punkte}` : "";
+    rek.style.color = "";
+  }
+  const unter = [];
+  if (sp.spiel !== "paare") unter.push(r.lernstand);
+  else if (sp.falsche.length) unter.push(`${sp.falsche.length}× daneben getippt`);
+  $("s-ende-unter").textContent = unter.join("\n");
+  $("s-ende-unter").style.whiteSpace = "pre-line";
+  const falsche = sp.spiel === "paare" ? [] : sp.falsche;
+  $("s-ende-fehler-titel").hidden = !falsche.length;
+  const liste = $("s-ende-fehler");
+  liste.textContent = "";
+  for (const f of falsche) {
+    const k = el("div", "karte paar");
+    k.append(el("span", "lat", f.latein), el("span", "de", f.deutsch));
+    k.onclick = () => nachschlagen(f.latein);
+    liste.appendChild(k);
+  }
+  spielAnsicht("s-ende");
+  if (document.activeElement) document.activeElement.blur();
+}
+$("s-beenden").onclick = spielBeenden;
+$("s-paare-beenden").onclick = spielBeenden;
+$("s-nochmal").onclick = () => { if (letzteSpielAuswahl) spielStarten(letzteSpielAuswahl); };
+$("s-zurueck").onclick = () => { sp = null; spielAnsicht("s-menue"); rekordLaden(); };
+
 (async function start() {
   info = await api("start");
+  if (info.einstellungen) { einst = info.einstellungen; designAnwenden(); }
+  einstellungenZeigen();
+  spielMenueAufbauen();
   $("laden").hidden = true;
   $("f-konto").hidden = !info.konto;
   $("arena-knopf").hidden = !info.konto;

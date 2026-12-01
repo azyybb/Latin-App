@@ -61,8 +61,9 @@ def schluessel(gruppe, eintrag):
 class FehlerListe:
     """Laedt, pflegt und speichert die Fehlervokabeln."""
 
-    def __init__(self, pfad=DATEI):
+    def __init__(self, pfad=DATEI, ziel=ZIEL_PUNKTE):
         self.pfad = Path(pfad)
+        self.ziel = ziel             # so oft richtig, dann ist sie raus (Einstellungen)
         self.vokabeln = {}
         self.warnung = None
         self.laden()
@@ -150,7 +151,7 @@ class FehlerListe:
         v["punkte"] += 1
         v["richtig"] += 1
         v["zuletzt"] = jetzt()
-        geschafft = v["punkte"] >= ZIEL_PUNKTE
+        geschafft = v["punkte"] >= self.ziel
         if geschafft:
             v["archiviert"] = True
             v["geschafft_am"] = jetzt()
@@ -206,8 +207,8 @@ class FehlerListe:
 
     def fortschritt(self, v):
         """●●○ als kleine Fortschrittsanzeige."""
-        voll = max(0, min(ZIEL_PUNKTE, v["punkte"]))
-        return "●" * voll + "○" * (ZIEL_PUNKTE - voll)
+        voll = max(0, min(self.ziel, v["punkte"]))
+        return "●" * voll + "○" * (self.ziel - voll)
 
 
 class Statistik:
@@ -294,3 +295,79 @@ class Statistik:
         z = self.zahlen()
         return (f"gelernt: {z['einzelne']} einzelne Vokabeln  ·  "
                 f"{z['abfragen']} Abfragen")
+
+
+def _json_laden(pfad):
+    """Datei lesen; fehlt sie oder ist sie kaputt, gibt es ein leeres dict."""
+    try:
+        with open(pfad, encoding="utf-8") as fh:
+            daten = json.load(fh)
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+        return {}
+    return daten if isinstance(daten, dict) else {}
+
+
+class Einstellungen:
+    """Was man unter "Einstellungen" waehlt - gespeichert in einstellungen.json
+    beim Lernstand (nicht im Browser: die Handy-App bekommt bei jedem Start eine
+    neue Adresse und damit einen leeren Browserspeicher)."""
+
+    DESIGNS = ("auto", "hell", "dunkel")
+    FARBEN = ("blau", "gruen", "lila", "orange", "pink", "tuerkis")
+    STANDARD = {"sounds": True, "erfolg": True, "design": "auto", "farbe": "blau",
+                "ziel": ZIEL_PUNKTE}
+
+    def __init__(self, pfad=pfade.EINSTELLUNGEN):
+        self.pfad = Path(pfad)
+        self.werte = dict(self.STANDARD)
+        self.warnung = None
+        self._uebernehmen(_json_laden(self.pfad))
+
+    def _uebernehmen(self, d):
+        if isinstance(d.get("sounds"), bool):
+            self.werte["sounds"] = d["sounds"]
+        if isinstance(d.get("erfolg"), bool):
+            self.werte["erfolg"] = d["erfolg"]
+        if d.get("design") in self.DESIGNS:
+            self.werte["design"] = d["design"]
+        if d.get("farbe") in self.FARBEN:
+            self.werte["farbe"] = d["farbe"]
+        try:
+            ziel = int(d.get("ziel", self.werte["ziel"]))
+        except (TypeError, ValueError):
+            ziel = self.werte["ziel"]
+        self.werte["ziel"] = max(1, min(10, ziel))
+
+    def setzen(self, d):
+        self._uebernehmen(d)
+        if not schreiben(self.pfad, dict(self.werte, geaendert=jetzt())):
+            self.warnung = "Die Einstellungen konnten nicht gespeichert werden."
+        return dict(self.werte)
+
+
+class Rekorde:
+    """Highscores der Minispiele - je Spiel und Auswahl (Lektionen, Zeit) der
+    beste Wert.  Gespeichert in minispiele.json beim Lernstand."""
+
+    def __init__(self, pfad=pfade.MINISPIELE):
+        self.pfad = Path(pfad)
+        roh = _json_laden(self.pfad).get("rekorde")
+        self.rekorde = {k: v for k, v in (roh or {}).items()
+                        if isinstance(v, dict) and isinstance(v.get("punkte"), int)}
+
+    def bester(self, schluessel):
+        return self.rekorde.get(schluessel)
+
+    def eintragen(self, schluessel, punkte, spiel, beschreibung):
+        """Gibt (neuer_rekord, alter_rekord_oder_None) zurueck."""
+        alt = self.rekorde.get(schluessel)
+        if punkte <= 0 or (alt and punkte <= alt["punkte"]):
+            return False, alt
+        self.rekorde[schluessel] = {"punkte": punkte, "spiel": spiel,
+                                    "beschreibung": beschreibung, "am": jetzt()}
+        schreiben(self.pfad, {"version": VERSION, "geaendert": jetzt(), "rekorde": self.rekorde})
+        return True, alt
+
+    def alle(self):
+        return sorted(({"k": k, **v} for k, v in self.rekorde.items()),
+                      key=lambda r: (r["spiel"], -r["punkte"]))
