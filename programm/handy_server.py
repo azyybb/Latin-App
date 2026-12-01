@@ -699,8 +699,8 @@ class Trainer:
         eigen_zaehlen = d.get("eigennamen")
         if not isinstance(eigen_zaehlen, bool):
             eigen_zaehlen = self.einstellungen.werte["eigennamen_zaehlen"]
-        # Schluessel -> [Wortart, Lektionen, Eigenname?].  Eine Vokabel, die in
-        # mehreren Lektionen steht (esse: 1 und 8), zaehlt bei jeder davon mit.
+        # Schluessel -> [Wortart, Lektionen, Eigenname?].  Antworten zaehlen bei
+        # der Lektion, in der gefragt wurde (aeltere: bei der ersten Lektion).
         index = {}
         for g in self.db.groups:
             for e in g["entries"]:
@@ -713,24 +713,53 @@ class Trainer:
             return {"abfragen": 0, "falsch": 0, "offen": 0, "vokabeln": 0, "abgefragt": 0}
         wortarten, lektionen, gesamt = {}, {}, leer()
 
-        def buchen(k, feld, wert):
+        def buchen(k, feld, wert, lektion_nr):
+            """lektion_nr: eine Lektion, oder None = bei jeder Lektion des Worts."""
             info = index.get(k)
             if not info or (info[2] and not eigen_zaehlen):
                 return
             ziele = [wortarten.setdefault(info[0], leer()), gesamt]
-            ziele += [lektionen.setdefault(n, leer()) for n in info[1]]
+            nummern = info[1] if lektion_nr is None else [lektion_nr]
+            for n in nummern:
+                ziel = lektionen.setdefault(n, leer())
+                ziel[feld] += wert
             for ziel in ziele:
                 ziel[feld] += wert
 
-        for k in index:
-            buchen(k, "vokabeln", 1)
+        def nur_lektion(k, feld, wert, n):
+            """Nur die Lektionszeile - fuer Teile einer Vokabel."""
+            info = index.get(k)
+            if not info or (info[2] and not eigen_zaehlen):
+                return
+            lektionen.setdefault(n, leer())[feld] += wert
+
+        for k, info in index.items():
+            for n in info[1]:
+                nur_lektion(k, "vokabeln", 1, n)
+            if not (info[2] and not eigen_zaehlen):
+                wortarten.setdefault(info[0], leer())["vokabeln"] += 1
+                gesamt["vokabeln"] += 1
         for k, z in self.statistik.vokabeln.items():
-            buchen(k, "abfragen", z.get("abfragen", 0))
-            buchen(k, "falsch", z.get("falsch", 0))
-            if z.get("abfragen"):
-                buchen(k, "abgefragt", 1)
-        for k, _v in self.fehler.aktive():
-            buchen(k, "offen", 1)
+            info = index.get(k)
+            if not info:
+                continue
+            # Wortart und Gesamt: die Summe
+            if not (info[2] and not eigen_zaehlen):
+                for ziel in (wortarten.setdefault(info[0], leer()), gesamt):
+                    ziel["abfragen"] += z.get("abfragen", 0)
+                    ziel["falsch"] += z.get("falsch", 0)
+                    ziel["abgefragt"] += 1 if z.get("abfragen") else 0
+            # Lektionen: dort, wo gefragt wurde
+            for n, teil in self.statistik.anteile(k, min(info[1])).items():
+                nur_lektion(k, "abfragen", teil["abfragen"], n)
+                nur_lektion(k, "falsch", teil["falsch"], n)
+                if teil["abfragen"]:
+                    nur_lektion(k, "abgefragt", 1, n)
+        for k, v in self.fehler.aktive():
+            info = index.get(k)
+            if not info:
+                continue
+            buchen(k, "offen", 1, self._fehler_lektion(k, v, min(info[1])))
 
         def zeilen(gruppen, name):
             liste = []
@@ -753,6 +782,14 @@ class Trainer:
                 "lektion": sorted(zeilen(lektionen, lambda n: f"Lektion {n}"),
                                   key=lambda z: int(z["name"].split()[-1]))}
 
+    def _fehler_lektion(self, k, v, erste):
+        """In welcher Lektion eine Fehlervokabel zaehlt: wo sie zuletzt falsch war,
+        sofern die Statistik dort Fehler kennt - sonst wo die meisten Fehler sind."""
+        teile = {l: z for l, z in self.statistik.anteile(k, erste).items() if z["falsch"]}
+        if v.get("lektion") in teile or not teile:
+            return v.get("lektion") if v.get("lektion") is not None else erste
+        return max(teile, key=lambda l: (teile[l]["falsch"], l))
+
     # -------------------------------------------------- Lektionen zuruecksetzen
     def lektionen_loeschen(self, d):
         """Statistik und Fehlerliste fuer die gewaehlten Lektionen loeschen.
@@ -762,20 +799,35 @@ class Trainer:
         lektionen = quiz.lektionen_parsen(str(d.get("lektionen", "")), self.lektionen)
         if not lektionen or str(d.get("lektionen", "")).strip().lower() in ("", "alle", "all", "*"):
             return {"fehler": "Bitte Lektionen angeben, z. B. 16,18 oder 16-18."}
-        wo = {}                                    # Schluessel -> Lektionen, in denen er steht
+        erste = {}                                 # Schluessel -> erste Lektion des Worts
         for g in self.db.groups:
             for e in g["entries"]:
-                wo.setdefault(FD.schluessel(g, e), set()).add(e["lektion"])
-        ziel = [k for k, ls in wo.items() if ls <= lektionen]
-        geschuetzt = [k for k, ls in wo.items() if ls & lektionen and not ls <= lektionen
-                      and (k in self.statistik.vokabeln or k in self.fehler.vokabeln)]
-        stat = [k for k in ziel if k in self.statistik.vokabeln]
-        fehl = [k for k in ziel if k in self.fehler.vokabeln]
-        antwort = {"statistik": len(stat), "fehlerliste": len(fehl), "geschuetzt": len(geschuetzt),
+                k = FD.schluessel(g, e)
+                erste[k] = min(erste.get(k, e["lektion"]), e["lektion"])
+        # Fehlerliste: die Lektion, in der zuletzt falsch beantwortet wurde
+        # ... ausser sie war auch in einer anderen Lektion schon falsch
+        def anderswo_falsch(k):
+            return any(z["falsch"] for l, z in self.statistik.anteile(k, erste.get(k, 0)).items()
+                       if l not in lektionen)
+        fehl = [k for k, v in self.fehler.vokabeln.items()
+                if (v.get("lektion") if v.get("lektion") is not None else erste.get(k)) in lektionen
+                and not anderswo_falsch(k)]
+        ja = d.get("ja") is True
+        vokabeln, antworten = self.statistik.lektionen_entfernen(erste, lektionen, nur_zaehlen=not ja)
+        antwort = {"statistik": vokabeln, "antworten": antworten, "fehlerliste": len(fehl),
                    "lektionen": sorted(lektionen)}
-        if d.get("ja") is True:
-            self.statistik.viele_entfernen(stat)
+        if ja:
             self.fehler.viele_entfernen(fehl)
+            # Was bleibt und noch auf eine geloeschte Lektion zeigt, umhaengen
+            umgehaengt = False
+            for k, v in self.fehler.vokabeln.items():
+                if v.get("lektion") in lektionen:
+                    neu = self._fehler_lektion(k, v, erste.get(k, 0))
+                    if neu not in lektionen:
+                        v["lektion"] = neu
+                        umgehaengt = True
+            if umgehaengt:
+                self.fehler.speichern()
             antwort["geloescht"] = True
             antwort["lernstand"] = self.lernstand_text()
         return antwort

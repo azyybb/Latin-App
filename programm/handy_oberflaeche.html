@@ -935,8 +935,7 @@ $("e-lek-los").onclick = async () => {
     meldung.textContent = `Für ${lt} gibt es nichts zu löschen.`;
     return;
   }
-  const schutz = v.geschuetzt ? ` ${v.geschuetzt} Vokabeln, die auch in anderen Lektionen stehen, bleiben unverändert.` : "";
-  rueckfrage("Zurücksetzen", `${lt}: ${v.statistik} Vokabeln aus der Statistik und ${v.fehlerliste} aus der Fehlerliste werden gelöscht.${schutz}`,
+  rueckfrage("Zurücksetzen", `${lt}: ${v.antworten} Antworten zu ${v.statistik} Vokabeln werden aus der Statistik gelöscht, ${v.fehlerliste} Vokabeln aus der Fehlerliste. Antworten aus anderen Lektionen bleiben.`,
     "Jetzt löschen", async () => {
       const r = await api("lektionen/loeschen", { lektionen: lek, ja: true });
       meldung.textContent = `Gelöscht: ${lt}.`;

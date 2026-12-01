@@ -271,7 +271,13 @@ class Statistik:
         if isinstance(roh, dict):
             for k, v in roh.items():
                 if isinstance(v, dict):
-                    self.vokabeln[k] = {f: int(v.get(f, 0) or 0) for f in self.FELDER}
+                    eintrag = {f: int(v.get(f, 0) or 0) for f in self.FELDER}
+                    je = v.get("je_lektion")
+                    if isinstance(je, dict):
+                        eintrag["je_lektion"] = {
+                            str(l): {f: int(z.get(f, 0) or 0) for f in self.FELDER}
+                            for l, z in je.items() if isinstance(z, dict)}
+                    self.vokabeln[k] = eintrag
         self.seit = daten.get("seit") or jetzt()
 
     def speichern(self):
@@ -289,11 +295,58 @@ class Statistik:
             return
         k = schluessel(gruppe, eintrag)
         eigen = self.vokabeln.setdefault(k, {f: 0 for f in self.FELDER})
-        for ziel in (self.gesamt, eigen):
+        # Zusaetzlich je Lektion: dieselbe Vokabel kann in mehreren stehen (esse: 1 und 8)
+        lektion = eigen.setdefault("je_lektion", {}).setdefault(
+            str(eintrag.get("lektion", 0)), {f: 0 for f in self.FELDER})
+        for ziel in (self.gesamt, eigen, lektion):
             ziel["abfragen"] += 1
             ziel[bewertung] += 1
         if speichern:
             self.speichern()
+
+    def anteile(self, k, erste_lektion):
+        """Lektion -> Zaehler fuer eine Vokabel.  Antworten von frueher, als die
+        Lektion noch nicht mitgespeichert wurde, zaehlen fuer die Lektion, in
+        der das Wort zuerst vorkommt."""
+        v = self.vokabeln.get(k)
+        if not v:
+            return {}
+        teile = {int(l): dict(z) for l, z in (v.get("je_lektion") or {}).items()
+                 if str(l).lstrip("-").isdigit()}
+        rest = {f: v[f] - sum(z[f] for z in teile.values()) for f in self.FELDER}
+        if rest["abfragen"] > 0:
+            ziel = teile.setdefault(erste_lektion, {f: 0 for f in self.FELDER})
+            for f in self.FELDER:
+                ziel[f] += max(0, rest[f])
+        return teile
+
+    def lektionen_entfernen(self, erste, lektionen, nur_zaehlen=False):
+        """Alle Antworten aus den gegebenen Lektionen loeschen.
+        erste: Schluessel -> erste Lektion der Vokabel.
+        Gibt (betroffene Vokabeln, geloeschte Antworten) zurueck."""
+        vokabeln = antworten = 0
+        for k in list(self.vokabeln):
+            teile = self.anteile(k, erste.get(k, 0))
+            weg = {l: z for l, z in teile.items() if l in lektionen}
+            if not weg:
+                continue
+            vokabeln += 1
+            antworten += sum(z["abfragen"] for z in weg.values())
+            if nur_zaehlen:
+                continue
+            for z in weg.values():
+                for f in self.FELDER:
+                    self.gesamt[f] = max(0, self.gesamt[f] - z[f])
+            bleibt = {l: z for l, z in teile.items() if l not in lektionen}
+            if not bleibt or not sum(z["abfragen"] for z in bleibt.values()):
+                del self.vokabeln[k]
+                continue
+            v = {f: sum(z[f] for z in bleibt.values()) for f in self.FELDER}
+            v["je_lektion"] = {str(l): z for l, z in bleibt.items()}
+            self.vokabeln[k] = v
+        if vokabeln and not nur_zaehlen:
+            self.speichern()
+        return vokabeln, antworten
 
     def viele_entfernen(self, schluessel):
         """Einzelne Vokabeln aus der Statistik nehmen und ihre Zaehler auch von der
