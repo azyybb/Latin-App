@@ -252,12 +252,62 @@ h1 { font-size: 1.375rem; margin: 2px 0 4px; }
 .farbe.an { border-color: var(--text); }
 .farbe-name { font-size: 0.75rem; text-align: center; color: var(--grau); margin-top: 2px; }
 
+/* ---------- Icons (statt Emojis) ---------- */
+.ikon { display: inline-flex; width: 1.15em; height: 1.15em; vertical-align: -0.2em; flex: none; }
+.ikon svg { width: 100%; height: 100%; }
+.spielwahl .seg .ikon { width: 28px; height: 28px; color: var(--blau); }
+.spielwahl .seg.an .ikon { color: var(--blau); }
+.rekordbox .pokal { width: 30px; height: 30px; color: var(--blau); display: inline-flex; }
+.leerbild .ikon { width: 52px; height: 52px; color: var(--rand-stark); margin-bottom: 8px; }
+.spielkopf .status { display: inline-flex; align-items: center; gap: 6px; }
+.platz-zahl { display: inline-flex; width: 1.9em; height: 1.9em; border-radius: 50%; align-items: center;
+  justify-content: center; font-size: 1rem; font-weight: 800; border: 2px solid var(--rand-stark); }
+.platz-zahl.p1 { border-color: #c9a227; color: #a8841a; }
+.platz-zahl.p2 { border-color: #9aa4ad; color: #6b7680; }
+.platz-zahl.p3 { border-color: #b87333; color: #96591f; }
+
 /* ---------- Auswertung ---------- */
+:root { --d-gut: #1f6fbf; --d-schlecht: #c5221f; }
+:root.dunkel-an { --d-gut: #3d8fd1; --d-schlecht: #e05d44; }
+.kacheln { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.kachel { padding: 10px 12px; }
+.kachel .wert { font-size: 1.5rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.kachel .titel { font-size: 0.8125rem; font-weight: 600; color: var(--grau); }
+.kachel .unter { font-size: 0.75rem; color: var(--grau); margin-top: 2px; line-height: 1.3; }
+.diagramm h3 { margin: 0 0 2px; font-size: 1rem; }
+.diagramm svg { display: block; width: 100%; height: auto; margin-top: 8px; touch-action: manipulation; }
+.diagramm .achse { fill: var(--grau); font-size: 10px; }
+.diagramm .gitter { stroke: var(--rand); stroke-width: 1; }
+.diagramm .treffer { fill: transparent; cursor: pointer; }
+.diagramm .treffer:hover, .diagramm .treffer.an { fill: var(--blau-hell); opacity: .6; }
+.legende { display: flex; gap: 14px; font-size: 0.8125rem; color: var(--grau); margin-top: 6px; flex-wrap: wrap; }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.diagramm .info { font-size: 0.8125rem; min-height: 1.3em; margin-top: 4px; }
+.status-chip { font-size: 0.6875rem; font-weight: 700; padding: 1px 7px; border-radius: 99px; white-space: nowrap; }
+.status-chip.sicher { background: var(--gruen-hell); color: var(--gruen); }
+.status-chip.fehler { background: var(--rot-hell); color: var(--rot); }
+.status-chip.unsicher { background: var(--blau-hell); color: var(--blau); }
+.status-chip.neu { background: var(--flaeche); color: var(--grau); border: 1px solid var(--rand); }
+.wortzeile { display: grid; grid-template-columns: 2.2em 1fr auto; gap: 10px; align-items: center; }
+.wortzeile .rang { color: var(--grau); font-size: 0.8125rem; font-variant-numeric: tabular-nums; text-align: right; }
+.wortzeile .lat { font-weight: 700; }
+.wortzeile .de { color: var(--grau); font-size: 0.8125rem; }
+.wortzeile .rechts { text-align: right; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.wortzeile .rechts b { display: block; font-size: 0.9375rem; }
+.wort-tab { width: 100%; border-collapse: collapse; font-size: 0.9375rem; margin-top: 6px; }
+.wort-tab td { padding: 5px 0; border-bottom: 1px solid var(--rand); }
+.wort-tab td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.wort-fakten { display: grid; gap: 6px; margin-top: 12px; }
+.wort-fakten .zeile-f { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9375rem; }
+.wort-fakten .zeile-f span:first-child { color: var(--grau); }
+.wort-fakten .zeile-f span:last-child { text-align: right; font-weight: 600; }
 .auswert-knopf { display: flex; align-items: center; gap: 12px; margin-top: 14px; cursor: pointer;
   width: 100%; text-align: left; }
-.auswert-knopf .gross { font-size: 1.5rem; }
+.auswert-knopf .gross { width: 30px; height: 30px; color: var(--blau); display: inline-flex; }
 .auswert-knopf .rechts { margin-left: auto; color: var(--blau); font-weight: 700; }
 .balkenliste { display: flex; flex-direction: column; gap: 4px; }
+#fa-mass { grid-template-columns: repeat(3, 1fr); }
 #fa-mass .seg { font-size: 0.8125rem; padding: 8px 4px; }
 .balkenzeile { display: grid; grid-template-columns: 8.4em 1fr 3.6em; align-items: center; gap: 10px;
   padding: 6px 2px; border-bottom: 1px solid var(--rand); }
@@ -292,10 +342,10 @@ h1 { font-size: 1.375rem; margin: 2px 0 4px; }
 /* ---------- Minispiele ---------- */
 .spielwahl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .spielwahl .seg { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; }
-.spielwahl .seg .emoji { font-size: 1.625rem; line-height: 1.1; }
+
 .spielwahl .seg .nm { font-size: 0.875rem; }
 .rekordbox { margin-top: 16px; display: flex; align-items: center; gap: 10px; }
-.rekordbox .pokal { font-size: 1.75rem; }
+
 .rekordbox b { font-size: 1.25rem; }
 .spielkopf { display: flex; align-items: center; gap: 12px; }
 .spielkopf .status { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -567,7 +617,7 @@ h1 { font-size: 1.375rem; margin: 2px 0 4px; }
       <button class="knopf haupt breit" id="f-ueben" type="button" style="margin-top:8px">Diese Vokabeln üben</button>
     </div>
     <button class="karte auswert-knopf" id="f-auswertung-knopf" type="button">
-      <span class="gross">📊</span>
+      <span class="gross"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 16v-5M11 16V6M16 16v-8"/></svg></span>
       <span><b>Auswertung</b><br><span class="leise klein">Wo hakt's? Nach Wortart und Lektion</span></span>
       <span class="rechts">›</span></button>
     <div class="leise klein" style="margin:14px 0 8px">Antippen für Nachschlagen, Zurücksetzen oder Entfernen.</div>
@@ -580,9 +630,18 @@ h1 { font-size: 1.375rem; margin: 2px 0 4px; }
       <h1 class="wachsen">Auswertung</h1>
       <button class="knopf" id="fa-zurueck" type="button" style="min-height:38px;padding:6px 12px">Zurück</button>
     </div>
-    <div class="leise" id="fa-gesamt"></div>
-    <label class="haken-zeile" style="margin-top:12px"><input type="checkbox" id="fa-eigen">
+    <label class="haken-zeile" style="margin-top:8px"><input type="checkbox" id="fa-eigen">
       <span>Eigennamen mitzählen (Iuppiter, Roma, Caesar …)</span></label>
+    <div class="kacheln" id="fa-kacheln"></div>
+
+    <div class="beschriftung">Lernverlauf</div>
+    <div class="karte diagramm" id="fa-verlauf"></div>
+    <div class="karte diagramm" id="fa-wochen" style="margin-top:8px"></div>
+
+    <div class="beschriftung">Wichtig und noch unsicher</div>
+    <div class="leise klein" style="margin-bottom:8px">Wörter, die in lateinischen Texten oft vorkommen und die du oft falsch hast – hier bringt Üben am meisten.</div>
+    <div class="liste" id="fa-baustellen"></div>
+
     <div class="beschriftung">Was soll verglichen werden?</div>
     <div class="segmente" id="fa-mass"></div>
     <div class="leise klein" id="fa-erklaerung" style="margin-top:6px"></div>
@@ -591,8 +650,20 @@ h1 { font-size: 1.375rem; margin: 2px 0 4px; }
     <div class="karte balkenliste" id="fa-wortart"></div>
     <div class="beschriftung">Nach Lektion</div>
     <div class="karte balkenliste" id="fa-lektion"></div>
-    <div class="leise klein" style="margin-top:10px">Vokabeln, die in mehreren Lektionen stehen (z. B. esse in 1 und 8), zählen bei jeder davon mit.
-      Blasse Zeilen: weniger als 5 Antworten – da sagt die Prozentzahl noch wenig.</div>
+
+    <div class="beschriftung">Wichtigste Wörter</div>
+    <div class="leise klein" style="margin-bottom:8px">Die häufigsten Wörter in klassischen Texten – aus den Lektionen deiner Wahl.</div>
+    <div class="zeile">
+      <input id="fa-wl" class="feld wachsen" placeholder="z. B. 1-15" autocomplete="off" spellcheck="false" autocapitalize="off">
+      <select id="fa-wn" class="feld" style="width:auto;flex:none">
+        <option value="20">Top 20</option><option value="50">Top 50</option><option value="100">Top 100</option>
+      </select>
+    </div>
+    <div class="leise" id="fa-wsumme" style="margin:8px 0"></div>
+    <div class="liste" id="fa-wichtig"></div>
+
+    <div class="leise klein" style="margin-top:16px">Wichtigkeit: wie oft das Wort in klassischen Texten vorkommt (LASLA-Korpus: Caesar, Cicero, Vergil, Livius …, über Collatinus). Bei Wendungen und ein paar Wörtern fehlt die Angabe.
+      Antworten zählen bei der Lektion, in der du gefragt wurdest. Blasse Zeilen: weniger als 5 Antworten.</div>
    </div>
   </div>
 </section>
@@ -655,7 +726,7 @@ h1 { font-size: 1.375rem; margin: 2px 0 4px; }
         <div class="beschriftung">Zeit</div>
         <div class="segmente" id="s-dauer"></div>
       </div>
-      <div class="karte rekordbox"><span class="pokal">🏆</span>
+      <div class="karte rekordbox"><span class="pokal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>
         <div><div class="leise klein">Rekord für diese Auswahl</div><b id="s-rekord">–</b></div></div>
       <div class="fehlertext" id="s-fehler"></div>
       <button class="knopf haupt breit" id="s-start" type="button" style="margin-top:6px">Los geht's</button>
@@ -826,6 +897,27 @@ function optionen(select, eintraege, wert) {
 function spaeter(fn, ms) {
   let t = null;
   return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
+}
+
+// ------------------------------------------------------------------ Icons
+// Schlichte Linien-Icons im Stil der Reiterleiste (statt bunter Emojis)
+const IKONEN = {
+  uhr: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
+  herz: '<path d="M12 20s-7.5-4.6-9.3-9.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.3 4C19.5 15.4 12 20 12 20z"/>',
+  paare: '<rect x="2" y="5" width="7" height="14" rx="2"/><rect x="15" y="5" width="7" height="14" rx="2"/><path d="M9 12h6"/>',
+  sortiert: '<path d="M4 6h16M4 12h11M4 18h6"/>',
+  pokal: '<path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+  saeulen: '<path d="M3 21h18M5 21v-9M9.5 21v-9M14.5 21v-9M19 21v-9M2.5 9.5 12 4l9.5 5.5z"/>',
+  ziel: '<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',
+};
+function ikon(name, cls) {
+  const s = el("span", "ikon" + (cls ? " " + cls : ""));
+  s.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + IKONEN[name] + "</svg>";
+  return s;
+}
+function mitIkon(ziel, name, text) {
+  ziel.textContent = "";
+  ziel.append(ikon(name), el("span", null, text));
 }
 
 // ------------------------------------------------------------------ Blatt
@@ -1003,7 +1095,7 @@ function sucheLeer() {
   const e = $("such-ergebnis");
   e.textContent = "";
   const leer = el("div", "leerbild");
-  leer.appendChild(el("div", "gross", "🏛️"));
+  leer.appendChild(ikon("saeulen"));
   leer.appendChild(el("div", null, "Lateinisch (auch gebeugt: rogaverunt, altissimum) oder deutsch."));
   leer.appendChild(el("div", "klein", "Mehrere Wörter gehen auch: castra posuerunt"));
   if (info) leer.appendChild(el("div", "klein", info.fuss)).style.marginTop = "18px";
@@ -1402,7 +1494,6 @@ $("q-nochmal").onclick = () => {
 // Nur auf der Website.  Der Zustand kommt vom Server; solange man in einer
 // Arena ist, fragt die Seite regelmäßig nach (auf dem Reiter öfter).
 let arena = null, arenaUhr = null, arenaFormular = null, arenaGezeigt = "";
-const MEDAILLEN = ["🥇", "🥈", "🥉"];
 
 function arenaName() {
   const n = $("a-name").value.trim();
@@ -1449,7 +1540,9 @@ function scoreboard(e) {
   if (e.beschreibung) box.appendChild(el("div", "leise klein", e.beschreibung));
   for (const z of e.zeilen) {
     const r = el("div", "rang" + (z.platz === 1 ? " erster" : "") + (z.ich ? " ich" : ""));
-    r.appendChild(el("div", "platz", MEDAILLEN[z.platz - 1] || z.platz + "."));
+    const pl = el("div", "platz");
+    pl.appendChild(el("span", "platz-zahl" + (z.platz <= 3 ? " p" + z.platz : ""), String(z.platz)));
+    r.appendChild(pl);
     const nm = el("div", "nm", z.name + (z.ich ? "  (du)" : ""));
     nm.appendChild(el("span", "leise klein", `${z.richtig} von ${z.fragen} richtig`
       + (z.gestellt < z.fragen ? `  ·  ${z.fragen - z.gestellt} nicht beantwortet` : "")));
@@ -1527,7 +1620,7 @@ function arenaSpiel(z) {
   if (m.phase === "fertig") {
     const f = $("a-fertig");
     f.textContent = "";
-    f.appendChild(el("div", "gross", "🏁"));
+    f.appendChild(ikon("ziel"));
     f.appendChild(el("div", null, `Fertig! ${m.punkte} Punkte – ★ ${m.perfekt}  ✓ ${m.richtig}  ✗ ${m.falsch}`));
     f.appendChild(el("div", "klein", z.host
       ? "Warte auf die anderen – oder beende die Runde oben."
@@ -1656,6 +1749,7 @@ function fehlerAktionen(z) {
     const knopf = (text, cls, aktion) => {
       const b = el("button", "knopf breit " + cls, text); b.type = "button"; b.onclick = aktion; a.appendChild(b);
     };
+    knopf("Statistik und Wichtigkeit", "", () => wortZeigen(z.k));
     knopf("In der Suche nachschlagen", "", () => nachschlagen(z.latein));
     knopf("Auf 0 zurücksetzen", "", async () => {
       blattZu(); fehlerLaden(await api("fehler/zuruecksetzen", { k: z.k, archiv: fehlerArchiv ? 1 : 0 }));
@@ -1711,8 +1805,13 @@ const MASSE = {
   quote: ["Fehlerquote", "Wie viel Prozent deiner Antworten falsch waren."],
   falsch: ["Fehlerpunkte", "Wie viele falsche Antworten du insgesamt gegeben hast."],
   offen: ["Fehlervokabeln", "Wie viele Vokabeln gerade in deiner Fehlerliste stehen."],
+  verlust: ["Textverlust", "Fehler × Wichtigkeit: wie viel Prozent eines echten lateinischen Textes dir durch Fehler hier entgehen. Häufige Wörter wiegen schwerer – 70 % falsch bei seltenen Namen kann weniger kosten als 20 % falsch bei et, qui, esse."],
+  gewicht: ["Wichtigkeit", "Wie viel Prozent eines klassischen Textes aus den Wörtern dieser Gruppe bestehen – unabhängig von deinen Fehlern."],
 };
 let auswertung = null, auswertMass = "quote";
+const zahlDe = (x, stellen = 1) => Number(x).toLocaleString("de-DE", { maximumFractionDigits: stellen });
+const tagKurz = (iso) => { const [, m, t] = iso.split("-"); return `${Number(t)}.${Number(m)}.`; };
+
 function auswertungAnsicht(an) {
   $("f-haupt").hidden = an;
   $("f-auswertung").hidden = !an;
@@ -1722,53 +1821,250 @@ function auswertungAnsicht(an) {
 async function auswertungLaden() {
   auswertung = await api("auswertung", { eigennamen: einst.eigennamen_zaehlen });
   auswertungZeigen();
+  wichtigLaden();
 }
+function kachel(wert, titel, unter) {
+  const k = el("div", "karte kachel");
+  k.append(el("div", "titel", titel), el("div", "wert", wert));
+  if (unter) k.appendChild(el("div", "unter", unter));
+  return k;
+}
+function statusChip(st) {
+  const namen = { sicher: "sicher", fehler: "Fehlerliste", unsicher: "unsicher", neu: "noch nie" };
+  return el("span", "status-chip " + st, namen[st] || st);
+}
+
+// Säulendiagramm (SVG): gestapelt oder gruppiert, eine y-Achse, Tippen zeigt die Werte
+function saeulen(box, { titel, unter, spalten, reihen, gestapelt, info, leer }) {
+  box.textContent = "";
+  box.appendChild(el("h3", null, titel));
+  if (unter) box.appendChild(el("div", "leise klein", unter));
+  const legende = el("div", "legende");
+  for (const r of reihen) {
+    const sp = el("span"); const i = el("i"); i.style.background = r.farbe;
+    sp.append(i, document.createTextNode(r.name)); legende.appendChild(sp);
+  }
+  box.appendChild(legende);
+  const summe = (s) => gestapelt ? s.werte.reduce((a, b) => a + b, 0) : Math.max(...s.werte);
+  const hoch = Math.max(0, ...spalten.map(summe));
+  if (!hoch && leer) { box.appendChild(el("div", "leise klein", leer)).style.marginTop = "8px"; return; }
+  // runde Achsenteilung
+  const schritt = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].find((x) => hoch / x <= 4) || Math.ceil(hoch / 4);
+  const oben = Math.max(schritt, Math.ceil(hoch / schritt) * schritt);
+  const B = 320, H = 150, L = 26, U = 18, O = 6, breite = (B - L) / spalten.length;
+  const y = (v) => O + (H - O - U) * (1 - v / oben);
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${B} ${H}`);
+  const mk = (tag, attr) => { const e = document.createElementNS(ns, tag); for (const k in attr) e.setAttribute(k, attr[k]); return e; };
+  for (let v = 0; v <= oben; v += schritt) {
+    svg.appendChild(mk("line", { x1: L, x2: B, y1: y(v), y2: y(v), class: "gitter" }));
+    const t = mk("text", { x: L - 4, y: y(v) + 3, "text-anchor": "end", class: "achse" }); t.textContent = v; svg.appendChild(t);
+  }
+  const infoZeile = el("div", "info leise");
+  const balkenBreite = Math.min(gestapelt ? 14 : 7, breite * (gestapelt ? 0.7 : 0.38));
+  spalten.forEach((s, i) => {
+    const mitte = L + breite * (i + 0.5);
+    if (gestapelt) {
+      let basis = 0;
+      s.werte.forEach((w, j) => {
+        if (!w) return;
+        const y0 = y(basis), y1 = y(basis + w);
+        const lueckeOben = basis + w < summe(s) ? 1 : 0;      // 2px-Fuge zwischen Teilen
+        const pfad = rundeSaeule(mitte - balkenBreite / 2, y1 + lueckeOben, balkenBreite, Math.max(1, y0 - y1 - (basis ? 1 : 0) - lueckeOben), basis + w === summe(s));
+        svg.appendChild(mk("path", { d: pfad, fill: reihen[j].farbe }));
+        basis += w;
+      });
+    } else {
+      s.werte.forEach((w, j) => {
+        if (!w) return;
+        const x = mitte + (j - s.werte.length / 2) * (balkenBreite + 2) + 1;
+        svg.appendChild(mk("path", { d: rundeSaeule(x, y(w), balkenBreite, y(0) - y(w), true), fill: reihen[j].farbe }));
+      });
+    }
+    if (s.beschriftung) {
+      const t = mk("text", { x: mitte, y: H - 4, "text-anchor": "middle", class: "achse" }); t.textContent = s.beschriftung; svg.appendChild(t);
+    }
+    const ziel = mk("rect", { x: L + breite * i, y: O, width: breite, height: H - O - U, class: "treffer" });
+    ziel.addEventListener("click", () => {
+      for (const r of svg.querySelectorAll(".treffer.an")) r.classList.remove("an");
+      ziel.classList.add("an");
+      infoZeile.textContent = info(s);
+    });
+    svg.insertBefore(ziel, svg.firstChild);
+  });
+  box.appendChild(svg);
+  infoZeile.textContent = "Antippen für Details";
+  box.appendChild(infoZeile);
+}
+// Säule mit 4px runder Oberkante, unten eckig
+function rundeSaeule(x, y, b, h, rund) {
+  const r = rund ? Math.min(4, b / 2, h) : 0;
+  return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + b - r}Q${x + b},${y} ${x + b},${y + r}V${y + h}Z`;
+}
+
 function auswertungZeigen() {
   const a = auswertung;
   if (!a) return;
+  const farbe = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   $("fa-eigen").checked = a.eigennamen;
   const g = a.gesamt;
-  $("fa-gesamt").textContent = g.abfragen
-    ? `Insgesamt ${g.abfragen} Antworten, davon ${g.falsch} falsch (${g.quote} %) · ${g.offen} Vokabeln in der Fehlerliste`
-    : "Noch keine Antworten – mach erst ein Quiz, dann siehst du hier, wo es hakt.";
-  segmente($("fa-mass"), Object.entries(MASSE).map(([k, [n]]) => [k, n]), auswertMass,
-           (w) => { auswertMass = w; auswertungZeigen(); });
+
+  // Kennzahlen
+  const k = $("fa-kacheln");
+  k.textContent = "";
+  k.append(kachel(zahlDe(g.abfragen, 0), "Antworten", `${g.abgefragt} verschiedene Vokabeln`),
+           kachel(g.quote + " %", "Fehlerquote", `${g.falsch} falsch · ${g.offen} in der Fehlerliste`),
+           kachel(`${g.sicher}`, "Sicher gekonnt", `von ${g.vokabeln} Vokabeln im Buch (öfter richtig als falsch, nicht in der Fehlerliste)`));
+  if (a.haeufigkeit) {
+    k.append(kachel(zahlDe(g.abdeckung) + " %", "Textabdeckung",
+      `so viel eines klassischen Textes kennst du sicher – alle Buchvokabeln zusammen: ${zahlDe(g.gewicht)} %`));
+  }
+
+  // Verlauf je Tag
+  const v = a.verlauf;
+  saeulen($("fa-verlauf"), {
+    titel: "Antworten pro Tag", unter: "die letzten 4 Wochen",
+    reihen: [{ name: "richtig", farbe: farbe("--d-gut") }, { name: "falsch", farbe: farbe("--d-schlecht") }],
+    gestapelt: true,
+    spalten: v.tage.map((t, i) => ({ werte: [t.richtig, t.falsch], tag: t,
+      beschriftung: i % 7 === 0 || i === v.tage.length - 1 ? tagKurz(t.tag) : "" })),
+    info: (s) => `${tagKurz(s.tag.tag)}: ${s.tag.abfragen} Antworten · ${s.tag.richtig} richtig · ${s.tag.falsch} falsch · ${s.tag.neu} zum ersten Mal`,
+    leer: "Wird ab jetzt jeden Tag mitgeschrieben – nach dem nächsten Quiz siehst du hier deinen Verlauf.",
+  });
+  // Fehlerliste je Woche (rückwirkend aus den Zeitstempeln)
+  saeulen($("fa-wochen"), {
+    titel: "Fehlerliste pro Woche", unter: "neu hineingekommen und geschafft – die letzten 12 Wochen",
+    reihen: [{ name: "neu dazu", farbe: farbe("--d-schlecht") }, { name: "geschafft", farbe: farbe("--d-gut") }],
+    gestapelt: false,
+    spalten: a.wochen.map((w, i) => ({ werte: [w.neu, w.geschafft], woche: w,
+      beschriftung: i % 3 === 0 || i === a.wochen.length - 1 ? tagKurz(w.woche) : "" })),
+    info: (s) => `Woche ab ${tagKurz(s.woche.woche)}: ${s.woche.neu} neu in der Fehlerliste · ${s.woche.geschafft} geschafft`,
+    leer: "Noch keine Fehlervokabeln.",
+  });
+
+  // Baustellen
+  const bau = $("fa-baustellen");
+  bau.textContent = "";
+  if (!a.haeufigkeit || !a.baustellen.length) bau.appendChild(el("div", "leise", "Noch nichts – stark!"));
+  for (const w of a.baustellen) bau.appendChild(wortZeile(w, `${w.quote} % falsch`));
+
+  // Vergleich nach Wortart / Lektion
+  const masse = Object.entries(MASSE).filter(([m]) => a.haeufigkeit || (m !== "verlust" && m !== "gewicht"));
+  segmente($("fa-mass"), masse.map(([m, [n]]) => [m, n]), auswertMass, (w) => { auswertMass = w; auswertungZeigen(); });
   $("fa-erklaerung").textContent = MASSE[auswertMass][1];
   const wert = (z) => z[auswertMass];
-  const zeigen = (z) => auswertMass === "quote" ? z.quote + " %" : String(wert(z));
-  const zaehlt = (z) => auswertMass !== "quote" || z.abfragen >= 5;
-  // Größte Baustelle: bei der Quote nur, wo es genug Antworten gibt
+  const zeigen = (z) => auswertMass === "quote" ? z.quote + " %"
+    : auswertMass === "verlust" || auswertMass === "gewicht" ? zahlDe(z[auswertMass], 2) + " %" : String(wert(z));
+  const zaehlt = (z) => auswertMass === "gewicht" || (auswertMass === "quote" ? z.abfragen >= 5 : z.abfragen > 0 || z.offen > 0);
   const spitze = (liste) => liste.filter(zaehlt).filter((z) => wert(z) > 0)
     .sort((x, y) => wert(y) - wert(x) || y.falsch - x.falsch)[0];
   const sw = spitze(a.wortart), sl = spitze(a.lektion);
-  const bau = $("fa-baustelle");
-  bau.textContent = "";
-  bau.hidden = !sw && !sl;
-  bau.appendChild(el("div", "leise klein", "Größte Baustelle"));
+  const box = $("fa-baustelle");
+  box.textContent = "";
+  box.hidden = !sw && !sl;
+  box.appendChild(el("div", "leise klein", auswertMass === "gewicht" ? "Am wichtigsten" : "Größte Baustelle"));
   for (const [titel, z] of [["Wortart", sw], ["Lektion", sl]]) {
     if (!z) continue;
     const d = el("div");
     d.append(el("span", null, titel + ": "), el("b", null, `${z.name} (${zeigen(z)})`));
-    bau.appendChild(d);
+    box.appendChild(d);
   }
   for (const [ziel, liste] of [["fa-wortart", a.wortart], ["fa-lektion", a.lektion]]) {
-    const box = $(ziel);
-    box.textContent = "";
-    if (!liste.length) { box.appendChild(el("div", "leise", "Noch keine Daten.")); continue; }
-    const sortiert = [...liste].sort((x, y) => (zaehlt(y) - zaehlt(x)) || wert(y) - wert(x) || y.falsch - x.falsch);
-    const hoechster = Math.max(1, ...sortiert.map(wert));
+    const kasten = $(ziel);
+    kasten.textContent = "";
+    const zeilen = liste.filter((z) => auswertMass === "gewicht" || z.abfragen || z.offen);
+    if (!zeilen.length) { kasten.appendChild(el("div", "leise", "Noch keine Daten.")); continue; }
+    const sortiert = [...zeilen].sort((x, y) => (zaehlt(y) - zaehlt(x)) || wert(y) - wert(x) || y.falsch - x.falsch);
+    const hoechster = Math.max(1e-9, ...sortiert.map(wert));
     for (const z of sortiert) {
       const zeile = el("div", "balkenzeile" + (zaehlt(z) ? "" : " wenig"));
       const nm = el("div", "nm", z.name);
-      nm.appendChild(el("span", "leise", `${z.falsch}/${z.abfragen} falsch · ${z.offen} offen`));
+      nm.appendChild(el("span", "leise", auswertMass === "gewicht"
+        ? `${z.sicher} von ${z.vokabeln} sicher`
+        : `${z.falsch}/${z.abfragen} falsch · ${z.offen} offen` + (a.haeufigkeit ? ` · wichtig ${zahlDe(z.gewicht)} %` : "")));
       const spur = el("div", "spur"), fuell = el("div");
       fuell.style.width = (auswertMass === "quote" ? z.quote : 100 * wert(z) / hoechster) + "%";
+      if (auswertMass === "gewicht") fuell.style.background = "var(--d-gut)";
       spur.appendChild(fuell);
       zeile.append(nm, spur, el("div", "wert", zeigen(z)));
-      box.appendChild(zeile);
+      kasten.appendChild(zeile);
     }
   }
 }
+// Eine Vokabel als Zeile: Rang, Wort, Status - antippen öffnet die Details
+function wortZeile(w, rechtsText) {
+  const k = el("div", "karte wortzeile");
+  k.appendChild(el("div", "rang", w.rang ? "#" + w.rang : "–"));
+  const mitte = el("div");
+  const oben = el("div"); oben.append(el("span", "lat", w.latein + " "), statusChip(w.status));
+  mitte.append(oben, el("div", "de", w.deutsch));
+  const rechts = el("div", "rechts");
+  rechts.append(el("b", null, w.anteil ? zahlDe(w.anteil, 2) + " %" : "–"), el("span", "leise", rechtsText || "der Textwörter"));
+  k.append(mitte, rechts);
+  k.onclick = () => wortZeigen(w.k);
+  return k;
+}
+async function wichtigLaden() {
+  if (!auswertung || !auswertung.haeufigkeit) { $("fa-wichtig").textContent = ""; return; }
+  const lek = $("fa-wl").value.trim() || "alle";
+  speicher.setzen("wichtig-lektionen", lek);
+  const r = await api("wichtig", { lektionen: lek, anzahl: Number($("fa-wn").value), eigennamen: einst.eigennamen_zaehlen });
+  const liste = $("fa-wichtig");
+  liste.textContent = "";
+  if (r.fehler) { $("fa-wsumme").textContent = r.fehler; return; }
+  $("fa-wsumme").textContent = `Diese ${r.zeilen.length} Wörter machen ${zahlDe(r.abdeckung_oben)} % eines klassischen Textes aus – ${r.sicher_oben} davon kannst du sicher. ` +
+    `Alle ${r.gesamt_woerter} Wörter der Auswahl: ${zahlDe(r.abdeckung_alle)} %, davon kannst du ${zahlDe(r.abdeckung_sicher)} % sicher.`;
+  for (const w of r.zeilen) liste.appendChild(wortZeile(w));
+}
+$("fa-wl").value = speicher.holen("wichtig-lektionen", "1-15");
+$("fa-wl").addEventListener("input", spaeter(wichtigLaden, 400));
+$("fa-wn").onchange = wichtigLaden;
+
+// Alles zu einer Vokabel
+async function wortZeigen(k) {
+  const w = await api("wort", { k });
+  if (w.fehler) return;
+  const datum = (iso) => iso ? new Date(iso).toLocaleDateString("de-DE") : "–";
+  blattOeffnen((p) => {
+    const kopf = el("div", "zeile");
+    const h = el("h2", "wachsen", w.latein); h.style.margin = "0";
+    kopf.append(h, statusChip(w.status));
+    p.appendChild(kopf);
+    p.appendChild(el("div", null, w.deutsch));
+    p.appendChild(el("div", "leise klein", `${w.wortart} · Lektion ${w.lektionen.join(", ")}${w.eigenname ? " · Eigenname" : ""}`));
+    const f = el("div", "wort-fakten");
+    const fakt = (a, b) => { const z = el("div", "zeile-f"); z.append(el("span", null, a), el("span", null, b)); f.appendChild(z); };
+    if (w.anzahl) {
+      fakt("Wichtigkeit", `Platz ${zahlDe(w.rang, 0)} der häufigsten Wörter`);
+      fakt("In klassischen Texten", `${zahlDe(w.anteil, 2)} % · etwa jedes ${zahlDe(w.jedes, 0)}. Wort`);
+    } else fakt("Wichtigkeit", "keine Angabe");
+    fakt("Deine Bilanz", w.abfragen ? `✓ ${w.richtig}× richtig · ✗ ${w.falsch}× falsch` : "noch nie abgefragt");
+    if (w.fehlerliste) {
+      const fl = w.fehlerliste;
+      fakt("Fehlerliste", fl.archiviert ? `geschafft am ${datum(fl.geschafft_am)}` : `${fl.fortschritt}  seit ${datum(fl.seit)}`);
+    }
+    if (w.erst) fakt("Zuerst / zuletzt gefragt", `${datum(w.erst)} / ${datum(w.zuletzt)}`);
+    p.appendChild(f);
+    if (w.je_lektion.length > 1 || (w.je_lektion.length && w.lektionen.length > 1)) {
+      p.appendChild(el("div", "beschriftung", "Je Lektion"));
+      const t = el("table", "wort-tab");
+      for (const z of w.je_lektion) {
+        const tr = el("tr");
+        tr.append(el("td", null, "Lektion " + z.lektion), el("td", null, `✓ ${z.richtig}  ✗ ${z.falsch}`));
+        t.appendChild(tr);
+      }
+      p.appendChild(t);
+    }
+    const a = el("div", "aktionen");
+    const such = el("button", "knopf breit", "In der Suche nachschlagen"); such.type = "button";
+    such.onclick = () => nachschlagen(w.roh);
+    const zu = el("button", "knopf breit", "Schließen"); zu.type = "button"; zu.onclick = blattZu;
+    a.append(such, zu);
+    p.appendChild(a);
+  });
+}
+
 $("f-auswertung-knopf").onclick = () => auswertungAnsicht(true);
 $("fa-zurueck").onclick = () => auswertungAnsicht(false);
 $("fa-eigen").onchange = async () => {
@@ -1834,13 +2130,13 @@ async function vokabelnLaden() {
   $("v-liste").textContent = "";
   $("v-info").textContent = $("v-sort").value === "falsch"
     ? (r.zeilen.length
-        ? `${r.zeilen.length} Vokabeln waren schon mal falsch · die häufigsten oben · antippen zum Nachschlagen`
+        ? `${r.zeilen.length} Vokabeln waren schon mal falsch · die häufigsten oben · antippen für Details`
         : "Noch keine Vokabel falsch beantwortet – stark!")
     : $("v-sort").value === "richtig"
     ? (r.zeilen.length
-        ? `${r.zeilen.length} Vokabeln waren schon mal richtig · die häufigsten oben · antippen zum Nachschlagen`
+        ? `${r.zeilen.length} Vokabeln waren schon mal richtig · die häufigsten oben · antippen für Details`
         : "Noch keine Vokabel richtig beantwortet.")
-    : `${r.zeilen.length} von ${r.gesamt} Vokabeln · sortiert nach ${r.sortiert} · antippen zum Nachschlagen`;
+    : `${r.zeilen.length} von ${r.gesamt} Vokabeln · sortiert nach ${r.sortiert} · antippen für Details`;
   vokabelnMehr();
 }
 function vokabelnMehr() {
@@ -1860,7 +2156,7 @@ function vokabelnMehr() {
                el("span", "f", `✗ ${z.falsch}× falsch`));
       k.appendChild(b);
     }
-    k.onclick = () => nachschlagen(z.roh);
+    k.onclick = () => wortZeigen(z.k);
     liste.appendChild(k);
   }
   const rest = vokZeilen.length - vokGezeigt;
@@ -1880,10 +2176,10 @@ $("v-richtung").onclick = () => {
 // ------------------------------------------------------------------ Start
 // ------------------------------------------------------------------ Minispiele
 const SPIEL_INFO = {
-  zeit: ["⏱️", "Zeitrennen", "So viele Vokabeln wie möglich, bevor die Zeit abläuft."],
-  leben: ["❤️", "10 Leben", "Jede falsche Antwort kostet ein Leben. Wie weit kommst du?"],
-  paare: ["🔗", "Paare finden", "Links Deutsch, rechts Latein: tipp die zwei, die zusammengehören. Schnell!"],
-  schwer: ["🔥", "Schwerste zuerst", "Deine Vokabeln, die du am öftesten falsch hattest – die schwerste zuerst, dann die zweitschwerste und so weiter."],
+  zeit: ["uhr", "Zeitrennen", "So viele Vokabeln wie möglich, bevor die Zeit abläuft."],
+  leben: ["herz", "10 Leben", "Jede falsche Antwort kostet ein Leben. Wie weit kommst du?"],
+  paare: ["paare", "Paare finden", "Links Deutsch, rechts Latein: tipp die zwei, die zusammengehören. Schnell!"],
+  schwer: ["sortiert", "Schwerste zuerst", "Deine Vokabeln, die du am öftesten falsch hattest – die schwerste zuerst, dann die zweitschwerste und so weiter."],
 };
 let spielWahl = speicher.holen("spiel-wahl", { spiel: "zeit", lektionen: "alle", modus: "ld", dauer: "60" });
 let sp = null;                 // das laufende Spiel
@@ -1899,7 +2195,7 @@ function spielMenueAufbauen() {
   for (const [k, [emoji, name]] of Object.entries(SPIEL_INFO)) {
     const b = el("button", "seg" + (k === spielWahl.spiel ? " an" : ""));
     b.type = "button";
-    b.append(el("span", "emoji", emoji), el("span", "nm", name));
+    b.append(ikon(emoji), el("span", "nm", name));
     b.onclick = () => { spielWahl.spiel = k; spielMenueAufbauen(); };
     wahl.appendChild(b);
   }
@@ -1922,7 +2218,9 @@ async function rekordLaden() {
   $("s-rekorde-titel").hidden = !r.alle.length;
   for (const x of r.alle) {
     const k = el("div", "karte paar");
-    k.append(el("span", null, (SPIEL_INFO[x.spiel] || ["🏆"])[0] + "  " + x.beschreibung), el("span", "lat", String(x.punkte)));
+    const links = el("span"); links.style.display = "inline-flex"; links.style.gap = "8px"; links.style.alignItems = "center";
+    links.append(ikon((SPIEL_INFO[x.spiel] || ["pokal"])[0]), el("span", null, x.beschreibung));
+    k.append(links, el("span", "lat", String(x.punkte)));
     k.style.cursor = "default";
     liste.appendChild(k);
   }
@@ -1965,18 +2263,18 @@ function spielUhr() {
   const rest = Math.max(0, sp.ende - Date.now());
   const p = sp.spiel === "paare" ? "s-paare-" : "s-";
   const st = $(p + "status");
-  st.textContent = "⏱ " + Math.ceil(rest / 1000) + " s";
+  mitIkon(st, "uhr", Math.ceil(rest / 1000) + " s");
   st.classList.toggle("knapp", rest < 10000);
   $(p + "balken").style.width = (100 * rest / (sp.dauer * 1000)) + "%";
   if (rest <= 0) spielBeenden();
 }
 function spielKopf() {
   if (sp.spiel === "leben") {
-    $("s-status").textContent = "❤️ " + sp.leben;
+    mitIkon($("s-status"), "herz", String(sp.leben));
     $("s-status").classList.toggle("knapp", sp.leben <= 3);
     $("s-balken").style.width = (100 * sp.leben / 10) + "%";
   } else if (sp.spiel === "schwer") {
-    $("s-status").textContent = `🔥 ${sp.nummer} / ${sp.gesamt}`;
+    mitIkon($("s-status"), "sortiert", `${sp.nummer} / ${sp.gesamt}`);
     $("s-status").classList.remove("knapp");
     $("s-balken").style.width = (100 * (sp.nummer - 1) / sp.gesamt) + "%";
   } else spielUhr();
@@ -2117,7 +2415,7 @@ function spielEnde(r, vonUhr) {
   sp.fertig = true;
   clearInterval(sp.uhr);
   const zeitUm = (sp.spiel === "zeit" || sp.spiel === "paare") && Date.now() >= sp.ende - 300;
-  $("s-ende-titel").textContent = r.alle_durch ? "Alle durch! 🔥"
+  $("s-ende-titel").textContent = r.alle_durch ? "Alle durch!"
     : sp.spiel === "leben" && sp.leben <= 0 ? "Keine Leben mehr!"
     : zeitUm ? "Zeit um!" : "Spiel beendet";
   $("s-ende-beschreibung").textContent = r.beschreibung;
@@ -2125,9 +2423,9 @@ function spielEnde(r, vonUhr) {
     : sp.spiel === "schwer" ? `${r.punkte} von ${r.punkte + r.falsch} richtig` : `${r.punkte} richtig`;
   const rek = $("s-ende-rekord");
   if (r.neuer_rekord) {
-    rek.textContent = "🏆 Neuer Rekord!" + (r.vorher != null ? `  (vorher ${r.vorher})` : "");
+    mitIkon(rek, "pokal", "Neuer Rekord!" + (r.vorher != null ? `  (vorher ${r.vorher})` : ""));
     rek.style.color = "var(--gruen)";
-    jubeln("🏆 Neuer Rekord!", `${r.punkte} – ${r.beschreibung}`, false, true);
+    jubeln("Neuer Rekord!", `${r.punkte} – ${r.beschreibung}`, false, true);
   } else {
     rek.textContent = r.rekord ? `Rekord: ${r.rekord.punkte}` : "";
     rek.style.color = "";

@@ -41,6 +41,7 @@ FEHLERLISTE = LERNSTAND / "fehler_liste.json"
 STATISTIK = LERNSTAND / "statistik.json"
 EINSTELLUNGEN = LERNSTAND / "einstellungen.json"
 MINISPIELE = LERNSTAND / "minispiele.json"
+HAEUFIGKEIT = DATEN / "haeufigkeit.json"
 
 
 def lernstand_bereitstellen():

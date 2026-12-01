@@ -1,0 +1,3832 @@
+{
+"lemmata": 23086,
+"quelle": "LASLA-Korpus über Collatinus (Y. Ouvrard, GPL)",
+"vokabeln": {
+"Adjektiv|acer": {
+"anzahl": 399,
+"lemma": "acer",
+"rang": 603
+},
+"Adjektiv|adulescens": {
+"anzahl": 306,
+"lemma": "adulescens",
+"rang": 798
+},
+"Adjektiv|alienus": {
+"anzahl": 712,
+"lemma": "alienus",
+"rang": 313
+},
+"Adjektiv|alius": {
+"anzahl": 4524,
+"lemma": "alius",
+"rang": 41
+},
+"Adjektiv|altus": {
+"anzahl": 719,
+"lemma": "altus",
+"rang": 309
+},
+"Adjektiv|amplus": {
+"anzahl": 365,
+"lemma": "amplus",
+"rang": 660
+},
+"Adjektiv|antiquus": {
+"anzahl": 341,
+"lemma": "antiquus",
+"rang": 703
+},
+"Adjektiv|armatus": {
+"anzahl": 265,
+"lemma": "armatus",
+"rang": 925
+},
+"Adjektiv|barbarus": {
+"anzahl": 136,
+"lemma": "barbarus",
+"rang": 1706
+},
+"Adjektiv|beatus": {
+"anzahl": 331,
+"lemma": "beatus",
+"rang": 728
+},
+"Adjektiv|bonus": {
+"anzahl": 2865,
+"lemma": "bonus",
+"rang": 61
+},
+"Adjektiv|breuis": {
+"anzahl": 358,
+"lemma": "breuis",
+"rang": 674
+},
+"Adjektiv|celer": {
+"anzahl": 186,
+"lemma": "celer",
+"rang": 1311
+},
+"Adjektiv|certus": {
+"anzahl": 900,
+"lemma": "certus",
+"rang": 241
+},
+"Adjektiv|ceteri": {
+"anzahl": 688,
+"lemma": "ceterus",
+"rang": 327
+},
+"Adjektiv|clarus": {
+"anzahl": 687,
+"lemma": "clarus",
+"rang": 328
+},
+"Adjektiv|communis": {
+"anzahl": 620,
+"lemma": "communis",
+"rang": 369
+},
+"Adjektiv|complures": {
+"anzahl": 144,
+"lemma": "complures",
+"rang": 1631
+},
+"Adjektiv|contentus": {
+"anzahl": 290,
+"lemma": "contentus",
+"rang": 839
+},
+"Adjektiv|cunctus": {
+"anzahl": 659,
+"lemma": "cunctus",
+"rang": 342
+},
+"Adjektiv|cupidus": {
+"anzahl": 164,
+"lemma": "cupidus",
+"rang": 1463
+},
+"Adjektiv|difficilis": {
+"anzahl": 314,
+"lemma": "difficilis",
+"rang": 775
+},
+"Adjektiv|dignus": {
+"anzahl": 805,
+"lemma": "dignus",
+"rang": 276
+},
+"Adjektiv|dulcis": {
+"anzahl": 344,
+"lemma": "dulcis",
+"rang": 700
+},
+"Adjektiv|duo": {
+"anzahl": 1290,
+"lemma": "duo",
+"rang": 159
+},
+"Adjektiv|durus": {
+"anzahl": 541,
+"lemma": "durus",
+"rang": 429
+},
+"Adjektiv|egregius": {
+"anzahl": 248,
+"lemma": "egregius",
+"rang": 983
+},
+"Adjektiv|etruscus": {
+"anzahl": 34,
+"lemma": "etruscus",
+"rang": 4285
+},
+"Adjektiv|facilis": {
+"anzahl": 414,
+"lemma": "facilis",
+"rang": 573
+},
+"Adjektiv|falsus": {
+"anzahl": 378,
+"lemma": "falsus",
+"rang": 637
+},
+"Adjektiv|fortis": {
+"anzahl": 884,
+"lemma": "fortis",
+"rang": 249
+},
+"Adjektiv|futurus": {
+"anzahl": 98,
+"lemma": "futurus",
+"rang": 2160
+},
+"Adjektiv|graecus": {
+"anzahl": 181,
+"lemma": "graecus",
+"rang": 1338
+},
+"Adjektiv|grauis": {
+"anzahl": 1231,
+"lemma": "grauis",
+"rang": 170
+},
+"Adjektiv|honestus": {
+"anzahl": 701,
+"lemma": "honestus",
+"rang": 321
+},
+"Adjektiv|idoneus": {
+"anzahl": 163,
+"lemma": "idoneus",
+"rang": 1473
+},
+"Adjektiv|immortalis": {
+"anzahl": 465,
+"lemma": "immortalis",
+"rang": 502
+},
+"Adjektiv|improbus": {
+"anzahl": 401,
+"lemma": "improbus",
+"rang": 596
+},
+"Adjektiv|inanis": {
+"anzahl": 251,
+"lemma": "inanis",
+"rang": 975
+},
+"Adjektiv|ingens": {
+"anzahl": 679,
+"lemma": "ingens",
+"rang": 334
+},
+"Adjektiv|iustus": {
+"anzahl": 376,
+"lemma": "iustus",
+"rang": 642
+},
+"Adjektiv|laetus": {
+"anzahl": 548,
+"lemma": "laetus",
+"rang": 423
+},
+"Adjektiv|longus": {
+"anzahl": 1018,
+"lemma": "longus",
+"rang": 204
+},
+"Adjektiv|magnus": {
+"anzahl": 6056,
+"lemma": "magnus",
+"rang": 29
+},
+"Adjektiv|malus": {
+"anzahl": 844,
+"lemma": "malus",
+"rang": 263
+},
+"Adjektiv|maximus": {
+"anzahl": 66,
+"lemma": "maximus",
+"rang": 2807
+},
+"Adjektiv|meus": {
+"anzahl": 1116,
+"lemma": "meus",
+"rang": 183
+},
+"Adjektiv|mirus": {
+"anzahl": 270,
+"lemma": "mirus",
+"rang": 913
+},
+"Adjektiv|miser": {
+"anzahl": 1064,
+"lemma": "miser",
+"rang": 196
+},
+"Adjektiv|mollis": {
+"anzahl": 401,
+"lemma": "mollis",
+"rang": 596
+},
+"Adjektiv|mortuus": {
+"anzahl": 40,
+"lemma": "mortuus",
+"rang": 3913
+},
+"Adjektiv|multus": {
+"anzahl": 4547,
+"lemma": "multus",
+"rang": 40
+},
+"Adjektiv|nobilis": {
+"anzahl": 455,
+"lemma": "nobilis",
+"rang": 518
+},
+"Adjektiv|nonnullus": {
+"anzahl": 3,
+"lemma": "nonnullus",
+"rang": 13579
+},
+"Adjektiv|noster": {
+"anzahl": 2823,
+"lemma": "noster",
+"rang": 64
+},
+"Adjektiv|nouus": {
+"anzahl": 1361,
+"lemma": "nouus",
+"rang": 148
+},
+"Adjektiv|nullus": {
+"anzahl": 2757,
+"lemma": "nullus",
+"rang": 67
+},
+"Adjektiv|omnis": {
+"anzahl": 2203,
+"lemma": "omnis",
+"rang": 87
+},
+"Adjektiv|optimus": {
+"anzahl": 2865,
+"lemma": "bonus",
+"rang": 61
+},
+"Adjektiv|par": {
+"anzahl": 757,
+"lemma": "par",
+"rang": 300
+},
+"Adjektiv|paruus": {
+"anzahl": 1267,
+"lemma": "paruus",
+"rang": 165
+},
+"Adjektiv|paucus": {
+"anzahl": 648,
+"lemma": "paucus",
+"rang": 351
+},
+"Adjektiv|pessimus": {
+"anzahl": 844,
+"lemma": "malus",
+"rang": 263
+},
+"Adjektiv|pius": {
+"anzahl": 210,
+"lemma": "pius",
+"rang": 1152
+},
+"Adjektiv|plerique": {
+"anzahl": 269,
+"lemma": "plerique",
+"rang": 916
+},
+"Adjektiv|plurimus": {
+"anzahl": 4547,
+"lemma": "multus",
+"rang": 40
+},
+"Adjektiv|posterus": {
+"anzahl": 295,
+"lemma": "posterus",
+"rang": 834
+},
+"Adjektiv|potens": {
+"anzahl": 309,
+"lemma": "potens",
+"rang": 790
+},
+"Adjektiv|primus": {
+"anzahl": 1719,
+"lemma": "primus",
+"rang": 118
+},
+"Adjektiv|publicus": {
+"anzahl": 766,
+"lemma": "publicus",
+"rang": 295
+},
+"Adjektiv|pulcher": {
+"anzahl": 406,
+"lemma": "pulcher",
+"rang": 585
+},
+"Adjektiv|regius": {
+"anzahl": 300,
+"lemma": "regius",
+"rang": 813
+},
+"Adjektiv|reliquus": {
+"anzahl": 563,
+"lemma": "reliquus",
+"rang": 414
+},
+"Adjektiv|romanus": {
+"anzahl": 2392,
+"lemma": "romanus",
+"rang": 77
+},
+"Adjektiv|sabinus": {
+"anzahl": 38,
+"lemma": "sabinus",
+"rang": 4028
+},
+"Adjektiv|sacer": {
+"anzahl": 345,
+"lemma": "sacer",
+"rang": 696
+},
+"Adjektiv|saeuus": {
+"anzahl": 408,
+"lemma": "saeuus",
+"rang": 581
+},
+"Adjektiv|similis": {
+"anzahl": 597,
+"lemma": "similis",
+"rang": 382
+},
+"Adjektiv|solus": {
+"anzahl": 91,
+"lemma": "solus",
+"rang": 2275
+},
+"Adjektiv|summus": {
+"anzahl": 1552,
+"lemma": "summus",
+"rang": 128
+},
+"Adjektiv|suus": {
+"anzahl": 7170,
+"lemma": "suus",
+"rang": 21
+},
+"Adjektiv|talis": {
+"anzahl": 441,
+"lemma": "talis",
+"rang": 532
+},
+"Adjektiv|tristis": {
+"anzahl": 518,
+"lemma": "tristis",
+"rang": 446
+},
+"Adjektiv|troianus": {
+"anzahl": 62,
+"lemma": "troianus",
+"rang": 2953
+},
+"Adjektiv|turpis": {
+"anzahl": 622,
+"lemma": "turpis",
+"rang": 366
+},
+"Adjektiv|tutus": {
+"anzahl": 463,
+"lemma": "tutus",
+"rang": 505
+},
+"Adjektiv|tuus": {
+"anzahl": 3630,
+"lemma": "tuus",
+"rang": 50
+},
+"Adjektiv|uarius": {
+"anzahl": 407,
+"lemma": "uarius",
+"rang": 584
+},
+"Adjektiv|uehemens": {
+"anzahl": 97,
+"lemma": "uehemens",
+"rang": 2175
+},
+"Adjektiv|uerus": {
+"anzahl": 605,
+"lemma": "uerus",
+"rang": 378
+},
+"Adjektiv|uester": {
+"anzahl": 1104,
+"lemma": "uester",
+"rang": 185
+},
+"Adjektiv|uetus": {
+"anzahl": 748,
+"lemma": "uetus",
+"rang": 300
+},
+"Adjektiv|uiuus": {
+"anzahl": 257,
+"lemma": "uiuus",
+"rang": 953
+},
+"Adjektiv|ullus": {
+"anzahl": 1278,
+"lemma": "ullus",
+"rang": 162
+},
+"Adjektiv|uniuersus": {
+"anzahl": 314,
+"lemma": "uniuersus",
+"rang": 775
+},
+"Adjektiv|unus": {
+"anzahl": 3148,
+"lemma": "unus",
+"rang": 55
+},
+"Adverb|adeo": {
+"anzahl": 508,
+"lemma": "adeo",
+"rang": 459
+},
+"Adverb|adhuc": {
+"anzahl": 591,
+"lemma": "adhuc",
+"rang": 390
+},
+"Adverb|aliter": {
+"anzahl": 289,
+"lemma": "aliter",
+"rang": 844
+},
+"Adverb|ante": {
+"anzahl": 942,
+"lemma": "ante",
+"rang": 222
+},
+"Adverb|bene": {
+"anzahl": 936,
+"lemma": "bene",
+"rang": 225
+},
+"Adverb|certe": {
+"anzahl": 597,
+"lemma": "certe",
+"rang": 382
+},
+"Adverb|cur": {
+"anzahl": 822,
+"lemma": "cur",
+"rang": 268
+},
+"Adverb|deinde": {
+"anzahl": 1200,
+"lemma": "deinde",
+"rang": 172
+},
+"Adverb|demum": {
+"anzahl": 153,
+"lemma": "demum",
+"rang": 1551
+},
+"Adverb|denique": {
+"anzahl": 782,
+"lemma": "denique",
+"rang": 285
+},
+"Adverb|diu": {
+"anzahl": 649,
+"lemma": "diu",
+"rang": 350
+},
+"Adverb|eo": {
+"anzahl": 581,
+"lemma": "eo",
+"rang": 399
+},
+"Adverb|equidem": {
+"anzahl": 273,
+"lemma": "equidem",
+"rang": 902
+},
+"Adverb|ergo": {
+"anzahl": 1450,
+"lemma": "ergo",
+"rang": 138
+},
+"Adverb|fere": {
+"anzahl": 306,
+"lemma": "fere",
+"rang": 798
+},
+"Adverb|forte": {
+"anzahl": 566,
+"lemma": "forte",
+"rang": 411
+},
+"Adverb|haud": {
+"anzahl": 683,
+"lemma": "haud",
+"rang": 331
+},
+"Adverb|hic": {
+"anzahl": 974,
+"lemma": "hic",
+"rang": 210
+},
+"Adverb|hinc": {
+"anzahl": 852,
+"lemma": "hinc",
+"rang": 260
+},
+"Adverb|huc": {
+"anzahl": 567,
+"lemma": "huc",
+"rang": 408
+},
+"Adverb|iam": {
+"anzahl": 4207,
+"lemma": "iam",
+"rang": 43
+},
+"Adverb|ibi": {
+"anzahl": 587,
+"lemma": "ibi",
+"rang": 394
+},
+"Adverb|igitur": {
+"anzahl": 1311,
+"lemma": "igitur",
+"rang": 156
+},
+"Adverb|illic": {
+"anzahl": 296,
+"lemma": "illic",
+"rang": 829
+},
+"Adverb|immo": {
+"anzahl": 369,
+"lemma": "immo",
+"rang": 653
+},
+"Adverb|inde": {
+"anzahl": 728,
+"lemma": "inde",
+"rang": 306
+},
+"Adverb|interea": {
+"anzahl": 268,
+"lemma": "interea",
+"rang": 920
+},
+"Adverb|interim": {
+"anzahl": 470,
+"lemma": "interim",
+"rang": 498
+},
+"Adverb|istic": {
+"anzahl": 60,
+"lemma": "istic",
+"rang": 3030
+},
+"Adverb|ita": {
+"anzahl": 2861,
+"lemma": "ita",
+"rang": 62
+},
+"Adverb|itaque": {
+"anzahl": 1437,
+"lemma": "itaque",
+"rang": 140
+},
+"Adverb|item": {
+"anzahl": 366,
+"lemma": "item",
+"rang": 657
+},
+"Adverb|iterum": {
+"anzahl": 253,
+"lemma": "iterum",
+"rang": 963
+},
+"Adverb|iure": {
+"anzahl": 113,
+"lemma": "iure",
+"rang": 1951
+},
+"Adverb|male": {
+"anzahl": 480,
+"lemma": "male",
+"rang": 487
+},
+"Adverb|minime": {
+"anzahl": 229,
+"lemma": "minime",
+"rang": 1075
+},
+"Adverb|mox": {
+"anzahl": 497,
+"lemma": "mox",
+"rang": 473
+},
+"Adverb|nimis nimium": {
+"anzahl": 238,
+"lemma": "nimis",
+"rang": 1027
+},
+"Adverb|non": {
+"anzahl": 21761,
+"lemma": "non",
+"rang": 5
+},
+"Adverb|nondum": {
+"anzahl": 424,
+"lemma": "nondum",
+"rang": 558
+},
+"Adverb|nonne": {
+"anzahl": 232,
+"lemma": "nonne",
+"rang": 1057
+},
+"Adverb|num": {
+"anzahl": 378,
+"lemma": "num",
+"rang": 637
+},
+"Adverb|numquam": {
+"anzahl": 1032,
+"lemma": "numquam",
+"rang": 202
+},
+"Adverb|nunc": {
+"anzahl": 3149,
+"lemma": "nunc",
+"rang": 54
+},
+"Adverb|nuper": {
+"anzahl": 288,
+"lemma": "nuper",
+"rang": 851
+},
+"Adverb|paene": {
+"anzahl": 324,
+"lemma": "paene",
+"rang": 754
+},
+"Adverb|paulo": {
+"anzahl": 389,
+"lemma": "paulo",
+"rang": 621
+},
+"Adverb|paulum": {
+"anzahl": 101,
+"lemma": "paulum",
+"rang": 2114
+},
+"Adverb|postea": {
+"anzahl": 420,
+"lemma": "postea",
+"rang": 563
+},
+"Adverb|postremo": {
+"anzahl": 241,
+"lemma": "postremo",
+"rang": 1017
+},
+"Adverb|praeterea": {
+"anzahl": 567,
+"lemma": "praeterea",
+"rang": 408
+},
+"Adverb|procul": {
+"anzahl": 437,
+"lemma": "procul",
+"rang": 541
+},
+"Adverb|profecto": {
+"anzahl": 263,
+"lemma": "profecto",
+"rang": 934
+},
+"Adverb|prope": {
+"anzahl": 365,
+"lemma": "prope",
+"rang": 660
+},
+"Adverb|quam": {
+"anzahl": 5587,
+"lemma": "quam",
+"rang": 33
+},
+"Adverb|quando": {
+"anzahl": 139,
+"lemma": "quando",
+"rang": 1674
+},
+"Adverb|quare": {
+"anzahl": 409,
+"lemma": "quare",
+"rang": 579
+},
+"Adverb|quasi": {
+"anzahl": 313,
+"lemma": "quasi",
+"rang": 777
+},
+"Adverb|quemadmodum": {
+"anzahl": 190,
+"lemma": "quemadmodum",
+"rang": 1286
+},
+"Adverb|quidem": {
+"anzahl": 3095,
+"lemma": "quidem",
+"rang": 57
+},
+"Adverb|quo": {
+"anzahl": 970,
+"lemma": "quo",
+"rang": 212
+},
+"Adverb|quondam": {
+"anzahl": 288,
+"lemma": "quondam",
+"rang": 851
+},
+"Adverb|quoque": {
+"anzahl": 2291,
+"lemma": "quoque",
+"rang": 82
+},
+"Adverb|recte": {
+"anzahl": 303,
+"lemma": "recte",
+"rang": 805
+},
+"Adverb|repente": {
+"anzahl": 278,
+"lemma": "repente",
+"rang": 887
+},
+"Adverb|romam": {
+"anzahl": 635,
+"lemma": "roma",
+"rang": 360
+},
+"Adverb|rursus": {
+"anzahl": 414,
+"lemma": "rursus",
+"rang": 573
+},
+"Adverb|saepe": {
+"anzahl": 1507,
+"lemma": "saepe",
+"rang": 133
+},
+"Adverb|sane": {
+"anzahl": 264,
+"lemma": "sane",
+"rang": 928
+},
+"Adverb|satis": {
+"anzahl": 711,
+"lemma": "satis",
+"rang": 315
+},
+"Adverb|scilicet": {
+"anzahl": 285,
+"lemma": "scilicet",
+"rang": 857
+},
+"Adverb|semper": {
+"anzahl": 1365,
+"lemma": "semper",
+"rang": 147
+},
+"Adverb|sic": {
+"anzahl": 2237,
+"lemma": "sic",
+"rang": 85
+},
+"Adverb|simul": {
+"anzahl": 906,
+"lemma": "simul",
+"rang": 236
+},
+"Adverb|solum": {
+"anzahl": 640,
+"lemma": "solum",
+"rang": 356
+},
+"Adverb|statim": {
+"anzahl": 476,
+"lemma": "statim",
+"rang": 488
+},
+"Adverb|subito": {
+"anzahl": 300,
+"lemma": "subito",
+"rang": 813
+},
+"Adverb|tamen": {
+"anzahl": 3773,
+"lemma": "tamen",
+"rang": 47
+},
+"Adverb|tandem": {
+"anzahl": 473,
+"lemma": "tandem",
+"rang": 491
+},
+"Adverb|tantum": {
+"anzahl": 915,
+"lemma": "tantum",
+"rang": 230
+},
+"Adverb|tum": {
+"anzahl": 2556,
+"lemma": "tum",
+"rang": 71
+},
+"Adverb|tunc": {
+"anzahl": 584,
+"lemma": "tunc",
+"rang": 396
+},
+"Adverb|ubi": {
+"anzahl": 956,
+"lemma": "ubi",
+"rang": 219
+},
+"Adverb|uero": {
+"anzahl": 557,
+"lemma": "uero",
+"rang": 418
+},
+"Adverb|uix": {
+"anzahl": 571,
+"lemma": "uix",
+"rang": 404
+},
+"Adverb|umquam": {
+"anzahl": 703,
+"lemma": "umquam",
+"rang": 320
+},
+"Adverb|una": {
+"anzahl": 281,
+"lemma": "una",
+"rang": 873
+},
+"Adverb|unde": {
+"anzahl": 418,
+"lemma": "unde",
+"rang": 569
+},
+"Adverb|undique": {
+"anzahl": 345,
+"lemma": "undique",
+"rang": 696
+},
+"Interjektion|ecce": {
+"anzahl": 247,
+"lemma": "ecce",
+"rang": 988
+},
+"Konjunktion|ac": {
+"anzahl": 5185,
+"lemma": "ac",
+"rang": 35
+},
+"Konjunktion|an": {
+"anzahl": 2150,
+"lemma": "an",
+"rang": 91
+},
+"Konjunktion|at": {
+"anzahl": 2174,
+"lemma": "at",
+"rang": 90
+},
+"Konjunktion|atque": {
+"anzahl": 6931,
+"lemma": "atque",
+"rang": 24
+},
+"Konjunktion|autem": {
+"anzahl": 2095,
+"lemma": "autem",
+"rang": 94
+},
+"Konjunktion|enim": {
+"anzahl": 4848,
+"lemma": "enim",
+"rang": 37
+},
+"Konjunktion|et": {
+"anzahl": 42726,
+"lemma": "et",
+"rang": 1
+},
+"Konjunktion|nam": {
+"anzahl": 2998,
+"lemma": "nam",
+"rang": 59
+},
+"Konjunktion|nec": {
+"anzahl": 6689,
+"lemma": "nec",
+"rang": 26
+},
+"Konjunktion|neque": {
+"anzahl": 3923,
+"lemma": "neque",
+"rang": 45
+},
+"Konjunktion|sed": {
+"anzahl": 9689,
+"lemma": "sed",
+"rang": 16
+},
+"Partikel|ne": {
+"anzahl": 5820,
+"lemma": "ne",
+"rang": 32
+},
+"Pronomen|ego": {
+"anzahl": 14846,
+"lemma": "ego",
+"rang": 8
+},
+"Pronomen|hic haec hoc": {
+"anzahl": 20391,
+"lemma": "hic",
+"rang": 6
+},
+"Pronomen|idem eadem idem": {
+"anzahl": 2212,
+"lemma": "idem",
+"rang": 86
+},
+"Pronomen|ille illa illud": {
+"anzahl": 14503,
+"lemma": "ille",
+"rang": 9
+},
+"Pronomen|is ea id": {
+"anzahl": 18209,
+"lemma": "is",
+"rang": 7
+},
+"Pronomen|iste ista istud": {
+"anzahl": 3540,
+"lemma": "iste",
+"rang": 51
+},
+"Pronomen|me": {
+"anzahl": 14846,
+"lemma": "ego",
+"rang": 8
+},
+"Pronomen|mihi": {
+"anzahl": 14846,
+"lemma": "ego",
+"rang": 8
+},
+"Pronomen|nemo": {
+"anzahl": 4731,
+"lemma": "nemo",
+"rang": 38
+},
+"Pronomen|nihil": {
+"anzahl": 2000,
+"lemma": "nihil",
+"rang": 102
+},
+"Pronomen|nobis": {
+"anzahl": 3244,
+"lemma": "nos",
+"rang": 53
+},
+"Pronomen|nobiscum": {
+"anzahl": 3244,
+"lemma": "nos",
+"rang": 53
+},
+"Pronomen|nos akk": {
+"anzahl": 3244,
+"lemma": "nos",
+"rang": 53
+},
+"Pronomen|nos nom": {
+"anzahl": 3244,
+"lemma": "nos",
+"rang": 53
+},
+"Pronomen|qui quae quod": {
+"anzahl": 41601,
+"lemma": "qui",
+"rang": 2
+},
+"Pronomen|quid": {
+"anzahl": 13642,
+"lemma": "quis",
+"rang": 10
+},
+"Pronomen|quis": {
+"anzahl": 13642,
+"lemma": "quis",
+"rang": 10
+},
+"Pronomen|secum": {
+"anzahl": 9722,
+"lemma": "se",
+"rang": 15
+},
+"Pronomen|te": {
+"anzahl": 13016,
+"lemma": "tu",
+"rang": 11
+},
+"Pronomen|tibi": {
+"anzahl": 13016,
+"lemma": "tu",
+"rang": 11
+},
+"Pronomen|tu": {
+"anzahl": 13016,
+"lemma": "tu",
+"rang": 11
+},
+"Pronomen|uos": {
+"anzahl": 2402,
+"lemma": "uos",
+"rang": 76
+},
+"Präposition|a ab": {
+"anzahl": 5874,
+"lemma": "a",
+"rang": 31
+},
+"Präposition|ad": {
+"anzahl": 11922,
+"lemma": "ad",
+"rang": 12
+},
+"Präposition|ante": {
+"anzahl": 942,
+"lemma": "ante",
+"rang": 222
+},
+"Präposition|apud": {
+"anzahl": 1542,
+"lemma": "apud",
+"rang": 129
+},
+"Präposition|circum": {
+"anzahl": 108,
+"lemma": "circum",
+"rang": 2015
+},
+"Präposition|contra": {
+"anzahl": 891,
+"lemma": "contra",
+"rang": 246
+},
+"Präposition|cum": {
+"anzahl": 5910,
+"lemma": "cum",
+"rang": 30
+},
+"Präposition|de": {
+"anzahl": 6164,
+"lemma": "de",
+"rang": 28
+},
+"Präposition|e ex": {
+"anzahl": 6934,
+"lemma": "ex",
+"rang": 23
+},
+"Präposition|in abl": {
+"anzahl": 30083,
+"lemma": "in",
+"rang": 4
+},
+"Präposition|in akk": {
+"anzahl": 30083,
+"lemma": "in",
+"rang": 4
+},
+"Präposition|inter": {
+"anzahl": 2479,
+"lemma": "inter",
+"rang": 75
+},
+"Präposition|intra": {
+"anzahl": 315,
+"lemma": "intra",
+"rang": 771
+},
+"Präposition|per": {
+"anzahl": 4691,
+"lemma": "per",
+"rang": 39
+},
+"Präposition|post": {
+"anzahl": 1274,
+"lemma": "post",
+"rang": 163
+},
+"Präposition|pro": {
+"anzahl": 2110,
+"lemma": "pro",
+"rang": 92
+},
+"Präposition|propter": {
+"anzahl": 802,
+"lemma": "propter",
+"rang": 277
+},
+"Präposition|sine": {
+"anzahl": 2090,
+"lemma": "sine",
+"rang": 95
+},
+"Subjunktion|cum": {
+"anzahl": 8916,
+"lemma": "cum",
+"rang": 18
+},
+"Subjunktion|dum": {
+"anzahl": 1527,
+"lemma": "dum",
+"rang": 131
+},
+"Subjunktion|etsi": {
+"anzahl": 171,
+"lemma": "etsi",
+"rang": 1399
+},
+"Subjunktion|ne": {
+"anzahl": 3751,
+"lemma": "ne",
+"rang": 48
+},
+"Subjunktion|nisi": {
+"anzahl": 2334,
+"lemma": "nisi",
+"rang": 80
+},
+"Subjunktion|postquam": {
+"anzahl": 541,
+"lemma": "postquam",
+"rang": 429
+},
+"Subjunktion|quamquam": {
+"anzahl": 485,
+"lemma": "quamquam",
+"rang": 484
+},
+"Subjunktion|quia": {
+"anzahl": 1850,
+"lemma": "quia",
+"rang": 108
+},
+"Subjunktion|quod": {
+"anzahl": 3725,
+"lemma": "quod",
+"rang": 49
+},
+"Subjunktion|quoniam": {
+"anzahl": 762,
+"lemma": "quoniam",
+"rang": 297
+},
+"Subjunktion|si": {
+"anzahl": 10946,
+"lemma": "si",
+"rang": 13
+},
+"Subjunktion|sicut": {
+"anzahl": 326,
+"lemma": "sicut",
+"rang": 745
+},
+"Subjunktion|ubi": {
+"anzahl": 956,
+"lemma": "ubi",
+"rang": 219
+},
+"Subjunktion|ut": {
+"anzahl": 10753,
+"lemma": "ut",
+"rang": 14
+},
+"Substantiv|acies": {
+"anzahl": 654,
+"lemma": "acies",
+"rang": 346
+},
+"Substantiv|aedes": {
+"anzahl": 341,
+"lemma": "aedes",
+"rang": 703
+},
+"Substantiv|aedes pl": {
+"anzahl": 341,
+"lemma": "aedes",
+"rang": 703
+},
+"Substantiv|aegyptus": {
+"anzahl": 116,
+"lemma": "aegyptus",
+"rang": 1933
+},
+"Substantiv|aeneas": {
+"anzahl": 292,
+"lemma": "aeneas",
+"rang": 838
+},
+"Substantiv|aequor": {
+"anzahl": 281,
+"lemma": "aequor",
+"rang": 873
+},
+"Substantiv|aes": {
+"anzahl": 312,
+"lemma": "aes",
+"rang": 781
+},
+"Substantiv|aetas": {
+"anzahl": 918,
+"lemma": "aetas",
+"rang": 229
+},
+"Substantiv|ager": {
+"anzahl": 972,
+"lemma": "ager",
+"rang": 211
+},
+"Substantiv|alexander": {
+"anzahl": 327,
+"lemma": "alexander",
+"rang": 739
+},
+"Substantiv|amica": {
+"anzahl": 115,
+"lemma": "amica",
+"rang": 1937
+},
+"Substantiv|amicus": {
+"anzahl": 1371,
+"lemma": "amicus",
+"rang": 146
+},
+"Substantiv|amor": {
+"anzahl": 1260,
+"lemma": "amor",
+"rang": 168
+},
+"Substantiv|amphitheatrum": {
+"anzahl": 10,
+"lemma": "amphitheatrum",
+"rang": 7989
+},
+"Substantiv|anchises": {
+"anzahl": 55,
+"lemma": "anchises",
+"rang": 3208
+},
+"Substantiv|animus": {
+"anzahl": 4155,
+"lemma": "animus",
+"rang": 44
+},
+"Substantiv|annus": {
+"anzahl": 1333,
+"lemma": "annus",
+"rang": 152
+},
+"Substantiv|apollo": {
+"anzahl": 123,
+"lemma": "apollo",
+"rang": 1841
+},
+"Substantiv|aqua": {
+"anzahl": 915,
+"lemma": "aqua",
+"rang": 230
+},
+"Substantiv|arbor": {
+"anzahl": 345,
+"lemma": "arbor",
+"rang": 696
+},
+"Substantiv|arena": {
+"anzahl": 16,
+"lemma": "arena",
+"rang": 6411
+},
+"Substantiv|arma": {
+"anzahl": 1773,
+"lemma": "arma",
+"rang": 115
+},
+"Substantiv|ars": {
+"anzahl": 821,
+"lemma": "ars",
+"rang": 270
+},
+"Substantiv|arx": {
+"anzahl": 206,
+"lemma": "arx",
+"rang": 1176
+},
+"Substantiv|asia": {
+"anzahl": 320,
+"lemma": "asia",
+"rang": 759
+},
+"Substantiv|auctor": {
+"anzahl": 547,
+"lemma": "auctor",
+"rang": 425
+},
+"Substantiv|auctoritas": {
+"anzahl": 780,
+"lemma": "auctoritas",
+"rang": 286
+},
+"Substantiv|audacia": {
+"anzahl": 308,
+"lemma": "audacia",
+"rang": 791
+},
+"Substantiv|augustus": {
+"anzahl": 271,
+"lemma": "augustus",
+"rang": 911
+},
+"Substantiv|auxilia": {
+"anzahl": 612,
+"lemma": "auxilium",
+"rang": 374
+},
+"Substantiv|auxilium": {
+"anzahl": 612,
+"lemma": "auxilium",
+"rang": 374
+},
+"Substantiv|bellum": {
+"anzahl": 2531,
+"lemma": "bellum",
+"rang": 74
+},
+"Substantiv|beneficium": {
+"anzahl": 1242,
+"lemma": "beneficium",
+"rang": 168
+},
+"Substantiv|caedes": {
+"anzahl": 546,
+"lemma": "caedes",
+"rang": 427
+},
+"Substantiv|caelum": {
+"anzahl": 940,
+"lemma": "caelum",
+"rang": 224
+},
+"Substantiv|caesar": {
+"anzahl": 2389,
+"lemma": "caesar",
+"rang": 78
+},
+"Substantiv|campania": {
+"anzahl": 45,
+"lemma": "campania",
+"rang": 3649
+},
+"Substantiv|campus": {
+"anzahl": 474,
+"lemma": "campus",
+"rang": 489
+},
+"Substantiv|caput": {
+"anzahl": 1149,
+"lemma": "caput",
+"rang": 178
+},
+"Substantiv|carmen": {
+"anzahl": 522,
+"lemma": "carmen",
+"rang": 441
+},
+"Substantiv|castra": {
+"anzahl": 1405,
+"lemma": "castra",
+"rang": 142
+},
+"Substantiv|casus": {
+"anzahl": 533,
+"lemma": "casus",
+"rang": 435
+},
+"Substantiv|causa": {
+"anzahl": 3408,
+"lemma": "causa",
+"rang": 52
+},
+"Substantiv|celeritas": {
+"anzahl": 125,
+"lemma": "celeritas",
+"rang": 1825
+},
+"Substantiv|cibus": {
+"anzahl": 281,
+"lemma": "cibus",
+"rang": 873
+},
+"Substantiv|ciuis": {
+"anzahl": 1285,
+"lemma": "ciuis",
+"rang": 160
+},
+"Substantiv|ciuitas": {
+"anzahl": 1644,
+"lemma": "ciuitas",
+"rang": 123
+},
+"Substantiv|clamor": {
+"anzahl": 398,
+"lemma": "clamor",
+"rang": 607
+},
+"Substantiv|classis": {
+"anzahl": 498,
+"lemma": "classis",
+"rang": 472
+},
+"Substantiv|cleopatra": {
+"anzahl": 10,
+"lemma": "cleopatra",
+"rang": 7989
+},
+"Substantiv|cloelia": {
+"anzahl": 4,
+"lemma": "cloelia",
+"rang": 12009
+},
+"Substantiv|cohors": {
+"anzahl": 596,
+"lemma": "cohors",
+"rang": 385
+},
+"Substantiv|condicio": {
+"anzahl": 354,
+"lemma": "condicio",
+"rang": 686
+},
+"Substantiv|coniunx": {
+"anzahl": 499,
+"lemma": "coniunx",
+"rang": 470
+},
+"Substantiv|consilium": {
+"anzahl": 1626,
+"lemma": "consilium",
+"rang": 124
+},
+"Substantiv|consuetudo": {
+"anzahl": 360,
+"lemma": "consuetudo",
+"rang": 671
+},
+"Substantiv|consul": {
+"anzahl": 1294,
+"lemma": "consul",
+"rang": 158
+},
+"Substantiv|copia": {
+"anzahl": 1059,
+"lemma": "copia",
+"rang": 198
+},
+"Substantiv|copiae": {
+"anzahl": 1059,
+"lemma": "copia",
+"rang": 198
+},
+"Substantiv|cornelia": {
+"anzahl": 14,
+"lemma": "cornelia",
+"rang": 6803
+},
+"Substantiv|corpus": {
+"anzahl": 2313,
+"lemma": "corpus",
+"rang": 81
+},
+"Substantiv|crimen": {
+"anzahl": 871,
+"lemma": "crimen",
+"rang": 254
+},
+"Substantiv|culpa": {
+"anzahl": 300,
+"lemma": "culpa",
+"rang": 813
+},
+"Substantiv|cupiditas": {
+"anzahl": 410,
+"lemma": "cupiditas",
+"rang": 576
+},
+"Substantiv|cura": {
+"anzahl": 932,
+"lemma": "cura",
+"rang": 228
+},
+"Substantiv|currus": {
+"anzahl": 244,
+"lemma": "currus",
+"rang": 1004
+},
+"Substantiv|custos": {
+"anzahl": 312,
+"lemma": "custos",
+"rang": 781
+},
+"Substantiv|dea": {
+"anzahl": 363,
+"lemma": "dea",
+"rang": 664
+},
+"Substantiv|deus": {
+"anzahl": 2679,
+"lemma": "deus",
+"rang": 69
+},
+"Substantiv|diana": {
+"anzahl": 89,
+"lemma": "diana",
+"rang": 2318
+},
+"Substantiv|dies": {
+"anzahl": 2928,
+"lemma": "dies",
+"rang": 60
+},
+"Substantiv|dolor": {
+"anzahl": 967,
+"lemma": "dolor",
+"rang": 213
+},
+"Substantiv|dolus": {
+"anzahl": 242,
+"lemma": "dolus",
+"rang": 1012
+},
+"Substantiv|domina": {
+"anzahl": 233,
+"lemma": "domina",
+"rang": 1051
+},
+"Substantiv|dominus": {
+"anzahl": 676,
+"lemma": "dominus",
+"rang": 335
+},
+"Substantiv|domus": {
+"anzahl": 2011,
+"lemma": "domus",
+"rang": 101
+},
+"Substantiv|donum": {
+"anzahl": 316,
+"lemma": "donum",
+"rang": 769
+},
+"Substantiv|dux": {
+"anzahl": 964,
+"lemma": "dux",
+"rang": 214
+},
+"Substantiv|epistula": {
+"anzahl": 316,
+"lemma": "epistula",
+"rang": 769
+},
+"Substantiv|equus": {
+"anzahl": 774,
+"lemma": "equus",
+"rang": 288
+},
+"Substantiv|exemplum": {
+"anzahl": 589,
+"lemma": "exemplum",
+"rang": 392
+},
+"Substantiv|exercitus": {
+"anzahl": 1394,
+"lemma": "exercitus",
+"rang": 143
+},
+"Substantiv|facinus": {
+"anzahl": 364,
+"lemma": "facinus",
+"rang": 662
+},
+"Substantiv|factum": {
+"anzahl": 592,
+"lemma": "factum",
+"rang": 389
+},
+"Substantiv|fama": {
+"anzahl": 793,
+"lemma": "fama",
+"rang": 280
+},
+"Substantiv|familia": {
+"anzahl": 395,
+"lemma": "familia",
+"rang": 611
+},
+"Substantiv|fatum": {
+"anzahl": 608,
+"lemma": "fatum",
+"rang": 377
+},
+"Substantiv|femina": {
+"anzahl": 379,
+"lemma": "femina",
+"rang": 634
+},
+"Substantiv|fenestra": {
+"anzahl": 53,
+"lemma": "fenestra",
+"rang": 3279
+},
+"Substantiv|fides": {
+"anzahl": 1306,
+"lemma": "fides",
+"rang": 157
+},
+"Substantiv|filia": {
+"anzahl": 326,
+"lemma": "filia",
+"rang": 745
+},
+"Substantiv|filius": {
+"anzahl": 1091,
+"lemma": "filius",
+"rang": 191
+},
+"Substantiv|finis": {
+"anzahl": 840,
+"lemma": "finis",
+"rang": 265
+},
+"Substantiv|flamma": {
+"anzahl": 463,
+"lemma": "flamma",
+"rang": 505
+},
+"Substantiv|flumen": {
+"anzahl": 658,
+"lemma": "flumen",
+"rang": 344
+},
+"Substantiv|fortuna": {
+"anzahl": 1654,
+"lemma": "fortuna",
+"rang": 122
+},
+"Substantiv|forum": {
+"anzahl": 512,
+"lemma": "forum",
+"rang": 453
+},
+"Substantiv|frater": {
+"anzahl": 901,
+"lemma": "frater",
+"rang": 240
+},
+"Substantiv|fuga": {
+"anzahl": 548,
+"lemma": "fuga",
+"rang": 423
+},
+"Substantiv|gemitus": {
+"anzahl": 164,
+"lemma": "gemitus",
+"rang": 1463
+},
+"Substantiv|gens": {
+"anzahl": 911,
+"lemma": "gens",
+"rang": 232
+},
+"Substantiv|genus": {
+"anzahl": 1488,
+"lemma": "genus",
+"rang": 134
+},
+"Substantiv|gladiator": {
+"anzahl": 132,
+"lemma": "gladiator",
+"rang": 1753
+},
+"Substantiv|gladius": {
+"anzahl": 285,
+"lemma": "gladius",
+"rang": 857
+},
+"Substantiv|gloria": {
+"anzahl": 798,
+"lemma": "gloria",
+"rang": 278
+},
+"Substantiv|gratia": {
+"anzahl": 990,
+"lemma": "gratia",
+"rang": 206
+},
+"Substantiv|hannibal": {
+"anzahl": 59,
+"lemma": "hannibal",
+"rang": 3067
+},
+"Substantiv|hercules": {
+"anzahl": 207,
+"lemma": "hercules",
+"rang": 1169
+},
+"Substantiv|historia": {
+"anzahl": 59,
+"lemma": "historia",
+"rang": 3067
+},
+"Substantiv|homo": {
+"anzahl": 4510,
+"lemma": "homo",
+"rang": 42
+},
+"Substantiv|honor": {
+"anzahl": 1181,
+"lemma": "honor",
+"rang": 173
+},
+"Substantiv|hostis": {
+"anzahl": 2107,
+"lemma": "hostis",
+"rang": 93
+},
+"Substantiv|ianiculum": {
+"anzahl": 8,
+"lemma": "ianiculum",
+"rang": 8813
+},
+"Substantiv|ignis": {
+"anzahl": 840,
+"lemma": "ignis",
+"rang": 265
+},
+"Substantiv|imperator": {
+"anzahl": 646,
+"lemma": "imperator",
+"rang": 354
+},
+"Substantiv|imperium": {
+"anzahl": 1318,
+"lemma": "imperium",
+"rang": 155
+},
+"Substantiv|incendium": {
+"anzahl": 201,
+"lemma": "incendium",
+"rang": 1203
+},
+"Substantiv|ingenium": {
+"anzahl": 768,
+"lemma": "ingenium",
+"rang": 293
+},
+"Substantiv|iniuria": {
+"anzahl": 934,
+"lemma": "iniuria",
+"rang": 226
+},
+"Substantiv|insidiae": {
+"anzahl": 321,
+"lemma": "insidiae",
+"rang": 758
+},
+"Substantiv|inuidia": {
+"anzahl": 444,
+"lemma": "inuidia",
+"rang": 527
+},
+"Substantiv|ira": {
+"anzahl": 780,
+"lemma": "ira",
+"rang": 286
+},
+"Substantiv|italia": {
+"anzahl": 530,
+"lemma": "italia",
+"rang": 437
+},
+"Substantiv|iter": {
+"anzahl": 957,
+"lemma": "iter",
+"rang": 217
+},
+"Substantiv|iulus": {
+"anzahl": 3,
+"lemma": "iulus",
+"rang": 13579
+},
+"Substantiv|iuno": {
+"anzahl": 168,
+"lemma": "iuno",
+"rang": 1424
+},
+"Substantiv|iuppiter": {
+"anzahl": 543,
+"lemma": "iuppiter",
+"rang": 428
+},
+"Substantiv|ius": {
+"anzahl": 1336,
+"lemma": "ius",
+"rang": 151
+},
+"Substantiv|iuuenis": {
+"anzahl": 521,
+"lemma": "iuuenis",
+"rang": 441
+},
+"Substantiv|labor": {
+"anzahl": 950,
+"lemma": "labor",
+"rang": 220
+},
+"Substantiv|lacrima": {
+"anzahl": 516,
+"lemma": "lacrima",
+"rang": 449
+},
+"Substantiv|laus": {
+"anzahl": 685,
+"lemma": "laus",
+"rang": 330
+},
+"Substantiv|legio": {
+"anzahl": 1283,
+"lemma": "legio",
+"rang": 161
+},
+"Substantiv|leo": {
+"anzahl": 163,
+"lemma": "leo",
+"rang": 1473
+},
+"Substantiv|lex": {
+"anzahl": 1903,
+"lemma": "lex",
+"rang": 105
+},
+"Substantiv|liberi": {
+"anzahl": 588,
+"lemma": "liberi",
+"rang": 393
+},
+"Substantiv|libertas": {
+"anzahl": 686,
+"lemma": "libertas",
+"rang": 330
+},
+"Substantiv|lingua": {
+"anzahl": 310,
+"lemma": "lingua",
+"rang": 786
+},
+"Substantiv|littera": {
+"anzahl": 783,
+"lemma": "littera",
+"rang": 284
+},
+"Substantiv|litterae": {
+"anzahl": 783,
+"lemma": "littera",
+"rang": 284
+},
+"Substantiv|litus": {
+"anzahl": 507,
+"lemma": "litus",
+"rang": 460
+},
+"Substantiv|locus": {
+"anzahl": 3051,
+"lemma": "locus",
+"rang": 58
+},
+"Substantiv|ludus": {
+"anzahl": 302,
+"lemma": "ludus",
+"rang": 808
+},
+"Substantiv|lux": {
+"anzahl": 551,
+"lemma": "lux",
+"rang": 420
+},
+"Substantiv|magistratus": {
+"anzahl": 415,
+"lemma": "magistratus",
+"rang": 572
+},
+"Substantiv|magnitudo": {
+"anzahl": 437,
+"lemma": "magnitudo",
+"rang": 541
+},
+"Substantiv|maiores": {
+"anzahl": 570,
+"lemma": "maiores",
+"rang": 405
+},
+"Substantiv|malum": {
+"anzahl": 2,
+"lemma": "malum",
+"rang": 16149
+},
+"Substantiv|manus": {
+"anzahl": 2540,
+"lemma": "manus",
+"rang": 73
+},
+"Substantiv|mare": {
+"anzahl": 1083,
+"lemma": "mare",
+"rang": 192
+},
+"Substantiv|mars": {
+"anzahl": 214,
+"lemma": "mars",
+"rang": 1133
+},
+"Substantiv|mater": {
+"anzahl": 992,
+"lemma": "mater",
+"rang": 205
+},
+"Substantiv|medicus": {
+"anzahl": 166,
+"lemma": "medicus",
+"rang": 1442
+},
+"Substantiv|memoria": {
+"anzahl": 628,
+"lemma": "memoria",
+"rang": 364
+},
+"Substantiv|mens": {
+"anzahl": 1052,
+"lemma": "mens",
+"rang": 200
+},
+"Substantiv|mercator": {
+"anzahl": 65,
+"lemma": "mercator",
+"rang": 2843
+},
+"Substantiv|mercurius": {
+"anzahl": 47,
+"lemma": "mercurius",
+"rang": 3547
+},
+"Substantiv|metus": {
+"anzahl": 992,
+"lemma": "metus",
+"rang": 205
+},
+"Substantiv|miles": {
+"anzahl": 1779,
+"lemma": "miles",
+"rang": 114
+},
+"Substantiv|minerua": {
+"anzahl": 84,
+"lemma": "minerua",
+"rang": 2402
+},
+"Substantiv|modus": {
+"anzahl": 1393,
+"lemma": "modus",
+"rang": 144
+},
+"Substantiv|mons": {
+"anzahl": 600,
+"lemma": "mons",
+"rang": 380
+},
+"Substantiv|mors": {
+"anzahl": 1569,
+"lemma": "mors",
+"rang": 127
+},
+"Substantiv|mos": {
+"anzahl": 1227,
+"lemma": "mos",
+"rang": 171
+},
+"Substantiv|mulier": {
+"anzahl": 367,
+"lemma": "mulier",
+"rang": 654
+},
+"Substantiv|multa": {
+"anzahl": 37,
+"lemma": "multa",
+"rang": 4089
+},
+"Substantiv|multitudo": {
+"anzahl": 533,
+"lemma": "multitudo",
+"rang": 435
+},
+"Substantiv|munitio": {
+"anzahl": 221,
+"lemma": "munitio",
+"rang": 1107
+},
+"Substantiv|munus": {
+"anzahl": 640,
+"lemma": "munus",
+"rang": 356
+},
+"Substantiv|murus": {
+"anzahl": 390,
+"lemma": "murus",
+"rang": 619
+},
+"Substantiv|musa": {
+"anzahl": 1,
+"lemma": "musa",
+"rang": 22710
+},
+"Substantiv|nata": {
+"anzahl": 59,
+"lemma": "nata",
+"rang": 3067
+},
+"Substantiv|natura": {
+"anzahl": 1462,
+"lemma": "natura",
+"rang": 136
+},
+"Substantiv|natus": {
+"anzahl": 371,
+"lemma": "natus",
+"rang": 651
+},
+"Substantiv|nauis": {
+"anzahl": 941,
+"lemma": "nauis",
+"rang": 223
+},
+"Substantiv|nomen": {
+"anzahl": 2073,
+"lemma": "nomen",
+"rang": 97
+},
+"Substantiv|nox": {
+"anzahl": 1104,
+"lemma": "nox",
+"rang": 185
+},
+"Substantiv|numen": {
+"anzahl": 361,
+"lemma": "numen",
+"rang": 670
+},
+"Substantiv|numerus": {
+"anzahl": 809,
+"lemma": "numerus",
+"rang": 274
+},
+"Substantiv|nuntius": {
+"anzahl": 274,
+"lemma": "nuntius",
+"rang": 894
+},
+"Substantiv|obses": {
+"anzahl": 137,
+"lemma": "obses",
+"rang": 1697
+},
+"Substantiv|oculus": {
+"anzahl": 1142,
+"lemma": "oculus",
+"rang": 180
+},
+"Substantiv|officium": {
+"anzahl": 790,
+"lemma": "officium",
+"rang": 282
+},
+"Substantiv|opera": {
+"anzahl": 504,
+"lemma": "opera",
+"rang": 465
+},
+"Substantiv|opes": {
+"anzahl": 780,
+"lemma": "ops",
+"rang": 286
+},
+"Substantiv|oppidum": {
+"anzahl": 758,
+"lemma": "oppidum",
+"rang": 299
+},
+"Substantiv|ops": {
+"anzahl": 780,
+"lemma": "ops",
+"rang": 286
+},
+"Substantiv|opus": {
+"anzahl": 1331,
+"lemma": "opus",
+"rang": 153
+},
+"Substantiv|ora": {
+"anzahl": 228,
+"lemma": "ora",
+"rang": 1079
+},
+"Substantiv|orbis": {
+"anzahl": 500,
+"lemma": "orbis",
+"rang": 469
+},
+"Substantiv|parens": {
+"anzahl": 3,
+"lemma": "parens",
+"rang": 13579
+},
+"Substantiv|pars": {
+"anzahl": 2826,
+"lemma": "pars",
+"rang": 63
+},
+"Substantiv|pater": {
+"anzahl": 2272,
+"lemma": "pater",
+"rang": 83
+},
+"Substantiv|patria": {
+"anzahl": 708,
+"lemma": "patria",
+"rang": 318
+},
+"Substantiv|pax": {
+"anzahl": 741,
+"lemma": "pax",
+"rang": 302
+},
+"Substantiv|pectus": {
+"anzahl": 724,
+"lemma": "pectus",
+"rang": 308
+},
+"Substantiv|pecunia": {
+"anzahl": 1322,
+"lemma": "pecunia",
+"rang": 154
+},
+"Substantiv|periculum": {
+"anzahl": 1235,
+"lemma": "periculum",
+"rang": 169
+},
+"Substantiv|pes": {
+"anzahl": 811,
+"lemma": "pes",
+"rang": 273
+},
+"Substantiv|phaethon": {
+"anzahl": 5,
+"lemma": "phaethon",
+"rang": 10926
+},
+"Substantiv|plebs": {
+"anzahl": 320,
+"lemma": "plebs",
+"rang": 759
+},
+"Substantiv|poena": {
+"anzahl": 747,
+"lemma": "poena",
+"rang": 300
+},
+"Substantiv|pompeiani": {
+"anzahl": 1,
+"lemma": "pompeiani",
+"rang": 22710
+},
+"Substantiv|pompeius": {
+"anzahl": 769,
+"lemma": "pompeius",
+"rang": 292
+},
+"Substantiv|populus": {
+"anzahl": 2581,
+"lemma": "populus",
+"rang": 70
+},
+"Substantiv|porta": {
+"anzahl": 310,
+"lemma": "porta",
+"rang": 786
+},
+"Substantiv|posteri": {
+"anzahl": 110,
+"lemma": "posteri",
+"rang": 1984
+},
+"Substantiv|potentia": {
+"anzahl": 249,
+"lemma": "potentia",
+"rang": 981
+},
+"Substantiv|potestas": {
+"anzahl": 665,
+"lemma": "potestas",
+"rang": 339
+},
+"Substantiv|praesidium": {
+"anzahl": 710,
+"lemma": "praesidium",
+"rang": 317
+},
+"Substantiv|princeps": {
+"anzahl": 1081,
+"lemma": "princeps",
+"rang": 193
+},
+"Substantiv|proelium": {
+"anzahl": 773,
+"lemma": "proelium",
+"rang": 289
+},
+"Substantiv|prometheus": {
+"anzahl": 17,
+"lemma": "prometheus",
+"rang": 6225
+},
+"Substantiv|prouincia": {
+"anzahl": 1140,
+"lemma": "prouincia",
+"rang": 181
+},
+"Substantiv|puella": {
+"anzahl": 561,
+"lemma": "puella",
+"rang": 415
+},
+"Substantiv|puer": {
+"anzahl": 882,
+"lemma": "puer",
+"rang": 251
+},
+"Substantiv|pugna": {
+"anzahl": 402,
+"lemma": "pugna",
+"rang": 593
+},
+"Substantiv|ratio": {
+"anzahl": 1528,
+"lemma": "ratio",
+"rang": 130
+},
+"Substantiv|regia": {
+"anzahl": 133,
+"lemma": "regia",
+"rang": 1741
+},
+"Substantiv|regio": {
+"anzahl": 408,
+"lemma": "regio",
+"rang": 581
+},
+"Substantiv|regnum": {
+"anzahl": 907,
+"lemma": "regnum",
+"rang": 234
+},
+"Substantiv|religio": {
+"anzahl": 444,
+"lemma": "religio",
+"rang": 527
+},
+"Substantiv|remus": {
+"anzahl": 122,
+"lemma": "remus",
+"rang": 1852
+},
+"Substantiv|res": {
+"anzahl": 7049,
+"lemma": "res",
+"rang": 22
+},
+"Substantiv|rex": {
+"anzahl": 2205,
+"lemma": "rex",
+"rang": 87
+},
+"Substantiv|roma": {
+"anzahl": 635,
+"lemma": "roma",
+"rang": 360
+},
+"Substantiv|romulus": {
+"anzahl": 69,
+"lemma": "romulus",
+"rang": 2734
+},
+"Substantiv|sacrum": {
+"anzahl": 371,
+"lemma": "sacrum",
+"rang": 651
+},
+"Substantiv|salus": {
+"anzahl": 865,
+"lemma": "salus",
+"rang": 258
+},
+"Substantiv|saxum": {
+"anzahl": 482,
+"lemma": "saxum",
+"rang": 485
+},
+"Substantiv|scelus": {
+"anzahl": 1103,
+"lemma": "scelus",
+"rang": 187
+},
+"Substantiv|senator": {
+"anzahl": 236,
+"lemma": "senator",
+"rang": 1041
+},
+"Substantiv|senatus": {
+"anzahl": 1846,
+"lemma": "senatus",
+"rang": 109
+},
+"Substantiv|sententia": {
+"anzahl": 869,
+"lemma": "sententia",
+"rang": 257
+},
+"Substantiv|serua": {
+"anzahl": 9,
+"lemma": "serua",
+"rang": 8381
+},
+"Substantiv|seruitus": {
+"anzahl": 209,
+"lemma": "seruitus",
+"rang": 1155
+},
+"Substantiv|sidus": {
+"anzahl": 339,
+"lemma": "sidus",
+"rang": 707
+},
+"Substantiv|signum": {
+"anzahl": 877,
+"lemma": "signum",
+"rang": 253
+},
+"Substantiv|silua": {
+"anzahl": 493,
+"lemma": "silua",
+"rang": 477
+},
+"Substantiv|simulacrum": {
+"anzahl": 176,
+"lemma": "simulacrum",
+"rang": 1365
+},
+"Substantiv|socius": {
+"anzahl": 735,
+"lemma": "socius",
+"rang": 304
+},
+"Substantiv|sol": {
+"anzahl": 572,
+"lemma": "sol",
+"rang": 403
+},
+"Substantiv|soror": {
+"anzahl": 380,
+"lemma": "soror",
+"rang": 631
+},
+"Substantiv|spatium": {
+"anzahl": 462,
+"lemma": "spatium",
+"rang": 506
+},
+"Substantiv|species": {
+"anzahl": 448,
+"lemma": "species",
+"rang": 522
+},
+"Substantiv|spes": {
+"anzahl": 1080,
+"lemma": "spes",
+"rang": 194
+},
+"Substantiv|statua": {
+"anzahl": 223,
+"lemma": "statua",
+"rang": 1099
+},
+"Substantiv|studium": {
+"anzahl": 958,
+"lemma": "studium",
+"rang": 215
+},
+"Substantiv|sui": {
+"anzahl": 7170,
+"lemma": "suus",
+"rang": 21
+},
+"Substantiv|sumptus": {
+"anzahl": 107,
+"lemma": "sumptus",
+"rang": 2028
+},
+"Substantiv|superbia": {
+"anzahl": 142,
+"lemma": "superbia",
+"rang": 1651
+},
+"Substantiv|superi": {
+"anzahl": 104,
+"lemma": "superi",
+"rang": 2072
+},
+"Substantiv|supplicium": {
+"anzahl": 399,
+"lemma": "supplicium",
+"rang": 603
+},
+"Substantiv|suspicio": {
+"anzahl": 302,
+"lemma": "suspicio",
+"rang": 808
+},
+"Substantiv|taberna": {
+"anzahl": 38,
+"lemma": "taberna",
+"rang": 4028
+},
+"Substantiv|tectum": {
+"anzahl": 417,
+"lemma": "tectum",
+"rang": 570
+},
+"Substantiv|telum": {
+"anzahl": 761,
+"lemma": "telum",
+"rang": 298
+},
+"Substantiv|templum": {
+"anzahl": 529,
+"lemma": "templum",
+"rang": 438
+},
+"Substantiv|tempus": {
+"anzahl": 2770,
+"lemma": "tempus",
+"rang": 66
+},
+"Substantiv|tenebrae": {
+"anzahl": 250,
+"lemma": "tenebrae",
+"rang": 977
+},
+"Substantiv|terra": {
+"anzahl": 1749,
+"lemma": "terra",
+"rang": 116
+},
+"Substantiv|tiberis": {
+"anzahl": 46,
+"lemma": "tiberis",
+"rang": 3605
+},
+"Substantiv|timor": {
+"anzahl": 420,
+"lemma": "timor",
+"rang": 563
+},
+"Substantiv|titus": {
+"anzahl": 68,
+"lemma": "titus",
+"rang": 2757
+},
+"Substantiv|tribunus": {
+"anzahl": 534,
+"lemma": "tribunus",
+"rang": 433
+},
+"Substantiv|troia": {
+"anzahl": 210,
+"lemma": "troia",
+"rang": 1152
+},
+"Substantiv|turba": {
+"anzahl": 489,
+"lemma": "turba",
+"rang": 480
+},
+"Substantiv|uentus": {
+"anzahl": 586,
+"lemma": "uentus",
+"rang": 395
+},
+"Substantiv|uerbum": {
+"anzahl": 1462,
+"lemma": "uerbum",
+"rang": 136
+},
+"Substantiv|uestis": {
+"anzahl": 438,
+"lemma": "uestis",
+"rang": 539
+},
+"Substantiv|uesuuius": {
+"anzahl": 1,
+"lemma": "uesuuius",
+"rang": 22710
+},
+"Substantiv|uia": {
+"anzahl": 822,
+"lemma": "uia",
+"rang": 268
+},
+"Substantiv|uictor": {
+"anzahl": 523,
+"lemma": "uictor",
+"rang": 441
+},
+"Substantiv|uictoria": {
+"anzahl": 482,
+"lemma": "uictoria",
+"rang": 485
+},
+"Substantiv|uinculum": {
+"anzahl": 173,
+"lemma": "uinculum",
+"rang": 1386
+},
+"Substantiv|uir": {
+"anzahl": 2702,
+"lemma": "uir",
+"rang": 68
+},
+"Substantiv|uires": {
+"anzahl": 2188,
+"lemma": "uis",
+"rang": 89
+},
+"Substantiv|uirgo": {
+"anzahl": 317,
+"lemma": "uirgo",
+"rang": 767
+},
+"Substantiv|uirtus": {
+"anzahl": 1835,
+"lemma": "uirtus",
+"rang": 110
+},
+"Substantiv|uis": {
+"anzahl": 2188,
+"lemma": "uis",
+"rang": 89
+},
+"Substantiv|uita": {
+"anzahl": 2080,
+"lemma": "uita",
+"rang": 96
+},
+"Substantiv|umerus": {
+"anzahl": 193,
+"lemma": "umerus",
+"rang": 1264
+},
+"Substantiv|unda": {
+"anzahl": 511,
+"lemma": "unda",
+"rang": 454
+},
+"Substantiv|uoluntas": {
+"anzahl": 515,
+"lemma": "uoluntas",
+"rang": 450
+},
+"Substantiv|uoluptas": {
+"anzahl": 699,
+"lemma": "uoluptas",
+"rang": 323
+},
+"Substantiv|uox": {
+"anzahl": 1171,
+"lemma": "uox",
+"rang": 175
+},
+"Substantiv|urbs": {
+"anzahl": 2037,
+"lemma": "urbs",
+"rang": 100
+},
+"Substantiv|usus": {
+"anzahl": 569,
+"lemma": "usus",
+"rang": 406
+},
+"Substantiv|uulgus": {
+"anzahl": 198,
+"lemma": "uulgus",
+"rang": 1227
+},
+"Substantiv|uxor": {
+"anzahl": 596,
+"lemma": "uxor",
+"rang": 385
+},
+"Verb|abesse": {
+"anzahl": 481,
+"lemma": "absum",
+"rang": 486
+},
+"Verb|abire": {
+"anzahl": 489,
+"lemma": "abeo",
+"rang": 480
+},
+"Verb|accedere": {
+"anzahl": 647,
+"lemma": "accedo",
+"rang": 352
+},
+"Verb|accendere": {
+"anzahl": 194,
+"lemma": "accendo",
+"rang": 1256
+},
+"Verb|accidere": {
+"anzahl": 450,
+"lemma": "accido",
+"rang": 521
+},
+"Verb|accipere": {
+"anzahl": 1826,
+"lemma": "accipio",
+"rang": 111
+},
+"Verb|adducere": {
+"anzahl": 367,
+"lemma": "adduco",
+"rang": 654
+},
+"Verb|adesse": {
+"anzahl": 899,
+"lemma": "adsum",
+"rang": 242
+},
+"Verb|adire": {
+"anzahl": 377,
+"lemma": "adeo",
+"rang": 640
+},
+"Verb|aestimare": {
+"anzahl": 235,
+"lemma": "aestimo",
+"rang": 1045
+},
+"Verb|afferre": {
+"anzahl": 579,
+"lemma": "adfero",
+"rang": 400
+},
+"Verb|agere": {
+"anzahl": 2556,
+"lemma": "ago",
+"rang": 71
+},
+"Verb|agitare": {
+"anzahl": 299,
+"lemma": "agito",
+"rang": 822
+},
+"Verb|amare": {
+"anzahl": 809,
+"lemma": "amo",
+"rang": 274
+},
+"Verb|amittere": {
+"anzahl": 521,
+"lemma": "amitto",
+"rang": 441
+},
+"Verb|animaduertere": {
+"anzahl": 183,
+"lemma": "animaduerto",
+"rang": 1329
+},
+"Verb|aperire": {
+"anzahl": 258,
+"lemma": "aperio",
+"rang": 950
+},
+"Verb|appellare": {
+"anzahl": 584,
+"lemma": "appello",
+"rang": 396
+},
+"Verb|appetere": {
+"anzahl": 3,
+"lemma": "appeto",
+"rang": 13579
+},
+"Verb|ardere": {
+"anzahl": 236,
+"lemma": "ardeo",
+"rang": 1041
+},
+"Verb|aspicere": {
+"anzahl": 429,
+"lemma": "aspicio",
+"rang": 556
+},
+"Verb|audere": {
+"anzahl": 664,
+"lemma": "audeo",
+"rang": 341
+},
+"Verb|audire": {
+"anzahl": 1713,
+"lemma": "audio",
+"rang": 119
+},
+"Verb|auferre": {
+"anzahl": 550,
+"lemma": "aufero",
+"rang": 422
+},
+"Verb|augere": {
+"anzahl": 438,
+"lemma": "augeo",
+"rang": 539
+},
+"Verb|cadere": {
+"anzahl": 687,
+"lemma": "cado",
+"rang": 328
+},
+"Verb|capere": {
+"anzahl": 1382,
+"lemma": "capio",
+"rang": 145
+},
+"Verb|cauere": {
+"anzahl": 326,
+"lemma": "caueo",
+"rang": 745
+},
+"Verb|cedere": {
+"anzahl": 595,
+"lemma": "cedo",
+"rang": 387
+},
+"Verb|censere": {
+"anzahl": 421,
+"lemma": "censeo",
+"rang": 561
+},
+"Verb|cernere": {
+"anzahl": 358,
+"lemma": "cerno",
+"rang": 674
+},
+"Verb|circumuenire": {
+"anzahl": 129,
+"lemma": "circumuenio",
+"rang": 1782
+},
+"Verb|clamare": {
+"anzahl": 168,
+"lemma": "clamo",
+"rang": 1424
+},
+"Verb|claudere": {
+"anzahl": 284,
+"lemma": "claudo",
+"rang": 864
+},
+"Verb|cogere": {
+"anzahl": 978,
+"lemma": "cogo",
+"rang": 209
+},
+"Verb|cognoscere": {
+"anzahl": 945,
+"lemma": "cognosco",
+"rang": 221
+},
+"Verb|colere": {
+"anzahl": 504,
+"lemma": "colo",
+"rang": 465
+},
+"Verb|collocare": {
+"anzahl": 246,
+"lemma": "colloco",
+"rang": 991
+},
+"Verb|committere": {
+"anzahl": 392,
+"lemma": "committo",
+"rang": 615
+},
+"Verb|commouere": {
+"anzahl": 236,
+"lemma": "commoueo",
+"rang": 1041
+},
+"Verb|comparare": {
+"anzahl": 300,
+"lemma": "comparo",
+"rang": 813
+},
+"Verb|comperire": {
+"anzahl": 119,
+"lemma": "comperio",
+"rang": 1892
+},
+"Verb|complere": {
+"anzahl": 167,
+"lemma": "compleo",
+"rang": 1433
+},
+"Verb|condere": {
+"anzahl": 335,
+"lemma": "condo",
+"rang": 718
+},
+"Verb|conferre": {
+"anzahl": 536,
+"lemma": "confero",
+"rang": 431
+},
+"Verb|conficere": {
+"anzahl": 348,
+"lemma": "conficio",
+"rang": 693
+},
+"Verb|confidere": {
+"anzahl": 184,
+"lemma": "confido",
+"rang": 1320
+},
+"Verb|confirmare": {
+"anzahl": 230,
+"lemma": "confirmo",
+"rang": 1067
+},
+"Verb|conicere": {
+"anzahl": 167,
+"lemma": "conicio",
+"rang": 1433
+},
+"Verb|conscribere": {
+"anzahl": 346,
+"lemma": "conscribo",
+"rang": 694
+},
+"Verb|considere": {
+"anzahl": 169,
+"lemma": "consido",
+"rang": 1414
+},
+"Verb|consistere": {
+"anzahl": 356,
+"lemma": "consisto",
+"rang": 682
+},
+"Verb|conspicere": {
+"anzahl": 175,
+"lemma": "conspicio",
+"rang": 1372
+},
+"Verb|constare": {
+"anzahl": 460,
+"lemma": "consto",
+"rang": 508
+},
+"Verb|constituere": {
+"anzahl": 583,
+"lemma": "constituo",
+"rang": 397
+},
+"Verb|consulere": {
+"anzahl": 393,
+"lemma": "consulo",
+"rang": 614
+},
+"Verb|contendere": {
+"anzahl": 371,
+"lemma": "contendo",
+"rang": 651
+},
+"Verb|continere": {
+"anzahl": 390,
+"lemma": "contineo",
+"rang": 619
+},
+"Verb|conuenire": {
+"anzahl": 515,
+"lemma": "conuenio",
+"rang": 450
+},
+"Verb|credere": {
+"anzahl": 1822,
+"lemma": "credo",
+"rang": 112
+},
+"Verb|cupere": {
+"anzahl": 613,
+"lemma": "cupio",
+"rang": 373
+},
+"Verb|currere": {
+"anzahl": 237,
+"lemma": "curro",
+"rang": 1032
+},
+"Verb|dare": {
+"anzahl": 5043,
+"lemma": "do",
+"rang": 36
+},
+"Verb|debere": {
+"anzahl": 1948,
+"lemma": "debeo",
+"rang": 103
+},
+"Verb|dedere": {
+"anzahl": 169,
+"lemma": "dedo",
+"rang": 1414
+},
+"Verb|deesse": {
+"anzahl": 474,
+"lemma": "desum",
+"rang": 489
+},
+"Verb|defendere": {
+"anzahl": 871,
+"lemma": "defendo",
+"rang": 254
+},
+"Verb|deficere": {
+"anzahl": 274,
+"lemma": "deficio",
+"rang": 894
+},
+"Verb|desiderare": {
+"anzahl": 281,
+"lemma": "desidero",
+"rang": 873
+},
+"Verb|desinere": {
+"anzahl": 357,
+"lemma": "desino",
+"rang": 679
+},
+"Verb|dicere": {
+"anzahl": 7252,
+"lemma": "dico",
+"rang": 20
+},
+"Verb|dimittere": {
+"anzahl": 359,
+"lemma": "dimitto",
+"rang": 672
+},
+"Verb|discedere": {
+"anzahl": 408,
+"lemma": "discedo",
+"rang": 581
+},
+"Verb|docere": {
+"anzahl": 597,
+"lemma": "doceo",
+"rang": 382
+},
+"Verb|donare": {
+"anzahl": 324,
+"lemma": "dono",
+"rang": 754
+},
+"Verb|dubitare": {
+"anzahl": 547,
+"lemma": "dubito",
+"rang": 425
+},
+"Verb|ducere": {
+"anzahl": 1071,
+"lemma": "duco",
+"rang": 194
+},
+"Verb|edere": {
+"anzahl": 99,
+"lemma": "edo",
+"rang": 2147
+},
+"Verb|emere": {
+"anzahl": 459,
+"lemma": "emo",
+"rang": 509
+},
+"Verb|eripere": {
+"anzahl": 518,
+"lemma": "eripio",
+"rang": 446
+},
+"Verb|esse": {
+"anzahl": 40916,
+"lemma": "sum",
+"rang": 3
+},
+"Verb|excipere": {
+"anzahl": 495,
+"lemma": "excipio",
+"rang": 476
+},
+"Verb|existimare": {
+"anzahl": 728,
+"lemma": "existimo",
+"rang": 306
+},
+"Verb|exspectare": {
+"anzahl": 404,
+"lemma": "exspecto",
+"rang": 589
+},
+"Verb|exstinguere": {
+"anzahl": 91,
+"lemma": "exstinguo",
+"rang": 2275
+},
+"Verb|facere": {
+"anzahl": 5766,
+"lemma": "facio",
+"rang": 32
+},
+"Verb|fallere": {
+"anzahl": 453,
+"lemma": "fallo",
+"rang": 520
+},
+"Verb|ferre": {
+"anzahl": 3111,
+"lemma": "fero",
+"rang": 56
+},
+"Verb|fingere": {
+"anzahl": 320,
+"lemma": "fingo",
+"rang": 759
+},
+"Verb|flere": {
+"anzahl": 324,
+"lemma": "fleo",
+"rang": 754
+},
+"Verb|fugere": {
+"anzahl": 893,
+"lemma": "fugio",
+"rang": 245
+},
+"Verb|gaudere": {
+"anzahl": 395,
+"lemma": "gaudeo",
+"rang": 611
+},
+"Verb|gerere": {
+"anzahl": 1154,
+"lemma": "gero",
+"rang": 177
+},
+"Verb|habere": {
+"anzahl": 5460,
+"lemma": "habeo",
+"rang": 34
+},
+"Verb|iacere": {
+"anzahl": 616,
+"lemma": "iaceo",
+"rang": 372
+},
+"Verb|iactare": {
+"anzahl": 300,
+"lemma": "iacto",
+"rang": 813
+},
+"Verb|imperare": {
+"anzahl": 511,
+"lemma": "impero",
+"rang": 454
+},
+"Verb|imponere": {
+"anzahl": 457,
+"lemma": "impono",
+"rang": 513
+},
+"Verb|incendere": {
+"anzahl": 215,
+"lemma": "incendo",
+"rang": 1129
+},
+"Verb|incipere": {
+"anzahl": 437,
+"lemma": "incipio",
+"rang": 541
+},
+"Verb|indicare": {
+"anzahl": 221,
+"lemma": "indico",
+"rang": 1107
+},
+"Verb|inferre": {
+"anzahl": 350,
+"lemma": "infero",
+"rang": 690
+},
+"Verb|inire": {
+"anzahl": 206,
+"lemma": "ineo",
+"rang": 1176
+},
+"Verb|inquit": {
+"anzahl": 329,
+"lemma": "inquam",
+"rang": 734
+},
+"Verb|instare": {
+"anzahl": 252,
+"lemma": "insto",
+"rang": 968
+},
+"Verb|intellegere": {
+"anzahl": 890,
+"lemma": "intellego",
+"rang": 247
+},
+"Verb|interficere": {
+"anzahl": 420,
+"lemma": "interficio",
+"rang": 563
+},
+"Verb|intrare": {
+"anzahl": 261,
+"lemma": "intro",
+"rang": 943
+},
+"Verb|inuenire": {
+"anzahl": 700,
+"lemma": "inuenio",
+"rang": 322
+},
+"Verb|ire": {
+"anzahl": 1447,
+"lemma": "eo",
+"rang": 139
+},
+"Verb|iubere": {
+"anzahl": 1945,
+"lemma": "iubeo",
+"rang": 104
+},
+"Verb|iudicare": {
+"anzahl": 905,
+"lemma": "iudico",
+"rang": 237
+},
+"Verb|laudare": {
+"anzahl": 652,
+"lemma": "laudo",
+"rang": 349
+},
+"Verb|legere": {
+"anzahl": 653,
+"lemma": "lego",
+"rang": 347
+},
+"Verb|licere": {
+"anzahl": 184,
+"lemma": "licet",
+"rang": 1320
+},
+"Verb|mandare": {
+"anzahl": 211,
+"lemma": "mando",
+"rang": 1151
+},
+"Verb|manere": {
+"anzahl": 609,
+"lemma": "maneo",
+"rang": 376
+},
+"Verb|memorare": {
+"anzahl": 237,
+"lemma": "memoro",
+"rang": 1032
+},
+"Verb|metuere": {
+"anzahl": 504,
+"lemma": "metuo",
+"rang": 465
+},
+"Verb|mittere": {
+"anzahl": 1725,
+"lemma": "mitto",
+"rang": 117
+},
+"Verb|monere": {
+"anzahl": 331,
+"lemma": "moneo",
+"rang": 728
+},
+"Verb|mouere": {
+"anzahl": 858,
+"lemma": "moueo",
+"rang": 259
+},
+"Verb|munire": {
+"anzahl": 144,
+"lemma": "munio",
+"rang": 1631
+},
+"Verb|mutare": {
+"anzahl": 618,
+"lemma": "muto",
+"rang": 371
+},
+"Verb|narrare": {
+"anzahl": 207,
+"lemma": "narro",
+"rang": 1169
+},
+"Verb|necare": {
+"anzahl": 117,
+"lemma": "neco",
+"rang": 1918
+},
+"Verb|negare": {
+"anzahl": 859,
+"lemma": "nego",
+"rang": 258
+},
+"Verb|neglegere": {
+"anzahl": 192,
+"lemma": "neglego",
+"rang": 1275
+},
+"Verb|nescire": {
+"anzahl": 455,
+"lemma": "nescio",
+"rang": 518
+},
+"Verb|nolle": {
+"anzahl": 622,
+"lemma": "nolo",
+"rang": 366
+},
+"Verb|noscere": {
+"anzahl": 554,
+"lemma": "nosco",
+"rang": 419
+},
+"Verb|nouisse nosse": {
+"anzahl": 554,
+"lemma": "nosco",
+"rang": 419
+},
+"Verb|nuntiare": {
+"anzahl": 278,
+"lemma": "nuntio",
+"rang": 887
+},
+"Verb|obtinere": {
+"anzahl": 262,
+"lemma": "obtineo",
+"rang": 939
+},
+"Verb|occidere": {
+"anzahl": 549,
+"lemma": "occido",
+"rang": 423
+},
+"Verb|occupare": {
+"anzahl": 433,
+"lemma": "occupo",
+"rang": 550
+},
+"Verb|occurrere": {
+"anzahl": 335,
+"lemma": "occurro",
+"rang": 718
+},
+"Verb|omittere": {
+"anzahl": 327,
+"lemma": "omitto",
+"rang": 739
+},
+"Verb|opprimere": {
+"anzahl": 289,
+"lemma": "opprimo",
+"rang": 844
+},
+"Verb|optare": {
+"anzahl": 442,
+"lemma": "opto",
+"rang": 531
+},
+"Verb|orare": {
+"anzahl": 385,
+"lemma": "oro",
+"rang": 627
+},
+"Verb|ornare": {
+"anzahl": 206,
+"lemma": "orno",
+"rang": 1176
+},
+"Verb|ostendere": {
+"anzahl": 631,
+"lemma": "ostendo",
+"rang": 362
+},
+"Verb|parcere": {
+"anzahl": 357,
+"lemma": "parco",
+"rang": 679
+},
+"Verb|parere": {
+"anzahl": 307,
+"lemma": "pareo",
+"rang": 795
+},
+"Verb|perdere": {
+"anzahl": 511,
+"lemma": "perdo",
+"rang": 454
+},
+"Verb|perferre": {
+"anzahl": 251,
+"lemma": "perfero",
+"rang": 975
+},
+"Verb|perire": {
+"anzahl": 655,
+"lemma": "pereo",
+"rang": 345
+},
+"Verb|perspicere": {
+"anzahl": 168,
+"lemma": "perspicio",
+"rang": 1424
+},
+"Verb|perterrere": {
+"anzahl": 126,
+"lemma": "perterreo",
+"rang": 1809
+},
+"Verb|peruenire": {
+"anzahl": 610,
+"lemma": "peruenio",
+"rang": 375
+},
+"Verb|petere": {
+"anzahl": 1865,
+"lemma": "peto",
+"rang": 106
+},
+"Verb|placere": {
+"anzahl": 815,
+"lemma": "placeo",
+"rang": 271
+},
+"Verb|ponere": {
+"anzahl": 1263,
+"lemma": "pono",
+"rang": 167
+},
+"Verb|poscere": {
+"anzahl": 425,
+"lemma": "posco",
+"rang": 557
+},
+"Verb|posse": {
+"anzahl": 9115,
+"lemma": "possum",
+"rang": 17
+},
+"Verb|postulare": {
+"anzahl": 488,
+"lemma": "postulo",
+"rang": 482
+},
+"Verb|praebere": {
+"anzahl": 385,
+"lemma": "praebeo",
+"rang": 627
+},
+"Verb|praecipere": {
+"anzahl": 207,
+"lemma": "praecipio",
+"rang": 1169
+},
+"Verb|premere": {
+"anzahl": 564,
+"lemma": "premo",
+"rang": 413
+},
+"Verb|probare": {
+"anzahl": 507,
+"lemma": "probo",
+"rang": 460
+},
+"Verb|prodere": {
+"anzahl": 197,
+"lemma": "prodo",
+"rang": 1234
+},
+"Verb|prohibere": {
+"anzahl": 416,
+"lemma": "prohibeo",
+"rang": 571
+},
+"Verb|properare": {
+"anzahl": 306,
+"lemma": "propero",
+"rang": 798
+},
+"Verb|proponere": {
+"anzahl": 252,
+"lemma": "propono",
+"rang": 968
+},
+"Verb|prouidere": {
+"anzahl": 184,
+"lemma": "prouideo",
+"rang": 1320
+},
+"Verb|pugnare": {
+"anzahl": 391,
+"lemma": "pugno",
+"rang": 617
+},
+"Verb|putare": {
+"anzahl": 2263,
+"lemma": "puto",
+"rang": 84
+},
+"Verb|quaerere": {
+"anzahl": 1799,
+"lemma": "quaero",
+"rang": 113
+},
+"Verb|recipere": {
+"anzahl": 812,
+"lemma": "recipio",
+"rang": 272
+},
+"Verb|recitare": {
+"anzahl": 269,
+"lemma": "recito",
+"rang": 916
+},
+"Verb|reddere": {
+"anzahl": 1102,
+"lemma": "reddo",
+"rang": 188
+},
+"Verb|redire": {
+"anzahl": 692,
+"lemma": "redeo",
+"rang": 325
+},
+"Verb|referre": {
+"anzahl": 1178,
+"lemma": "refero",
+"rang": 173
+},
+"Verb|regere": {
+"anzahl": 296,
+"lemma": "rego",
+"rang": 829
+},
+"Verb|relinquere": {
+"anzahl": 1341,
+"lemma": "relinquo",
+"rang": 150
+},
+"Verb|reperire": {
+"anzahl": 397,
+"lemma": "reperio",
+"rang": 608
+},
+"Verb|repetere": {
+"anzahl": 303,
+"lemma": "repeto",
+"rang": 805
+},
+"Verb|resistere": {
+"anzahl": 289,
+"lemma": "resisto",
+"rang": 844
+},
+"Verb|respondere": {
+"anzahl": 659,
+"lemma": "respondeo",
+"rang": 342
+},
+"Verb|restituere": {
+"anzahl": 246,
+"lemma": "restituo",
+"rang": 991
+},
+"Verb|ridere": {
+"anzahl": 237,
+"lemma": "rideo",
+"rang": 1032
+},
+"Verb|rogare": {
+"anzahl": 653,
+"lemma": "rogo",
+"rang": 347
+},
+"Verb|rumpere": {
+"anzahl": 257,
+"lemma": "rumpo",
+"rang": 953
+},
+"Verb|scire": {
+"anzahl": 1648,
+"lemma": "scio",
+"rang": 122
+},
+"Verb|scribere": {
+"anzahl": 711,
+"lemma": "scribo",
+"rang": 315
+},
+"Verb|sedere": {
+"anzahl": 373,
+"lemma": "sedeo",
+"rang": 647
+},
+"Verb|sentire": {
+"anzahl": 883,
+"lemma": "sentio",
+"rang": 250
+},
+"Verb|seruare": {
+"anzahl": 708,
+"lemma": "seruo",
+"rang": 318
+},
+"Verb|soluere": {
+"anzahl": 510,
+"lemma": "soluo",
+"rang": 458
+},
+"Verb|spectare": {
+"anzahl": 492,
+"lemma": "specto",
+"rang": 478
+},
+"Verb|stare": {
+"anzahl": 843,
+"lemma": "sto",
+"rang": 264
+},
+"Verb|statuere": {
+"anzahl": 471,
+"lemma": "statuo",
+"rang": 495
+},
+"Verb|studere": {
+"anzahl": 134,
+"lemma": "studeo",
+"rang": 1727
+},
+"Verb|subire": {
+"anzahl": 329,
+"lemma": "subeo",
+"rang": 734
+},
+"Verb|sumere": {
+"anzahl": 573,
+"lemma": "sumo",
+"rang": 402
+},
+"Verb|superare": {
+"anzahl": 301,
+"lemma": "supero",
+"rang": 810
+},
+"Verb|suscipere": {
+"anzahl": 406,
+"lemma": "suscipio",
+"rang": 585
+},
+"Verb|sustinere": {
+"anzahl": 409,
+"lemma": "sustineo",
+"rang": 579
+},
+"Verb|tacere": {
+"anzahl": 337,
+"lemma": "taceo",
+"rang": 710
+},
+"Verb|tangere": {
+"anzahl": 362,
+"lemma": "tango",
+"rang": 668
+},
+"Verb|tegere": {
+"anzahl": 388,
+"lemma": "tego",
+"rang": 624
+},
+"Verb|temptare": {
+"anzahl": 407,
+"lemma": "tempto",
+"rang": 584
+},
+"Verb|tendere": {
+"anzahl": 283,
+"lemma": "tendo",
+"rang": 868
+},
+"Verb|tenere": {
+"anzahl": 1594,
+"lemma": "teneo",
+"rang": 125
+},
+"Verb|terrere": {
+"anzahl": 259,
+"lemma": "terreo",
+"rang": 948
+},
+"Verb|timere": {
+"anzahl": 987,
+"lemma": "timeo",
+"rang": 206
+},
+"Verb|tradere": {
+"anzahl": 680,
+"lemma": "trado",
+"rang": 333
+},
+"Verb|trahere": {
+"anzahl": 590,
+"lemma": "traho",
+"rang": 391
+},
+"Verb|ualere": {
+"anzahl": 898,
+"lemma": "ualeo",
+"rang": 244
+},
+"Verb|uelle": {
+"anzahl": 135,
+"lemma": "uolo",
+"rang": 1715
+},
+"Verb|uendere": {
+"anzahl": 399,
+"lemma": "uendo",
+"rang": 603
+},
+"Verb|uenire": {
+"anzahl": 2796,
+"lemma": "uenio",
+"rang": 65
+},
+"Verb|uertere": {
+"anzahl": 561,
+"lemma": "uerto",
+"rang": 415
+},
+"Verb|uidere": {
+"anzahl": 6605,
+"lemma": "uideo",
+"rang": 27
+},
+"Verb|uincere": {
+"anzahl": 1102,
+"lemma": "uinco",
+"rang": 188
+},
+"Verb|uiolare": {
+"anzahl": 198,
+"lemma": "uiolo",
+"rang": 1227
+},
+"Verb|uisere": {
+"anzahl": 161,
+"lemma": "uiso",
+"rang": 1487
+},
+"Verb|uitare": {
+"anzahl": 260,
+"lemma": "uito",
+"rang": 947
+},
+"Verb|uiuere": {
+"anzahl": 1149,
+"lemma": "uiuo",
+"rang": 178
+},
+"Verb|uocare": {
+"anzahl": 1121,
+"lemma": "uoco",
+"rang": 182
+},
+"Verb|uolare": {
+"anzahl": 135,
+"lemma": "uolo",
+"rang": 1715
+},
+"Verb|uoluere": {
+"anzahl": 147,
+"lemma": "uoluo",
+"rang": 1601
+}
+},
+"woerter_gesamt": 1589414
+}

@@ -22,6 +22,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
+import analyse as AN
 import fehler_datenbank as FD
 import grammatik as GR
 import pfade
@@ -520,6 +521,8 @@ class Grundlage:
         self.lektionen = sorted({e["lektion"] for e in self.db.entries})
         self.neu = GR.neu_je_lektion(self.db)
         self.themen = GR.themen(self.db)
+        self.haeufigkeit = AN.haeufigkeit_laden()
+        self.index = AN.index_bauen(self.db, self.haeufigkeit)
 
 
 class Trainer:
@@ -529,6 +532,7 @@ class Trainer:
     def __init__(self, grundlage=None, lernstand=None):
         g = grundlage or Grundlage()
         self.db, self.lektionen, self.neu, self.themen = g.db, g.lektionen, g.neu, g.themen
+        self.haeufigkeit, self.index = g.haeufigkeit, g.index
         ordner = pfade.LERNSTAND if lernstand is None else Path(lernstand)
         self.einstellungen = FD.Einstellungen(ordner / pfade.EINSTELLUNGEN.name)
         self.fehler = FD.FehlerListe(ordner / pfade.FEHLERLISTE.name,
@@ -547,6 +551,7 @@ class Trainer:
             "fehler/entfernen": self.fehler_entfernen,
             "grammatik": self.grammatik, "vokabeln": self.vokabeln,
             "einstellungen": self.einstellungen_setzen, "auswertung": self.auswertung,
+            "wort": self.wort_info, "wichtig": self.wichtige_woerter,
             "lektionen/loeschen": self.lektionen_loeschen,
             "spiel/start": self.spiel.starten, "spiel/antwort": self.spiel.antworten,
             "spiel/ende": self.spiel.beenden, "spiel/rekorde": self.spiel.rekorde_liste,
@@ -693,94 +698,14 @@ class Trainer:
 
     # -------------------------------------------------- Auswertung
     def auswertung(self, d):
-        """Wo hakt es?  Fehler nach Wortart und nach Lektion - als Quote
-        (falsche Antworten / alle Antworten), als Fehlerpunkte (falsche
-        Antworten) und als Fehlervokabeln (gerade in der Fehlerliste)."""
-        eigen_zaehlen = d.get("eigennamen")
-        if not isinstance(eigen_zaehlen, bool):
-            eigen_zaehlen = self.einstellungen.werte["eigennamen_zaehlen"]
-        # Schluessel -> [Wortart, Lektionen, Eigenname?].  Antworten zaehlen bei
-        # der Lektion, in der gefragt wurde (aeltere: bei der ersten Lektion).
-        index = {}
-        for g in self.db.groups:
-            for e in g["entries"]:
-                k = FD.schluessel(g, e)
-                info = index.setdefault(k, [g["wortart"], set(), False])
-                info[1].add(e["lektion"])
-                info[2] = info[2] or FD.ist_eigenname(g, e)
+        """Lernfortschritt und Defizite - siehe analyse.py."""
+        return AN.Analyse(self, d).auswertung()
 
-        def leer():
-            return {"abfragen": 0, "falsch": 0, "offen": 0, "vokabeln": 0, "abgefragt": 0}
-        wortarten, lektionen, gesamt = {}, {}, leer()
+    def wort_info(self, d):
+        return AN.Analyse(self, d).wort(str(d.get("k", "")))
 
-        def buchen(k, feld, wert, lektion_nr):
-            """lektion_nr: eine Lektion, oder None = bei jeder Lektion des Worts."""
-            info = index.get(k)
-            if not info or (info[2] and not eigen_zaehlen):
-                return
-            ziele = [wortarten.setdefault(info[0], leer()), gesamt]
-            nummern = info[1] if lektion_nr is None else [lektion_nr]
-            for n in nummern:
-                ziel = lektionen.setdefault(n, leer())
-                ziel[feld] += wert
-            for ziel in ziele:
-                ziel[feld] += wert
-
-        def nur_lektion(k, feld, wert, n):
-            """Nur die Lektionszeile - fuer Teile einer Vokabel."""
-            info = index.get(k)
-            if not info or (info[2] and not eigen_zaehlen):
-                return
-            lektionen.setdefault(n, leer())[feld] += wert
-
-        for k, info in index.items():
-            for n in info[1]:
-                nur_lektion(k, "vokabeln", 1, n)
-            if not (info[2] and not eigen_zaehlen):
-                wortarten.setdefault(info[0], leer())["vokabeln"] += 1
-                gesamt["vokabeln"] += 1
-        for k, z in self.statistik.vokabeln.items():
-            info = index.get(k)
-            if not info:
-                continue
-            # Wortart und Gesamt: die Summe
-            if not (info[2] and not eigen_zaehlen):
-                for ziel in (wortarten.setdefault(info[0], leer()), gesamt):
-                    ziel["abfragen"] += z.get("abfragen", 0)
-                    ziel["falsch"] += z.get("falsch", 0)
-                    ziel["abgefragt"] += 1 if z.get("abfragen") else 0
-            # Lektionen: dort, wo gefragt wurde
-            for n, teil in self.statistik.anteile(k, min(info[1])).items():
-                nur_lektion(k, "abfragen", teil["abfragen"], n)
-                nur_lektion(k, "falsch", teil["falsch"], n)
-                if teil["abfragen"]:
-                    nur_lektion(k, "abgefragt", 1, n)
-        for k, v in self.fehler.aktive():
-            info = index.get(k)
-            if not info:
-                continue
-            buchen(k, "offen", 1, self._fehler_lektion(k, v, min(info[1])))
-
-        def zeilen(gruppen, name):
-            liste = []
-            for schluessel, z in gruppen.items():
-                if not z["abfragen"] and not z["offen"]:
-                    continue
-                liste.append(dict(z, name=name(schluessel),
-                                  quote=round(100 * z["falsch"] / z["abfragen"]) if z["abfragen"] else 0))
-            return liste
-
-        def wortart_name(w):
-            return w
-
-        return {"eigennamen": eigen_zaehlen,
-                "gesamt": dict(gesamt, quote=round(100 * gesamt["falsch"] / gesamt["abfragen"])
-                               if gesamt["abfragen"] else 0),
-                "wortart": sorted(zeilen(wortarten, wortart_name),
-                                  key=lambda z: WORTART_ORDER.index(z["name"])
-                                  if z["name"] in WORTART_ORDER else 99),
-                "lektion": sorted(zeilen(lektionen, lambda n: f"Lektion {n}"),
-                                  key=lambda z: int(z["name"].split()[-1]))}
+    def wichtige_woerter(self, d):
+        return AN.Analyse(self, d).wichtig(d)
 
     def _fehler_lektion(self, k, v, erste):
         """In welcher Lektion eine Fehlervokabel zaehlt: wo sie zuletzt falsch war,
@@ -897,7 +822,7 @@ class Trainer:
                 zeilen.append({"lektion": e["lektion"], "latein": latein,
                                "wortart": g["wortart"], "deutsch": e["deutsch"],
                                "formen": quiz.stammformen(g, e), "roh": e["latein"],
-                               "falsch": falsch, "richtig": richtig})
+                               "falsch": falsch, "richtig": richtig, "k": FD.schluessel(g, e)})
 
         def schluessel(z):
             if sortierung == "richtig":

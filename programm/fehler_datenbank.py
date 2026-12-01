@@ -16,7 +16,7 @@ darauf hereinfaellt, bekommt sie samt Vorgeschichte zurueck in die Liste.
 
 import json
 import os
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 import pfade
@@ -245,9 +245,12 @@ class Statistik:
         self.pfad = Path(pfad)
         self.gesamt = {f: 0 for f in self.FELDER}
         self.vokabeln = {}
+        self.tage = {}               # "2026-12-02" -> Zaehler: Lernverlauf ab jetzt
         self.seit = None
         self.warnung = None
         self.laden()
+
+    TAG_FELDER = ("abfragen", "richtig", "falsch", "neu")
 
     # ------------------------------------------------------------ Datei
     def laden(self):
@@ -277,12 +280,22 @@ class Statistik:
                         eintrag["je_lektion"] = {
                             str(l): {f: int(z.get(f, 0) or 0) for f in self.FELDER}
                             for l, z in je.items() if isinstance(z, dict)}
+                    for feld in ("erst", "zuletzt"):           # Daten, ab jetzt mitgeschrieben
+                        if isinstance(v.get(feld), str):
+                            eintrag[feld] = v[feld]
                     self.vokabeln[k] = eintrag
+        tage = daten.get("tage")
+        if isinstance(tage, dict):
+            self.tage = {t: {f: int(z.get(f, 0) or 0) for f in self.TAG_FELDER}
+                         for t, z in tage.items() if isinstance(z, dict)}
         self.seit = daten.get("seit") or jetzt()
 
     def speichern(self):
+        # Verlauf: das letzte gute Jahr reicht
+        for alt in sorted(self.tage)[:-400]:
+            del self.tage[alt]
         daten = {"version": VERSION, "seit": self.seit, "geaendert": jetzt(),
-                 "gesamt": self.gesamt, "vokabeln": self.vokabeln}
+                 "gesamt": self.gesamt, "vokabeln": self.vokabeln, "tage": self.tage}
         if not schreiben(self.pfad, daten):
             self.warnung = "Die Statistik konnte nicht gespeichert werden."
             return False
@@ -294,7 +307,15 @@ class Statistik:
         if bewertung not in ("perfekt", "richtig", "falsch"):
             return
         k = schluessel(gruppe, eintrag)
+        heute = date.today().isoformat()
+        neu = k not in self.vokabeln
         eigen = self.vokabeln.setdefault(k, {f: 0 for f in self.FELDER})
+        eigen.setdefault("erst", heute)
+        eigen["zuletzt"] = heute
+        tag = self.tage.setdefault(heute, {f: 0 for f in self.TAG_FELDER})
+        tag["abfragen"] += 1
+        tag["falsch" if bewertung == "falsch" else "richtig"] += 1
+        tag["neu"] += 1 if neu else 0
         # Zusaetzlich je Lektion: dieselbe Vokabel kann in mehreren stehen (esse: 1 und 8)
         lektion = eigen.setdefault("je_lektion", {}).setdefault(
             str(eintrag.get("lektion", 0)), {f: 0 for f in self.FELDER})
@@ -343,6 +364,9 @@ class Statistik:
                 continue
             v = {f: sum(z[f] for z in bleibt.values()) for f in self.FELDER}
             v["je_lektion"] = {str(l): z for l, z in bleibt.items()}
+            for feld in ("erst", "zuletzt"):
+                if feld in self.vokabeln[k]:
+                    v[feld] = self.vokabeln[k][feld]
             self.vokabeln[k] = v
         if vokabeln and not nur_zaehlen:
             self.speichern()
@@ -363,6 +387,7 @@ class Statistik:
     def zuruecksetzen(self):
         self.gesamt = {f: 0 for f in self.FELDER}
         self.vokabeln.clear()
+        self.tage.clear()
         self.seit = jetzt()
         self.speichern()
 
