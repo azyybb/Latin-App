@@ -190,7 +190,9 @@ h1 { font-size: 1.375rem; margin: 2px 0 4px; }
 .vokabel .rechts { margin-left: auto; color: var(--grau); font-size: 0.8125rem; white-space: nowrap; }
 .vokabel .de { margin-top: 2px; }
 .vokabel .fm { color: var(--grau); font-size: 0.84375rem; margin-top: 2px; }
-.vokabel .bilanz { color: var(--rot); font-size: 0.8125rem; font-weight: 600; margin-top: 2px; }
+.vokabel .bilanz { font-size: 0.8125rem; font-weight: 600; margin-top: 2px; }
+.vokabel .bilanz .f { color: var(--rot); }
+.vokabel .bilanz .r { color: var(--gruen); }
 .punkte { color: var(--blau); letter-spacing: 2px; font-size: 0.9375rem; }
 
 /* ---------- Grammatik ---------- */
@@ -575,6 +577,7 @@ h1 { font-size: 1.375rem; margin: 2px 0 4px; }
         <option value="deutsch">nach Bedeutung</option>
         <option value="formen">nach Formen</option>
         <option value="falsch">am öftesten falsch</option>
+        <option value="richtig">am öftesten richtig</option>
       </select>
       <button class="knopf" id="v-richtung" type="button" aria-label="Reihenfolge umdrehen">▲</button>
     </div>
@@ -804,7 +807,7 @@ function reiter(name) {
   if (name === "fehler") fehlerLaden();
   if (name === "grammatik" && !geladen.grammatik) grammatikLaden(speicher.holen("thema", 0));
   // Fehlerzahlen ändern sich nach jedem Quiz - dann frisch laden
-  if (name === "vokabeln" && (!geladen.vokabeln || $("v-sort").value === "falsch")) vokabelnLaden();
+  if (name === "vokabeln") vokabelnLaden();
   if (name === "spiele" && !$("s-menue").hidden && info) rekordLaden();
   if (name === "arena" && arena && arena.raum) arenaAufruf("zustand", {}, true).catch(() => {});
 }
@@ -1651,6 +1654,10 @@ async function vokabelnLaden() {
     ? (r.zeilen.length
         ? `${r.zeilen.length} Vokabeln waren schon mal falsch · die häufigsten oben · antippen zum Nachschlagen`
         : "Noch keine Vokabel falsch beantwortet – stark!")
+    : $("v-sort").value === "richtig"
+    ? (r.zeilen.length
+        ? `${r.zeilen.length} Vokabeln waren schon mal richtig · die häufigsten oben · antippen zum Nachschlagen`
+        : "Noch keine Vokabel richtig beantwortet.")
     : `${r.zeilen.length} von ${r.gesamt} Vokabeln · sortiert nach ${r.sortiert} · antippen zum Nachschlagen`;
   vokabelnMehr();
 }
@@ -1664,7 +1671,13 @@ function vokabelnMehr() {
     oben.append(el("span", "lat", z.latein), el("span", "art", z.wortart), el("span", "rechts", "Lektion " + z.lektion));
     k.append(oben, el("div", "de", z.deutsch));
     if (z.formen) k.appendChild(el("div", "fm", z.formen));
-    if (z.falsch) k.appendChild(el("div", "bilanz", `✗ ${z.falsch}× falsch · ✓ ${z.richtig}× richtig`));
+    if (z.falsch || z.richtig) {
+      // Bilanz bei allem, was schon mal drankam
+      const b = el("div", "bilanz");
+      b.append(el("span", "r", `✓ ${z.richtig}× richtig`), el("span", null, "  ·  "),
+               el("span", "f", `✗ ${z.falsch}× falsch`));
+      k.appendChild(b);
+    }
     k.onclick = () => nachschlagen(z.roh);
     liste.appendChild(k);
   }
