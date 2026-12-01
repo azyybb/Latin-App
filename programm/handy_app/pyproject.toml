@@ -3,7 +3,7 @@
 [tool.briefcase]
 project_name = "Latein Vokabeln"
 bundle = "de.bj"
-version = "1.7.0"
+version = "1.7.1"
 url = "https://bj.de/latein_vokabeln"
 license = "LicenseRef-Proprietary"
 author = "bj"

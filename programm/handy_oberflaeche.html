@@ -729,6 +729,15 @@ h1 { font-size: 1.375rem; margin: 2px 0 4px; }
     <div class="segmente anzahl" id="e-ziel"></div>
     <div class="leise klein" style="margin-top:6px">Jedes Falsch zieht weiterhin einen Punkt ab.</div>
     <div class="fehlertext" id="e-fehler"></div>
+    <div class="beschriftung">Lektionen zurücksetzen</div>
+    <div class="leise" style="margin-bottom:6px">Löscht Statistik und Fehlerliste der gewählten Lektionen,
+      z. B. nach einem Test. Das lässt sich nicht rückgängig machen.</div>
+    <div class="zeile">
+      <input id="e-lek" class="feld wachsen" placeholder="z. B. 16,18 oder 16-18" autocomplete="off"
+             spellcheck="false" autocapitalize="off">
+      <button class="knopf gefahr" id="e-lek-los" type="button">Zurücksetzen</button>
+    </div>
+    <div class="fehlertext" id="e-lek-meldung" style="color:var(--gruen)"></div>
   </div>
 </section>
 
@@ -914,6 +923,28 @@ async function einstellungAendern(aenderung) {
   $("e-fehler").textContent = r.warnung || "";
 }
 $("e-sounds").onchange = () => einstellungAendern({ sounds: $("e-sounds").checked });
+$("e-lek-los").onclick = async () => {
+  const meldung = $("e-lek-meldung");
+  meldung.textContent = "";
+  const lek = $("e-lek").value;
+  const v = await api("lektionen/loeschen", { lektionen: lek });
+  if (v.fehler) { $("e-fehler").textContent = v.fehler; return; }
+  $("e-fehler").textContent = "";
+  const lt = v.lektionen.length === 1 ? "Lektion " + v.lektionen[0] : "Lektionen " + v.lektionen.join(", ");
+  if (!v.statistik && !v.fehlerliste) {
+    meldung.textContent = `Für ${lt} gibt es nichts zu löschen.`;
+    return;
+  }
+  const schutz = v.geschuetzt ? ` ${v.geschuetzt} Vokabeln, die auch in anderen Lektionen stehen, bleiben unverändert.` : "";
+  rueckfrage("Zurücksetzen", `${lt}: ${v.statistik} Vokabeln aus der Statistik und ${v.fehlerliste} aus der Fehlerliste werden gelöscht.${schutz}`,
+    "Jetzt löschen", async () => {
+      const r = await api("lektionen/loeschen", { lektionen: lek, ja: true });
+      meldung.textContent = `Gelöscht: ${lt}.`;
+      $("e-lek").value = "";
+      api("fehler").then((x) => fehlerZahl(x.offen));
+      geladen.vokabeln = false;
+    });
+};
 $("e-erfolg").onchange = () => einstellungAendern({ erfolg: $("e-erfolg").checked });
 $("e-probe").onclick = () => jubeln("Geschafft!", "So fühlt es sich an, wenn eine Vokabel raus ist", true);
 

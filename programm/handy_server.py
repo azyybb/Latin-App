@@ -547,6 +547,7 @@ class Trainer:
             "fehler/entfernen": self.fehler_entfernen,
             "grammatik": self.grammatik, "vokabeln": self.vokabeln,
             "einstellungen": self.einstellungen_setzen, "auswertung": self.auswertung,
+            "lektionen/loeschen": self.lektionen_loeschen,
             "spiel/start": self.spiel.starten, "spiel/antwort": self.spiel.antworten,
             "spiel/ende": self.spiel.beenden, "spiel/rekorde": self.spiel.rekorde_liste,
         }
@@ -751,6 +752,33 @@ class Trainer:
                                   if z["name"] in WORTART_ORDER else 99),
                 "lektion": sorted(zeilen(lektionen, lambda n: f"Lektion {n}"),
                                   key=lambda z: int(z["name"].split()[-1]))}
+
+    # -------------------------------------------------- Lektionen zuruecksetzen
+    def lektionen_loeschen(self, d):
+        """Statistik und Fehlerliste fuer die gewaehlten Lektionen loeschen.
+        Vokabeln, die auch in einer NICHT gewaehlten Lektion stehen (esse: 1 und 8),
+        bleiben unberuehrt - ihre Zahlen koennen aus der anderen Lektion stammen.
+        Ohne "ja": nur zaehlen, was geloescht wuerde."""
+        lektionen = quiz.lektionen_parsen(str(d.get("lektionen", "")), self.lektionen)
+        if not lektionen or str(d.get("lektionen", "")).strip().lower() in ("", "alle", "all", "*"):
+            return {"fehler": "Bitte Lektionen angeben, z. B. 16,18 oder 16-18."}
+        wo = {}                                    # Schluessel -> Lektionen, in denen er steht
+        for g in self.db.groups:
+            for e in g["entries"]:
+                wo.setdefault(FD.schluessel(g, e), set()).add(e["lektion"])
+        ziel = [k for k, ls in wo.items() if ls <= lektionen]
+        geschuetzt = [k for k, ls in wo.items() if ls & lektionen and not ls <= lektionen
+                      and (k in self.statistik.vokabeln or k in self.fehler.vokabeln)]
+        stat = [k for k in ziel if k in self.statistik.vokabeln]
+        fehl = [k for k in ziel if k in self.fehler.vokabeln]
+        antwort = {"statistik": len(stat), "fehlerliste": len(fehl), "geschuetzt": len(geschuetzt),
+                   "lektionen": sorted(lektionen)}
+        if d.get("ja") is True:
+            self.statistik.viele_entfernen(stat)
+            self.fehler.viele_entfernen(fehl)
+            antwort["geloescht"] = True
+            antwort["lernstand"] = self.lernstand_text()
+        return antwort
 
     # -------------------------------------------------- Einstellungen
     def einstellungen_setzen(self, d):

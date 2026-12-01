@@ -184,6 +184,15 @@ class FehlerListe:
         self.vokabeln.clear()
         self.speichern()
 
+    def viele_entfernen(self, schluessel):
+        """Mehrere Eintraege auf einmal (Lektionen zuruecksetzen). Gibt die Anzahl zurueck."""
+        weg = [k for k in schluessel if k in self.vokabeln]
+        for k in weg:
+            del self.vokabeln[k]
+        if weg:
+            self.speichern()
+        return len(weg)
+
     # ------------------------------------------------------------ Abfragen
     def aktive(self):
         """Zu übende Vokabeln, die schwächsten zuerst."""
@@ -285,6 +294,18 @@ class Statistik:
             ziel[bewertung] += 1
         if speichern:
             self.speichern()
+
+    def viele_entfernen(self, schluessel):
+        """Einzelne Vokabeln aus der Statistik nehmen und ihre Zaehler auch von der
+        Gesamtsumme abziehen. Gibt die Anzahl zurueck."""
+        weg = [k for k in schluessel if k in self.vokabeln]
+        for k in weg:
+            for f in self.FELDER:
+                self.gesamt[f] = max(0, self.gesamt[f] - self.vokabeln[k][f])
+            del self.vokabeln[k]
+        if weg:
+            self.speichern()
+        return len(weg)
 
     def zuruecksetzen(self):
         self.gesamt = {f: 0 for f in self.FELDER}
