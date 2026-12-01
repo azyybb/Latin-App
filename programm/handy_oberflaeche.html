@@ -1512,9 +1512,10 @@ async function fehlerLaden(fertig) {
   $("f-titel").textContent = r.archiv ? "Geschaffte Vokabeln" : "Meine Fehlervokabeln";
   $("f-archiv").textContent = r.archiv ? "Zur Übung" : "Archiv";
   $("f-unter").textContent = r.archiv
-    ? `${r.geschafft} Vokabeln geschafft. Wer wieder darauf hereinfällt, kommt mit seiner Bilanz zurück in die Übung.`
+    ? `${r.geschafft} Vokabeln geschafft. Abfragen zeigt, ob sie noch sitzen – was du falsch hast, kommt mit seiner Bilanz zurück in die Fehlerliste.`
     : `${r.offen} in Übung · ${r.geschafft} geschafft · ${r.ziel}× richtig und eine Vokabel ist raus (falsch kostet einen Punkt)`;
-  $("f-ueben-block").hidden = r.archiv;
+  // Auch das Archiv lässt sich abfragen: falsch -> zurück in die Fehlerliste
+  $("f-ueben").textContent = r.archiv ? "Geschaffte Vokabeln abfragen" : "Diese Vokabeln üben";
   $("f-ueben").disabled = !r.zeilen.length;
   const liste = $("f-liste");
   liste.textContent = "";
@@ -1587,7 +1588,8 @@ function kontoZeigen() {
   });
 }
 $("f-konto").onclick = kontoZeigen;
-$("f-ueben").onclick = () => quizStarten("quiz/fehlerliste", { modus: $("f-richtung").dataset.wert });
+$("f-ueben").onclick = () => quizStarten("quiz/fehlerliste",
+  { modus: $("f-richtung").dataset.wert, archiv: fehlerArchiv ? 1 : 0 });
 
 // ------------------------------------------------------------------ Grammatik
 let gramAnsicht = "tabellen", gramDaten = null;

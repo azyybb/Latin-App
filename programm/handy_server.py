@@ -222,7 +222,10 @@ class Quiz:
         return {"gesamt": len(a["paare"]), "neu": neu}
 
     def fehlerliste_ueben(self, d):
-        paare = self.t.fehler.paare(self.t.db)
+        archiv = str(d.get("archiv", "")) in ("1", "true", "True")
+        paare = self.t.fehler.paare(self.t.db, archiv=archiv)
+        if archiv:
+            random.shuffle(paare)
         if not paare:
             return {"fehler": "In der Liste steht keine Vokabel, die es in der "
                               "Vokabeldatei noch gibt."}

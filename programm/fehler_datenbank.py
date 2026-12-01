@@ -192,15 +192,16 @@ class FehlerListe:
         return {"offen": len(aktiv), "geschafft": len(self.archiv()),
                 "falsch_gesamt": sum(v["falsch"] for v in self.vokabeln.values())}
 
-    def paare(self, db):
-        """Die offenen Vokabeln als (gruppe, eintrag) - Paare für das Quiz.
+    def paare(self, db, archiv=False):
+        """Die offenen (oder mit archiv=True die geschafften) Vokabeln als
+        (gruppe, eintrag) - Paare für das Quiz.
         Einträge, die es in der Vokabeldatei nicht mehr gibt, fallen weg."""
         index = {}
         for g in db.groups:
             for e in g["entries"]:
                 index.setdefault(schluessel(g, e), (g, e))
         ergebnis = []
-        for k, _v in self.aktive():
+        for k, _v in (self.archiv() if archiv else self.aktive()):
             if k in index:
                 ergebnis.append(index[k])
         return ergebnis
