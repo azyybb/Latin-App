@@ -93,6 +93,8 @@ def auswahl_lesen(t, d):
     art = d.get("art", "gemischt")
 
     paare = quiz.gruppen_waehlen(t.db, lektionen, wortarten)
+    if d.get("eigennamen", True) is False:
+        paare = [(g, e) for g, e in paare if not FD.ist_eigenname(g, e)]
     if modus == "formen":
         if bereich == ():
             return {"fehler": "Bitte mindestens eine Grammatik ankreuzen."}
@@ -239,6 +241,7 @@ class Quiz:
         self.nummer, self.punkte = 0, 0
         self.zaehler = {quiz.PERFEKT: 0, quiz.RICHTIG: 0, quiz.FALSCH: 0}
         self.fehler_eintraege = []
+        self.verlauf = []                  # (Eigenname?, richtig?) je Frage
         self._naechste()
 
     # -------------------------------------------------- Ablauf
@@ -262,8 +265,10 @@ class Quiz:
         self.rueckmeldung = antwort_bewerten(self.t, gruppe, eintrag, self.frage, antwort)
         bewertung = self.rueckmeldung["bewertung"]
         self.zaehler[bewertung] += 1
+        eigen = FD.ist_eigenname(gruppe, eintrag)
+        self.verlauf.append((eigen, bewertung != quiz.FALSCH))
         if bewertung == quiz.FALSCH:
-            self.fehler_eintraege.append(eintrag)
+            self.fehler_eintraege.append((eintrag, eigen))
         else:
             self.punkte += 1
         self.nummer += 1
@@ -285,11 +290,16 @@ class Quiz:
     def _ergebnis(self):
         self.phase = "ende"
         gestellt = self.nummer
+        ohne = [ok for eigen, ok in getattr(self, "verlauf", []) if not eigen]
         self.ergebnis = {"punkte": self.punkte, "gestellt": gestellt,
                          "prozent": round(100 * self.punkte / gestellt) if gestellt else 0,
+                         # dasselbe ohne Eigennamen - der Haken im Ergebnis waehlt
+                         "punkte_ohne": sum(ohne), "gestellt_ohne": len(ohne),
+                         "eigennamen": gestellt - len(ohne),
+                         "eigennamen_zaehlen": self.t.einstellungen.werte["eigennamen_zaehlen"],
                          "insgesamt": self.t.lernstand_text(),
-                         "fehler": [{"latein": e["latein"], "deutsch": e["deutsch"]}
-                                    for e in self.fehler_eintraege]}
+                         "fehler": [{"latein": e["latein"], "deutsch": e["deutsch"], "eigenname": eigen}
+                                    for e, eigen in self.fehler_eintraege]}
 
     def zustand(self, _d=None):
         z = self.zaehler
@@ -536,7 +546,7 @@ class Trainer:
             "fehler": self.fehlerliste, "fehler/zuruecksetzen": self.fehler_zuruecksetzen,
             "fehler/entfernen": self.fehler_entfernen,
             "grammatik": self.grammatik, "vokabeln": self.vokabeln,
-            "einstellungen": self.einstellungen_setzen,
+            "einstellungen": self.einstellungen_setzen, "auswertung": self.auswertung,
             "spiel/start": self.spiel.starten, "spiel/antwort": self.spiel.antworten,
             "spiel/ende": self.spiel.beenden, "spiel/rekorde": self.spiel.rekorde_liste,
         }
@@ -679,6 +689,68 @@ class Trainer:
                             "latein": v["latein"], "deutsch": v["deutsch"],
                             "lektion": v["lektion"], "falsch": v["falsch"],
                             "richtig": v["richtig"]} for k, v in zeilen]}
+
+    # -------------------------------------------------- Auswertung
+    def auswertung(self, d):
+        """Wo hakt es?  Fehler nach Wortart und nach Lektion - als Quote
+        (falsche Antworten / alle Antworten), als Fehlerpunkte (falsche
+        Antworten) und als Fehlervokabeln (gerade in der Fehlerliste)."""
+        eigen_zaehlen = d.get("eigennamen")
+        if not isinstance(eigen_zaehlen, bool):
+            eigen_zaehlen = self.einstellungen.werte["eigennamen_zaehlen"]
+        # Schluessel -> [Wortart, Lektionen, Eigenname?].  Eine Vokabel, die in
+        # mehreren Lektionen steht (esse: 1 und 8), zaehlt bei jeder davon mit.
+        index = {}
+        for g in self.db.groups:
+            for e in g["entries"]:
+                k = FD.schluessel(g, e)
+                info = index.setdefault(k, [g["wortart"], set(), False])
+                info[1].add(e["lektion"])
+                info[2] = info[2] or FD.ist_eigenname(g, e)
+
+        def leer():
+            return {"abfragen": 0, "falsch": 0, "offen": 0, "vokabeln": 0, "abgefragt": 0}
+        wortarten, lektionen, gesamt = {}, {}, leer()
+
+        def buchen(k, feld, wert):
+            info = index.get(k)
+            if not info or (info[2] and not eigen_zaehlen):
+                return
+            ziele = [wortarten.setdefault(info[0], leer()), gesamt]
+            ziele += [lektionen.setdefault(n, leer()) for n in info[1]]
+            for ziel in ziele:
+                ziel[feld] += wert
+
+        for k in index:
+            buchen(k, "vokabeln", 1)
+        for k, z in self.statistik.vokabeln.items():
+            buchen(k, "abfragen", z.get("abfragen", 0))
+            buchen(k, "falsch", z.get("falsch", 0))
+            if z.get("abfragen"):
+                buchen(k, "abgefragt", 1)
+        for k, _v in self.fehler.aktive():
+            buchen(k, "offen", 1)
+
+        def zeilen(gruppen, name):
+            liste = []
+            for schluessel, z in gruppen.items():
+                if not z["abfragen"] and not z["offen"]:
+                    continue
+                liste.append(dict(z, name=name(schluessel),
+                                  quote=round(100 * z["falsch"] / z["abfragen"]) if z["abfragen"] else 0))
+            return liste
+
+        def wortart_name(w):
+            return w
+
+        return {"eigennamen": eigen_zaehlen,
+                "gesamt": dict(gesamt, quote=round(100 * gesamt["falsch"] / gesamt["abfragen"])
+                               if gesamt["abfragen"] else 0),
+                "wortart": sorted(zeilen(wortarten, wortart_name),
+                                  key=lambda z: WORTART_ORDER.index(z["name"])
+                                  if z["name"] in WORTART_ORDER else 99),
+                "lektion": sorted(zeilen(lektionen, lambda n: f"Lektion {n}"),
+                                  key=lambda z: int(z["name"].split()[-1]))}
 
     # -------------------------------------------------- Einstellungen
     def einstellungen_setzen(self, d):

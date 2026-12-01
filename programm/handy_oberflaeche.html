@@ -252,6 +252,27 @@ h1 { font-size: 1.375rem; margin: 2px 0 4px; }
 .farbe.an { border-color: var(--text); }
 .farbe-name { font-size: 0.75rem; text-align: center; color: var(--grau); margin-top: 2px; }
 
+/* ---------- Auswertung ---------- */
+.auswert-knopf { display: flex; align-items: center; gap: 12px; margin-top: 14px; cursor: pointer;
+  width: 100%; text-align: left; }
+.auswert-knopf .gross { font-size: 1.5rem; }
+.auswert-knopf .rechts { margin-left: auto; color: var(--blau); font-weight: 700; }
+.balkenliste { display: flex; flex-direction: column; gap: 4px; }
+#fa-mass .seg { font-size: 0.8125rem; padding: 8px 4px; }
+.balkenzeile { display: grid; grid-template-columns: 8.4em 1fr 3.6em; align-items: center; gap: 10px;
+  padding: 6px 2px; border-bottom: 1px solid var(--rand); }
+.balkenzeile:last-child { border-bottom: 0; }
+.balkenzeile .nm { font-weight: 700; font-size: 0.9375rem; line-height: 1.2; }
+.balkenzeile .nm .leise { display: block; font-weight: 400; font-size: 0.75rem; margin-top: 1px; }
+.balkenzeile .spur { height: 12px; border-radius: 6px; background: var(--rand); overflow: hidden; }
+.balkenzeile .spur > div { height: 100%; border-radius: 6px; background: var(--rot); transition: width .3s; }
+.balkenzeile .wert { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+.balkenzeile.wenig { opacity: .5; }
+.baustelle { margin-top: 14px; border-color: var(--rot); background: var(--rot-hell); }
+.baustelle b { color: var(--rot); }
+.tag { font-size: 0.6875rem; font-weight: 600; padding: 0 6px; border-radius: 99px; margin-left: 6px;
+  background: var(--blau-hell); color: var(--blau); vertical-align: 2px; }
+
 /* ---------- Jubel (Vokabel geschafft / Rekord) ---------- */
 #jubel {
   position: fixed; inset: 0; z-index: 40; pointer-events: none;
@@ -431,6 +452,8 @@ h1 { font-size: 1.375rem; margin: 2px 0 4px; }
     <div id="q-ende" hidden>
       <h1>Ergebnis</h1>
       <div class="ergebnis-zahl" id="q-ende-zahl"></div>
+      <label class="haken-zeile" id="q-ende-eigen-zeile" style="margin:6px 0 10px" hidden>
+        <input type="checkbox" id="q-ende-eigen"><span id="q-ende-eigen-text">Eigennamen mitzählen</span></label>
       <div class="leise" id="q-ende-unter"></div>
       <div class="beschriftung" id="q-ende-fehler-titel">Falsch beantwortet – antippen zum Nachschlagen</div>
       <div class="liste" id="q-ende-fehler"></div>
@@ -532,6 +555,7 @@ h1 { font-size: 1.375rem; margin: 2px 0 4px; }
 <!-- ======================= Fehlervokabeln ======================= -->
 <section class="view" id="v-fehler" hidden>
   <div class="innen">
+   <div id="f-haupt">
     <div class="zeile">
       <h1 class="wachsen" id="f-titel">Meine Fehlervokabeln</h1>
       <button class="knopf" id="f-konto" type="button" style="min-height:38px;padding:6px 12px" hidden>Lerncode</button>
@@ -542,8 +566,34 @@ h1 { font-size: 1.375rem; margin: 2px 0 4px; }
       <div class="segmente" id="f-richtung" style="margin-top:14px"></div>
       <button class="knopf haupt breit" id="f-ueben" type="button" style="margin-top:8px">Diese Vokabeln üben</button>
     </div>
+    <button class="karte auswert-knopf" id="f-auswertung-knopf" type="button">
+      <span class="gross">📊</span>
+      <span><b>Auswertung</b><br><span class="leise klein">Wo hakt's? Nach Wortart und Lektion</span></span>
+      <span class="rechts">›</span></button>
     <div class="leise klein" style="margin:14px 0 8px">Antippen für Nachschlagen, Zurücksetzen oder Entfernen.</div>
     <div class="liste" id="f-liste"></div>
+   </div>
+
+   <!-- Auswertung: Defizite nach Wortart und Lektion -->
+   <div id="f-auswertung" hidden>
+    <div class="zeile">
+      <h1 class="wachsen">Auswertung</h1>
+      <button class="knopf" id="fa-zurueck" type="button" style="min-height:38px;padding:6px 12px">Zurück</button>
+    </div>
+    <div class="leise" id="fa-gesamt"></div>
+    <label class="haken-zeile" style="margin-top:12px"><input type="checkbox" id="fa-eigen">
+      <span>Eigennamen mitzählen (Iuppiter, Roma, Caesar …)</span></label>
+    <div class="beschriftung">Was soll verglichen werden?</div>
+    <div class="segmente" id="fa-mass"></div>
+    <div class="leise klein" id="fa-erklaerung" style="margin-top:6px"></div>
+    <div class="karte baustelle" id="fa-baustelle"></div>
+    <div class="beschriftung">Nach Wortart</div>
+    <div class="karte balkenliste" id="fa-wortart"></div>
+    <div class="beschriftung">Nach Lektion</div>
+    <div class="karte balkenliste" id="fa-lektion"></div>
+    <div class="leise klein" style="margin-top:10px">Vokabeln, die in mehreren Lektionen stehen (z. B. esse in 1 und 8), zählen bei jeder davon mit.
+      Blasse Zeilen: weniger als 5 Antworten – da sagt die Prozentzahl noch wenig.</div>
+   </div>
   </div>
 </section>
 
@@ -804,7 +854,7 @@ function reiter(name) {
   for (const b of document.querySelectorAll("#leiste button")) b.classList.toggle("an", b.dataset.v === name);
   aktuell = name;
   blattZu();
-  if (name === "fehler") fehlerLaden();
+  if (name === "fehler") { fehlerLaden(); if (!$("f-auswertung").hidden) auswertungLaden(); }
   if (name === "grammatik" && !geladen.grammatik) grammatikLaden(speicher.holen("thema", 0));
   // Fehlerzahlen ändern sich nach jedem Quiz - dann frisch laden
   if (name === "vokabeln") vokabelnLaden();
@@ -1018,11 +1068,17 @@ function einstellungsFormular(behaelter, schluessel) {
   optionen(wortart, info.wortarten.map((w) => [w, w]), gemerkt.wortart);
   if (!wortart.value) wortart.value = "alle";
 
+  // Eigennamen (großgeschrieben: Iuppiter, Roma, Caesar …) ein- oder ausschließen
+  const zeileEigen = behaelter.appendChild(el("label", "haken-zeile"));
+  zeileEigen.style.marginTop = "14px";
+  const eigen = el("input"); eigen.type = "checkbox"; eigen.checked = gemerkt.eigennamen !== false;
+  zeileEigen.append(eigen, el("span", null, "Eigennamen abfragen (Iuppiter, Roma, Caesar …)"));
+
   // Nur im Quiz: Vokabeln, die laut Statistik noch nie drankamen
   let nurNeue = null, neuInfo = null;
   if (schluessel === "quiz") {
     const zeileNeu = behaelter.appendChild(el("label", "haken-zeile"));
-    zeileNeu.style.marginTop = "14px";
+    zeileNeu.style.marginTop = "6px";
     nurNeue = el("input"); nurNeue.type = "checkbox"; nurNeue.checked = !!gemerkt.nur_neue;
     zeileNeu.append(nurNeue, el("span", null, "Nur Vokabeln, die noch nie abgefragt wurden"));
     neuInfo = behaelter.appendChild(el("div", "leise klein"));
@@ -1093,6 +1149,7 @@ function einstellungsFormular(behaelter, schluessel) {
         bis: bis.value, art: art.dataset.wert, anzahl: anzahl.dataset.wert,
         bereiche: [...haken.querySelectorAll("input:checked")].map((k) => k.value),
         nur_neue: nurNeue ? nurNeue.checked : false,
+        eigennamen: eigen.checked,
       };
     },
     merken() { speicher.setzen(schluessel, this.werte()); },
@@ -1191,8 +1248,8 @@ function quizZeigen(z) {
       frageSichtbar();
     }
   } else if (z.phase === "ende") {
-    $("q-ende-zahl").textContent = `${z.punkte} von ${z.gestellt} richtig  (${z.prozent} %)`;
-    $("q-ende-zahl").style.color = z.prozent >= 80 ? "var(--gruen)" : z.prozent < 50 ? "var(--rot)" : "";
+    quizErgebnis = z;
+    ergebnisZahlZeigen();
     $("q-ende-unter").textContent =
       `★ ${z.perfekt} perfekt  ·  ✓ ${z.richtig} richtig  ·  ✗ ${z.falsch} falsch\n` + z.insgesamt;
     $("q-ende-unter").style.whiteSpace = "pre-line";
@@ -1201,12 +1258,36 @@ function quizZeigen(z) {
     $("q-ende-fehler-titel").hidden = !z.fehler.length;
     for (const f of z.fehler) {
       const k = el("div", "karte paar");
-      k.append(el("span", "lat", f.latein), el("span", "de", f.deutsch));
+      const lat = el("span", "lat", f.latein);
+      if (f.eigenname) lat.appendChild(el("span", "tag", "Eigenname"));
+      k.append(lat, el("span", "de", f.deutsch));
       k.onclick = () => nachschlagen(f.latein);
       liste.appendChild(k);
     }
   }
 }
+// Ergebnis mit oder ohne Eigennamen - der Haken wird in den Einstellungen gemerkt
+let quizErgebnis = null;
+function ergebnisZahlZeigen() {
+  const z = quizErgebnis;
+  if (!z) return;
+  const mit = einst.eigennamen_zaehlen || !z.eigennamen;
+  const punkte = mit ? z.punkte : z.punkte_ohne, gestellt = mit ? z.gestellt : z.gestellt_ohne;
+  const prozent = gestellt ? Math.round(100 * punkte / gestellt) : 0;
+  const zahl = $("q-ende-zahl");
+  zahl.textContent = gestellt ? `${punkte} von ${gestellt} richtig  (${prozent} %)` : "Nur Eigennamen abgefragt";
+  zahl.style.color = !gestellt ? "" : prozent >= 80 ? "var(--gruen)" : prozent < 50 ? "var(--rot)" : "";
+  $("q-ende-eigen-zeile").hidden = !z.eigennamen;
+  $("q-ende-eigen").checked = einst.eigennamen_zaehlen;
+  const richtigeNamen = z.punkte - z.punkte_ohne;
+  $("q-ende-eigen-text").textContent =
+    `Eigennamen mitzählen (${z.eigennamen} dabei, ${richtigeNamen} davon richtig)`;
+}
+$("q-ende-eigen").onchange = async () => {
+  einst.eigennamen_zaehlen = $("q-ende-eigen").checked;
+  ergebnisZahlZeigen();
+  await einstellungAendern({ eigennamen_zaehlen: $("q-ende-eigen").checked });
+};
 // Die Tastatur verkleinert das Fenster, und der Browser rollt das Eingabefeld
 // ins Bild - die Frage darüber rutscht dabei oben hinaus.  Darum die Ansicht
 // so rollen, dass sie direkt mit der Frage beginnt.
@@ -1520,6 +1601,7 @@ async function fehlerLaden(fertig) {
   // Auch das Archiv lässt sich abfragen: falsch -> zurück in die Fehlerliste
   $("f-ueben").textContent = r.archiv ? "Geschaffte Vokabeln abfragen" : "Diese Vokabeln üben";
   $("f-ueben").disabled = !r.zeilen.length;
+  $("f-auswertung-knopf").hidden = r.archiv;
   const liste = $("f-liste");
   liste.textContent = "";
   if (!r.zeilen.length) {
@@ -1593,6 +1675,76 @@ function kontoZeigen() {
 $("f-konto").onclick = kontoZeigen;
 $("f-ueben").onclick = () => quizStarten("quiz/fehlerliste",
   { modus: $("f-richtung").dataset.wert, archiv: fehlerArchiv ? 1 : 0 });
+
+// ------------------------------------------------------------------ Auswertung
+const MASSE = {
+  quote: ["Fehlerquote", "Wie viel Prozent deiner Antworten falsch waren."],
+  falsch: ["Fehlerpunkte", "Wie viele falsche Antworten du insgesamt gegeben hast."],
+  offen: ["Fehlervokabeln", "Wie viele Vokabeln gerade in deiner Fehlerliste stehen."],
+};
+let auswertung = null, auswertMass = "quote";
+function auswertungAnsicht(an) {
+  $("f-haupt").hidden = an;
+  $("f-auswertung").hidden = !an;
+  $("v-fehler").scrollTop = 0;
+  if (an) auswertungLaden();
+}
+async function auswertungLaden() {
+  auswertung = await api("auswertung", { eigennamen: einst.eigennamen_zaehlen });
+  auswertungZeigen();
+}
+function auswertungZeigen() {
+  const a = auswertung;
+  if (!a) return;
+  $("fa-eigen").checked = a.eigennamen;
+  const g = a.gesamt;
+  $("fa-gesamt").textContent = g.abfragen
+    ? `Insgesamt ${g.abfragen} Antworten, davon ${g.falsch} falsch (${g.quote} %) · ${g.offen} Vokabeln in der Fehlerliste`
+    : "Noch keine Antworten – mach erst ein Quiz, dann siehst du hier, wo es hakt.";
+  segmente($("fa-mass"), Object.entries(MASSE).map(([k, [n]]) => [k, n]), auswertMass,
+           (w) => { auswertMass = w; auswertungZeigen(); });
+  $("fa-erklaerung").textContent = MASSE[auswertMass][1];
+  const wert = (z) => z[auswertMass];
+  const zeigen = (z) => auswertMass === "quote" ? z.quote + " %" : String(wert(z));
+  const zaehlt = (z) => auswertMass !== "quote" || z.abfragen >= 5;
+  // Größte Baustelle: bei der Quote nur, wo es genug Antworten gibt
+  const spitze = (liste) => liste.filter(zaehlt).filter((z) => wert(z) > 0)
+    .sort((x, y) => wert(y) - wert(x) || y.falsch - x.falsch)[0];
+  const sw = spitze(a.wortart), sl = spitze(a.lektion);
+  const bau = $("fa-baustelle");
+  bau.textContent = "";
+  bau.hidden = !sw && !sl;
+  bau.appendChild(el("div", "leise klein", "Größte Baustelle"));
+  for (const [titel, z] of [["Wortart", sw], ["Lektion", sl]]) {
+    if (!z) continue;
+    const d = el("div");
+    d.append(el("span", null, titel + ": "), el("b", null, `${z.name} (${zeigen(z)})`));
+    bau.appendChild(d);
+  }
+  for (const [ziel, liste] of [["fa-wortart", a.wortart], ["fa-lektion", a.lektion]]) {
+    const box = $(ziel);
+    box.textContent = "";
+    if (!liste.length) { box.appendChild(el("div", "leise", "Noch keine Daten.")); continue; }
+    const sortiert = [...liste].sort((x, y) => (zaehlt(y) - zaehlt(x)) || wert(y) - wert(x) || y.falsch - x.falsch);
+    const hoechster = Math.max(1, ...sortiert.map(wert));
+    for (const z of sortiert) {
+      const zeile = el("div", "balkenzeile" + (zaehlt(z) ? "" : " wenig"));
+      const nm = el("div", "nm", z.name);
+      nm.appendChild(el("span", "leise", `${z.falsch}/${z.abfragen} falsch · ${z.offen} offen`));
+      const spur = el("div", "spur"), fuell = el("div");
+      fuell.style.width = (auswertMass === "quote" ? z.quote : 100 * wert(z) / hoechster) + "%";
+      spur.appendChild(fuell);
+      zeile.append(nm, spur, el("div", "wert", zeigen(z)));
+      box.appendChild(zeile);
+    }
+  }
+}
+$("f-auswertung-knopf").onclick = () => auswertungAnsicht(true);
+$("fa-zurueck").onclick = () => auswertungAnsicht(false);
+$("fa-eigen").onchange = async () => {
+  await einstellungAendern({ eigennamen_zaehlen: $("fa-eigen").checked });
+  auswertungLaden();
+};
 
 // ------------------------------------------------------------------ Grammatik
 let gramAnsicht = "tabellen", gramDaten = null;

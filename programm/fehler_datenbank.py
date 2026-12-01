@@ -58,6 +58,14 @@ def schluessel(gruppe, eintrag):
     return f"{gruppe['wortart']}|{kern}"
 
 
+def ist_eigenname(gruppe, eintrag):
+    """Eigennamen (Iuppiter, Ianiculum, Caesar, Roma, Romam ...) sind in der
+    Vokabeldatei grossgeschrieben.  Wendungen ("Salve!") und Adjektive
+    ("Romanus" = römisch) zaehlen als normale Vokabeln."""
+    return (eintrag["latein"].strip()[:1].isupper()
+            and gruppe["wortart"] not in ("Wendung", "Adjektiv"))
+
+
 class FehlerListe:
     """Laedt, pflegt und speichert die Fehlervokabeln."""
 
@@ -316,7 +324,7 @@ class Einstellungen:
     DESIGNS = ("auto", "hell", "dunkel")
     FARBEN = ("blau", "gruen", "lila", "orange", "pink", "tuerkis")
     STANDARD = {"sounds": True, "erfolg": True, "design": "auto", "farbe": "blau",
-                "ziel": ZIEL_PUNKTE}
+                "ziel": ZIEL_PUNKTE, "eigennamen_zaehlen": False}
 
     def __init__(self, pfad=pfade.EINSTELLUNGEN):
         self.pfad = Path(pfad)
@@ -329,6 +337,8 @@ class Einstellungen:
             self.werte["sounds"] = d["sounds"]
         if isinstance(d.get("erfolg"), bool):
             self.werte["erfolg"] = d["erfolg"]
+        if isinstance(d.get("eigennamen_zaehlen"), bool):
+            self.werte["eigennamen_zaehlen"] = d["eigennamen_zaehlen"]
         if d.get("design") in self.DESIGNS:
             self.werte["design"] = d["design"]
         if d.get("farbe") in self.FARBEN:
